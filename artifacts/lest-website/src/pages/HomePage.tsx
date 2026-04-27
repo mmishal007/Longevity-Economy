@@ -1,4 +1,4 @@
-import { ArrowRight, Leaf, Users, FolderOpen, Landmark, ArrowLeftRight, Briefcase, HeartHandshake, TrendingUp } from "lucide-react";
+import { ArrowRight, Leaf, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
 
 interface HomePageProps {
   onNavigate: (tab: string) => void;
@@ -6,29 +6,34 @@ interface HomePageProps {
 
 const PRINCIPLES = [
   {
-    icon: Landmark,
-    title: "Building resilient public retirement systems",
-    description: "As populations age, public retirement systems face growing challenges with regard to financial sustainability.",
+    icon: ShieldCheck,
+    title: "Ensure financial resilience through important life events",
+    description: "Nearly 40% of people globally face financial instability after unplanned career interruptions, including breaks in their careers, illness or unexpected retirement. Public–private collaboration is crucial to support individuals navigating these challenges.",
   },
   {
-    icon: ArrowLeftRight,
-    title: "From accumulation to decumulation",
-    description: "The global shift from defined benefit to defined contribution plans places greater responsibility on individuals to manage their own financial security.",
+    icon: BookOpen,
+    title: "Provide universal access to impartial financial education",
+    description: "Only 33% of the global population is deemed financially literate, contributing to wealth inequalities that are in turn strongly correlated with life expectancy inequalities. Comprehensive, impartial financial education enables individuals to make informed financial decisions.",
+  },
+  {
+    icon: HeartPulse,
+    title: "Prioritize healthy ageing as foundational for the longevity economy",
+    description: "Around one-fifth of life is expected to be lived with illness, with 80% of adults in developing countries concerned about the cost of medical expenses. Equitable access to health services can facilitate well-being for both the individual and broader society.",
   },
   {
     icon: Briefcase,
-    title: "Role of employers in financial well-being",
-    description: "Supporting financial well-being is not just an investment in employees – it is an investment in organizational resilience and success.",
+    title: "Evolve jobs and lifelong skill-building for a multigenerational workforce",
+    description: "Globally, up to 25% of individuals aged 55 and older wish to work in old age but face barriers in finding opportunities. Demographic shifts and technology innovations require jobs and skill-building to adapt and evolve, enabling individuals to extend their working years as desired.",
   },
   {
-    icon: HeartHandshake,
-    title: "Economics of caregiving and long-term care",
-    description: "The growing demand for care services requires urgent policy and workplace solutions to support both carers and care recipients.",
+    icon: Network,
+    title: "Design systems and environments for social connection and purpose",
+    description: "Social connection is integral to healthy longevity. Socially isolated older adults have a higher risk of poor health and earlier death. Designing systems and environments for social connection can mitigate these impacts.",
   },
   {
-    icon: TrendingUp,
-    title: "Pathways for economic growth",
-    description: "Flexible social systems are essential for enabling individuals to navigate economic transitions, which in turn allows them to continue contributing meaningfully to long-term economic growth.",
+    icon: Scale,
+    title: "Address longevity inequalities, including across gender, race and class",
+    description: "The benefits of longevity are not distributed equitably. Promoting pay and pension equity, as well as support for informal carers, are some of the crucial steps that could deliver necessary change in this area.",
   },
 ];
 
@@ -110,7 +115,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             Longevity Economy Principles
           </h2>
           <p className="text-xs sm:text-base max-w-xl mx-auto px-2" style={{ color: "hsl(145, 12%, 60%)" }}>
-            The five core principles guiding our work to build sustainable, equitable longevity economies worldwide.
+            The six core principles guiding our work to build sustainable, equitable longevity economies worldwide.
           </p>
         </div>
 
