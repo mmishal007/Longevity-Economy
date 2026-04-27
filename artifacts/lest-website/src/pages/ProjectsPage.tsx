@@ -30,6 +30,7 @@ function EmptySheet() {
 }
 
 export default function ProjectsPage() {
+  const [activeStatus, setActiveStatus] = useState("all");
   const [search, setSearch] = useState("");
   const { data, loading, error, available } = useGoogleSheetData(PROJECTS_GID);
 
@@ -37,21 +38,10 @@ export default function ProjectsPage() {
     return <EmptySheet />;
   }
 
-  const filtered = data
+  const allProjects = data
     .filter((row) => {
       const title = row["project name"] || row["title"] || row["project"] || row["name"] || "";
-      if (!title.trim()) return false;
-      if (search.trim()) {
-        const q = search.toLowerCase();
-        return (
-          title.toLowerCase().includes(q) ||
-          (row["description"] || row["summary"] || "").toLowerCase().includes(q) ||
-          (row["category"] || row["type"] || "").toLowerCase().includes(q) ||
-          (row["lead"] || row["lead person"] || row["owner"] || "").toLowerCase().includes(q) ||
-          (row["status"] || "").toLowerCase().includes(q)
-        );
-      }
-      return true;
+      return title.trim().length > 0;
     })
     .map((row) => ({
       title: row["project name"] || row["title"] || row["project"] || row["name"] || "",
@@ -62,10 +52,79 @@ export default function ProjectsPage() {
       link: row["link"] || row["url"] || row["website"] || "",
     }));
 
+  const uniqueStatuses = Array.from(
+    new Set(allProjects.map((p) => p.status).filter(Boolean))
+  ).sort();
+
+  const statusTabs = [
+    { id: "all", label: "All" },
+    ...uniqueStatuses.map((s) => ({ id: s.toLowerCase(), label: s })),
+  ];
+
+  const tabCounts = statusTabs.reduce<Record<string, number>>((acc, tab) => {
+    acc[tab.id] =
+      tab.id === "all"
+        ? allProjects.length
+        : allProjects.filter((p) => p.status.toLowerCase() === tab.id).length;
+    return acc;
+  }, {});
+
+  const filtered = allProjects.filter((project) => {
+    if (activeStatus !== "all" && project.status.toLowerCase() !== activeStatus) return false;
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      return (
+        project.title.toLowerCase().includes(q) ||
+        project.description.toLowerCase().includes(q) ||
+        project.status.toLowerCase().includes(q) ||
+        project.lead.toLowerCase().includes(q) ||
+        project.category.toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
+
   return (
     <div className="space-y-6">
-      {/* Search — centered */}
-      <div className="flex justify-center">
+      {/* Controls — centered */}
+      <div className="flex flex-col items-center gap-3">
+        {/* Status sub-tabs */}
+        {!loading && statusTabs.length > 1 && (
+          <div
+            className="inline-flex rounded-xl p-1 gap-1 flex-wrap justify-center"
+            style={{ background: "rgba(52, 211, 100, 0.06)", border: "1px solid rgba(52, 211, 100, 0.1)" }}
+            data-testid="tabs-projects-status"
+          >
+            {statusTabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => { setActiveStatus(tab.id); setSearch(""); }}
+                data-testid={`button-status-${tab.id}`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap"
+                style={{
+                  background: activeStatus === tab.id ? "rgba(52, 211, 100, 0.15)" : "transparent",
+                  color: activeStatus === tab.id ? "hsl(142, 65%, 60%)" : "hsl(145, 12%, 48%)",
+                  border: activeStatus === tab.id ? "1px solid rgba(52, 211, 100, 0.2)" : "1px solid transparent",
+                }}
+              >
+                {tab.label}
+                {tabCounts[tab.id] > 0 && (
+                  <span
+                    className="inline-flex items-center justify-center rounded-full text-xs min-w-[18px] h-[18px] px-1 font-bold"
+                    style={{
+                      background: activeStatus === tab.id ? "rgba(52,211,100,0.25)" : "rgba(52,211,100,0.08)",
+                      color: activeStatus === tab.id ? "hsl(142,65%,62%)" : "hsl(142,40%,48%)",
+                    }}
+                  >
+                    {tabCounts[tab.id]}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Search */}
         <div className="relative w-full sm:w-64">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5" style={{ color: "hsl(142, 50%, 40%)" }} />
           <input
@@ -94,29 +153,23 @@ export default function ProjectsPage() {
               <p className="text-sm font-medium" style={{ color: "hsl(142, 40%, 45%)" }}>
                 {search ? "No projects match your search." : "No projects found."}
               </p>
-              {search && (
+              {(search || activeStatus !== "all") && (
                 <button
-                  onClick={() => setSearch("")}
+                  onClick={() => { setSearch(""); setActiveStatus("all"); }}
                   className="mt-2 text-xs underline underline-offset-2"
                   style={{ color: "hsl(142, 50%, 45%)" }}
                   data-testid="button-clear-search"
                 >
-                  Clear search
+                  Clear filters
                 </button>
               )}
             </div>
           ) : (
-            <>
-              <p className="text-xs text-center" style={{ color: "hsl(145, 12%, 45%)" }} data-testid="text-count-projects">
-                Showing <strong style={{ color: "hsl(142, 55%, 55%)" }}>{filtered.length}</strong>{" "}
-                project{filtered.length !== 1 ? "s" : ""}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filtered.map((project, i) => (
-                  <ProjectCard key={`${project.title}-${i}`} {...project} />
-                ))}
-              </div>
-            </>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filtered.map((project, i) => (
+                <ProjectCard key={`${project.title}-${i}`} {...project} />
+              ))}
+            </div>
           )}
         </>
       )}
