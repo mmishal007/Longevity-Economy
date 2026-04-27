@@ -4,13 +4,6 @@ interface HomePageProps {
   onNavigate: (tab: string) => void;
 }
 
-const STATS = [
-  { value: "24+", label: "Member Countries" },
-  { value: "2", label: "Steering Committee" },
-  { value: "22+", label: "Shapers" },
-  { value: "1", label: "Taskforce" },
-];
-
 const PRINCIPLES = [
   {
     icon: Landmark,
@@ -131,33 +124,6 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <FolderOpen className="w-4 h-4" />
             Explore Projects
           </button>
-        </div>
-      </section>
-
-      {/* Stats row */}
-      <section className="relative z-10 max-w-4xl mx-auto px-4 pb-20">
-        <div
-          className="grid grid-cols-2 md:grid-cols-4 gap-px rounded-2xl overflow-hidden"
-          style={{ background: "rgba(52, 211, 100, 0.08)", border: "1px solid rgba(52, 211, 100, 0.12)" }}
-        >
-          {STATS.map((stat, i) => (
-            <div
-              key={i}
-              className="flex flex-col items-center justify-center py-7 px-4 text-center"
-              style={{ background: "hsl(150, 20%, 7%)" }}
-              data-testid={`stat-${stat.label.replace(/\s+/g, "-").toLowerCase()}`}
-            >
-              <span
-                className="text-3xl font-bold mb-1"
-                style={{ color: "hsl(142, 65%, 55%)", fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                {stat.value}
-              </span>
-              <span className="text-xs font-medium" style={{ color: "hsl(145, 12%, 50%)" }}>
-                {stat.label}
-              </span>
-            </div>
-          ))}
         </div>
       </section>
 
