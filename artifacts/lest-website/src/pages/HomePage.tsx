@@ -1,4 +1,4 @@
-import { ArrowRight, Leaf, Users, FolderOpen, Globe, TrendingUp, Shield, Zap } from "lucide-react";
+import { ArrowRight, Leaf, Users, FolderOpen, Landmark, ArrowLeftRight, Briefcase, HeartHandshake, TrendingUp } from "lucide-react";
 
 interface HomePageProps {
   onNavigate: (tab: string) => void;
@@ -11,26 +11,31 @@ const STATS = [
   { value: "1", label: "Taskforce" },
 ];
 
-const PILLARS = [
+const PRINCIPLES = [
   {
-    icon: Globe,
-    title: "Global Network",
-    description: "Connecting longevity economy leaders across continents to share knowledge and drive systemic change.",
+    icon: Landmark,
+    title: "Building resilient public retirement systems",
+    description: "As populations age, public retirement systems face growing challenges with regard to financial sustainability.",
+  },
+  {
+    icon: ArrowLeftRight,
+    title: "From accumulation to decumulation",
+    description: "The global shift from defined benefit to defined contribution plans places greater responsibility on individuals to manage their own financial security.",
+  },
+  {
+    icon: Briefcase,
+    title: "Role of employers in financial well-being",
+    description: "Supporting financial well-being is not just an investment in employees – it is an investment in organizational resilience and success.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Economics of caregiving and long-term care",
+    description: "The growing demand for care services requires urgent policy and workplace solutions to support both carers and care recipients.",
   },
   {
     icon: TrendingUp,
-    title: "Economic Impact",
-    description: "Shaping policies and practices that harness the full potential of the longevity economy worldwide.",
-  },
-  {
-    icon: Shield,
-    title: "Inclusive Futures",
-    description: "Ensuring the benefits of longevity are equitably distributed across all communities and generations.",
-  },
-  {
-    icon: Zap,
-    title: "Innovation-Driven",
-    description: "Accelerating breakthrough solutions in health, finance, work, and social systems for longer lives.",
+    title: "Pathways for economic growth",
+    description: "Flexible social systems are essential for enabling individuals to navigate economic transitions, which in turn allows them to continue contributing meaningfully to long-term economic growth.",
   },
 ];
 
@@ -156,47 +161,59 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Pillars Section */}
+      {/* Longevity Economy Principles */}
       <section className="relative z-10 max-w-5xl mx-auto px-4 pb-24">
         <div className="text-center mb-12">
           <h2
             className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4"
-            style={{ fontFamily: "'Space Grotesk', sans-serif", color: "hsl(140, 15%, 90%)" }}
+            style={{ color: "hsl(140, 15%, 90%)" }}
           >
-            Our Focus Areas
+            Longevity Economy Principles
           </h2>
           <p className="text-sm sm:text-base max-w-xl mx-auto" style={{ color: "hsl(145, 12%, 52%)" }}>
-            The LEST Taskforce operates across four key pillars to shape the longevity economy.
+            The five core principles guiding our work to build sustainable, equitable longevity economies worldwide.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {PILLARS.map((pillar, i) => {
-            const Icon = pillar.icon;
+        <div className="flex flex-col gap-3">
+          {PRINCIPLES.map((principle, i) => {
+            const Icon = principle.icon;
             return (
               <div
                 key={i}
-                className="glass-card rounded-2xl p-6 flex gap-4 group hover:border-green-800 transition-all duration-200"
-                data-testid={`card-pillar-${pillar.title.replace(/\s+/g, "-").toLowerCase()}`}
+                className="glass-card rounded-2xl p-5 sm:p-6 flex gap-5 items-start transition-all duration-200"
+                style={{ borderColor: "rgba(52, 211, 100, 0.1)" }}
+                data-testid={`card-principle-${i + 1}`}
               >
-                <div
-                  className="rounded-xl p-2.5 h-fit flex-shrink-0 mt-0.5"
-                  style={{
-                    background: "rgba(52, 211, 100, 0.1)",
-                    border: "1px solid rgba(52, 211, 100, 0.2)",
-                  }}
-                >
-                  <Icon className="w-5 h-5" style={{ color: "hsl(142, 65%, 55%)" }} />
+                {/* Number + icon column */}
+                <div className="flex flex-col items-center gap-2 flex-shrink-0">
+                  <div
+                    className="rounded-xl p-2.5"
+                    style={{
+                      background: "linear-gradient(135deg, hsl(142, 65%, 20%) 0%, hsl(160, 60%, 22%) 100%)",
+                      border: "1px solid rgba(52, 211, 100, 0.2)",
+                    }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color: "hsl(142, 65%, 60%)" }} />
+                  </div>
+                  <span
+                    className="text-xs font-bold tabular-nums"
+                    style={{ color: "hsl(142, 50%, 35%)" }}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 </div>
-                <div>
+
+                {/* Content */}
+                <div className="min-w-0">
                   <h3
-                    className="font-semibold text-base mb-2"
+                    className="font-semibold text-base sm:text-lg mb-1.5 leading-snug"
                     style={{ color: "hsl(140, 15%, 90%)" }}
                   >
-                    {pillar.title}
+                    {principle.title}
                   </h3>
                   <p className="text-sm leading-relaxed" style={{ color: "hsl(145, 12%, 52%)" }}>
-                    {pillar.description}
+                    {principle.description}
                   </p>
                 </div>
               </div>
