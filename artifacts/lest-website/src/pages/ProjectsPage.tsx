@@ -64,8 +64,9 @@ export default function ProjectsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-end">
-        <div className="relative w-full sm:w-60">
+      {/* Search — centered */}
+      <div className="flex justify-center">
+        <div className="relative w-full sm:w-64">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5" style={{ color: "hsl(142, 50%, 40%)" }} />
           <input
             type="search"
@@ -106,7 +107,7 @@ export default function ProjectsPage() {
             </div>
           ) : (
             <>
-              <p className="text-xs" style={{ color: "hsl(145, 12%, 45%)" }} data-testid="text-count-projects">
+              <p className="text-xs text-center" style={{ color: "hsl(145, 12%, 45%)" }} data-testid="text-count-projects">
                 Showing <strong style={{ color: "hsl(142, 55%, 55%)" }}>{filtered.length}</strong>{" "}
                 project{filtered.length !== 1 ? "s" : ""}
               </p>

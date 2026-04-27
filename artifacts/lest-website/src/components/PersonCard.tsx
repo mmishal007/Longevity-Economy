@@ -1,4 +1,4 @@
-import { User, ExternalLink, Building2, Globe } from "lucide-react";
+import { User, Linkedin, Building2, Globe } from "lucide-react";
 
 interface PersonCardProps {
   name: string;
@@ -107,7 +107,7 @@ export default function PersonCard({ name, title, organization, country, bio, li
             style={{ color: "hsl(142, 60%, 55%)" }}
             data-testid={`link-linkedin-${name.replace(/\s+/g, "-").toLowerCase()}`}
           >
-            <ExternalLink className="w-3 h-3" />
+            <Linkedin className="w-3.5 h-3.5" />
             LinkedIn
           </a>
         )}

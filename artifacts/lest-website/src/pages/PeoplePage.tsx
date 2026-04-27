@@ -12,12 +12,8 @@ const SUB_TABS = [
 
 function matchesType(type: string, subTab: string): boolean {
   const t = (type || "").toLowerCase().trim();
-  if (subTab === "steering") {
-    return t.includes("steering");
-  }
-  if (subTab === "shapers") {
-    return t.includes("shaper") || (!t.includes("steering") && t.length > 0);
-  }
+  if (subTab === "steering") return t.includes("steering");
+  if (subTab === "shapers") return t.includes("shaper") || (!t.includes("steering") && t.length > 0);
   return true;
 }
 
@@ -56,7 +52,8 @@ export default function PeoplePage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+      {/* Controls — centered */}
+      <div className="flex flex-col items-center gap-3">
         {/* Sub-tabs */}
         <div
           className="inline-flex rounded-xl p-1 gap-1"
@@ -81,7 +78,7 @@ export default function PeoplePage() {
         </div>
 
         {/* Search */}
-        <div className="relative w-full sm:w-60">
+        <div className="relative w-full sm:w-64">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5" style={{ color: "hsl(142, 50%, 40%)" }} />
           <input
             type="search"
@@ -107,7 +104,9 @@ export default function PeoplePage() {
           {filtered.length === 0 ? (
             <div className="text-center py-16">
               <p className="text-sm font-medium" style={{ color: "hsl(142, 40%, 45%)" }}>
-                {search ? "No results found for your search." : `No ${activeSubTab === "steering" ? "Steering Committee" : "Shapers Directory"} members found.`}
+                {search
+                  ? "No results found for your search."
+                  : `No ${activeSubTab === "steering" ? "Steering Committee" : "Shapers Directory"} members found.`}
               </p>
               {search && (
                 <button
@@ -122,7 +121,7 @@ export default function PeoplePage() {
             </div>
           ) : (
             <>
-              <p className="text-xs" style={{ color: "hsl(145, 12%, 45%)" }} data-testid="text-count-people">
+              <p className="text-xs text-center" style={{ color: "hsl(145, 12%, 45%)" }} data-testid="text-count-people">
                 Showing <strong style={{ color: "hsl(142, 55%, 55%)" }}>{filtered.length}</strong>{" "}
                 {activeSubTab === "steering" ? "steering committee members" : "shapers"}
               </p>
