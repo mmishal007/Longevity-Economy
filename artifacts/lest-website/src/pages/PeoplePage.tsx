@@ -1,0 +1,130 @@
+import { useState } from "react";
+import { Search } from "lucide-react";
+import { useGoogleSheetData, PEOPLE_GID } from "@/hooks/useGoogleSheetData";
+import PersonCard from "@/components/PersonCard";
+import LoadingState from "@/components/LoadingState";
+import ErrorState from "@/components/ErrorState";
+
+const SUB_TABS = [
+  { id: "steering", label: "Steering Committee" },
+  { id: "shapers", label: "Shapers Directory" },
+];
+
+function matchesType(type: string, subTab: string): boolean {
+  const t = (type || "").toLowerCase().trim();
+  if (subTab === "steering") {
+    return t.includes("steering");
+  }
+  if (subTab === "shapers") {
+    return t.includes("shaper") || (!t.includes("steering") && t.length > 0);
+  }
+  return true;
+}
+
+export default function PeoplePage() {
+  const [activeSubTab, setActiveSubTab] = useState("steering");
+  const [search, setSearch] = useState("");
+  const { data, loading, error } = useGoogleSheetData(PEOPLE_GID);
+
+  const filtered = data
+    .filter((row) => {
+      const name = row["full name"] || row["name"] || row["fullname"] || "";
+      const type = row["type"] || row["category"] || row["role"] || "";
+      if (!name.trim()) return false;
+      if (!matchesType(type, activeSubTab)) return false;
+      if (search.trim()) {
+        const q = search.toLowerCase();
+        return (
+          name.toLowerCase().includes(q) ||
+          (row["organization"] || row["org"] || row["company"] || "").toLowerCase().includes(q) ||
+          (row["title"] || row["position"] || "").toLowerCase().includes(q) ||
+          (row["country"] || "").toLowerCase().includes(q)
+        );
+      }
+      return true;
+    })
+    .map((row) => ({
+      name: row["full name"] || row["name"] || row["fullname"] || "",
+      title: row["title"] || row["position"] || "",
+      organization: row["organization"] || row["org"] || row["company"] || "",
+      type: row["type"] || row["category"] || "",
+      country: row["country"] || row["location"] || "",
+      bio: row["bio"] || row["description"] || row["about"] || "",
+      linkedin: row["linkedin"] || row["linkedin url"] || row["linkedin profile"] || "",
+      image: row["photo url"] || row["image"] || row["photo"] || row["picture"] || row["image url"] || "",
+    }));
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+        <div
+          className="inline-flex rounded-xl p-1 gap-1"
+          style={{ background: "hsl(140, 30%, 91%)" }}
+          data-testid="tabs-people-subtab"
+        >
+          {SUB_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => { setActiveSubTab(tab.id); setSearch(""); }}
+              data-testid={`button-subtab-${tab.id}`}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap ${
+                activeSubTab === tab.id
+                  ? "bg-white text-green-800 shadow-sm"
+                  : "text-green-700 hover:text-green-800"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full sm:w-64">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-400" />
+          <input
+            type="search"
+            placeholder="Search people..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            data-testid="input-search-people"
+            className="w-full pl-9 pr-4 py-2 rounded-xl border border-green-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-green-400/50 focus:border-green-400 placeholder:text-gray-400"
+          />
+        </div>
+      </div>
+
+      {loading && <LoadingState message="Loading people..." />}
+      {error && !loading && <ErrorState message={error} />}
+
+      {!loading && !error && (
+        <>
+          {filtered.length === 0 ? (
+            <div className="text-center py-16">
+              <p className="text-green-600 font-medium">
+                {search ? "No results found for your search." : `No ${activeSubTab === "steering" ? "Steering Committee" : "Shapers Directory"} members found.`}
+              </p>
+              {search && (
+                <button
+                  onClick={() => setSearch("")}
+                  className="mt-2 text-sm text-green-500 underline underline-offset-2"
+                  data-testid="button-clear-search"
+                >
+                  Clear search
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              <p className="text-sm text-green-600" data-testid="text-count-people">
+                Showing <strong>{filtered.length}</strong> {activeSubTab === "steering" ? "steering committee members" : "shapers"}
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {filtered.map((person, i) => (
+                  <PersonCard key={`${person.name}-${i}`} {...person} />
+                ))}
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
