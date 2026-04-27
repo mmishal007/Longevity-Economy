@@ -56,16 +56,10 @@ export default function ProjectsPage() {
     new Set(allProjects.map((p) => p.status).filter(Boolean))
   ).sort();
 
-  const statusTabs = [
-    { id: "all", label: "All" },
-    ...uniqueStatuses.map((s) => ({ id: s.toLowerCase(), label: s })),
-  ];
+  const statusTabs = uniqueStatuses.map((s) => ({ id: s.toLowerCase(), label: s }));
 
   const tabCounts = statusTabs.reduce<Record<string, number>>((acc, tab) => {
-    acc[tab.id] =
-      tab.id === "all"
-        ? allProjects.length
-        : allProjects.filter((p) => p.status.toLowerCase() === tab.id).length;
+    acc[tab.id] = allProjects.filter((p) => p.status.toLowerCase() === tab.id).length;
     return acc;
   }, {});
 
