@@ -79,7 +79,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         {/* Headline */}
         <h1
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
-          style={{ fontFamily: "'Playfair Display', serif", letterSpacing: "-1.5px" }}
+          style={{ fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1.5px" }}
         >
           <span className="text-gradient-green">Shaping the Future</span>
           <br />
@@ -144,7 +144,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             >
               <span
                 className="text-3xl font-bold mb-1"
-                style={{ color: "hsl(142, 65%, 55%)", fontFamily: "'Playfair Display', serif" }}
+                style={{ color: "hsl(142, 65%, 55%)", fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 {stat.value}
               </span>
@@ -161,7 +161,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         <div className="text-center mb-12">
           <h2
             className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4"
-            style={{ fontFamily: "'Playfair Display', serif", color: "hsl(140, 15%, 90%)" }}
+            style={{ fontFamily: "'Space Grotesk', sans-serif", color: "hsl(140, 15%, 90%)" }}
           >
             Our Focus Areas
           </h2>
@@ -229,7 +229,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           </p>
           <h2
             className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4"
-            style={{ fontFamily: "'Playfair Display', serif", color: "white" }}
+            style={{ fontFamily: "'Space Grotesk', sans-serif", color: "white" }}
           >
             Join the Longevity Movement
           </h2>

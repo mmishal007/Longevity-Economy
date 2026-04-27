@@ -82,7 +82,7 @@ function App() {
               <div className="mb-8">
                 <h2
                   className="text-2xl sm:text-3xl font-bold mb-2"
-                  style={{ fontFamily: "'Playfair Display', serif", color: "hsl(140, 15%, 90%)" }}
+                  style={{ fontFamily: "'Space Grotesk', sans-serif", color: "hsl(140, 15%, 90%)" }}
                 >
                   {activeTab === "people" ? "People" : "Projects"}
                 </h2>

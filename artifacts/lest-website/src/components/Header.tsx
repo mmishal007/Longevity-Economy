@@ -14,7 +14,7 @@ export default function Header() {
             LEST
           </span>
         </div>
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
           Longevity Economy<br className="hidden sm:block" />
           <span className="sm:hidden"> </span>Shapers Taskforce
         </h1>
