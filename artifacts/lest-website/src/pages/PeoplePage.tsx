@@ -5,7 +5,7 @@ import PersonCard from "@/components/PersonCard";
 import LoadingState from "@/components/LoadingState";
 import ErrorState from "@/components/ErrorState";
 
-const SUB_TABS = [
+const SUB_TAB_IDS = [
   { id: "steering", label: "Steering Committee" },
   { id: "shapers", label: "Shapers Directory" },
 ];
@@ -21,6 +21,15 @@ export default function PeoplePage() {
   const [activeSubTab, setActiveSubTab] = useState("steering");
   const [search, setSearch] = useState("");
   const { data, loading, error } = useGoogleSheetData(PEOPLE_GID);
+
+  const tabCounts = SUB_TAB_IDS.reduce<Record<string, number>>((acc, tab) => {
+    acc[tab.id] = data.filter((row) => {
+      const name = row["full name"] || row["name"] || row["fullname"] || "";
+      const type = row["type"] || row["category"] || row["role"] || "";
+      return name.trim() && matchesType(type, tab.id);
+    }).length;
+    return acc;
+  }, {});
 
   const filtered = data
     .filter((row) => {
@@ -60,12 +69,12 @@ export default function PeoplePage() {
           style={{ background: "rgba(52, 211, 100, 0.06)", border: "1px solid rgba(52, 211, 100, 0.1)" }}
           data-testid="tabs-people-subtab"
         >
-          {SUB_TABS.map((tab) => (
+          {SUB_TAB_IDS.map((tab) => (
             <button
               key={tab.id}
               onClick={() => { setActiveSubTab(tab.id); setSearch(""); }}
               data-testid={`button-subtab-${tab.id}`}
-              className="px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap"
               style={{
                 background: activeSubTab === tab.id ? "rgba(52, 211, 100, 0.15)" : "transparent",
                 color: activeSubTab === tab.id ? "hsl(142, 65%, 60%)" : "hsl(145, 12%, 48%)",
@@ -73,6 +82,17 @@ export default function PeoplePage() {
               }}
             >
               {tab.label}
+              {!loading && tabCounts[tab.id] > 0 && (
+                <span
+                  className="inline-flex items-center justify-center rounded-full text-xs min-w-[18px] h-[18px] px-1 font-bold"
+                  style={{
+                    background: activeSubTab === tab.id ? "rgba(52,211,100,0.25)" : "rgba(52,211,100,0.08)",
+                    color: activeSubTab === tab.id ? "hsl(142,65%,62%)" : "hsl(142,40%,48%)",
+                  }}
+                >
+                  {tabCounts[tab.id]}
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -121,10 +141,6 @@ export default function PeoplePage() {
             </div>
           ) : (
             <>
-              <p className="text-xs text-center" style={{ color: "hsl(145, 12%, 45%)" }} data-testid="text-count-people">
-                Showing <strong style={{ color: "hsl(142, 55%, 55%)" }}>{filtered.length}</strong>{" "}
-                {activeSubTab === "steering" ? "steering committee members" : "shapers"}
-              </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filtered.map((person, i) => (
                   <PersonCard key={`${person.name}-${i}`} {...person} />
