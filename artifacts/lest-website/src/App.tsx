@@ -194,47 +194,49 @@ function App() {
           </p>
         </footer>
 
-        {/* ── Mobile bottom nav (hidden on desktop) ─────────────── */}
-        <nav
-          className="sm:hidden fixed bottom-0 left-0 right-0 z-50"
-          aria-label="Mobile navigation"
-          style={{
-            background: "rgba(6, 14, 9, 0.75)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-            borderTop: "1px solid rgba(100, 200, 120, 0.12)",
-            boxShadow: "0 -4px 24px rgba(0,0,0,0.3)",
-          }}
-        >
-          <div className="flex items-center justify-around px-2 py-2 pb-3">
-            {TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  data-testid={`button-tab-mobile-${tab.id}`}
-                  className="flex flex-col items-center gap-1 px-5 py-1.5 rounded-2xl interactive"
-                  style={{
-                    background: isActive
-                      ? "rgba(52, 211, 100, 0.12)"
-                      : "transparent",
-                    color: isActive
-                      ? "hsl(142, 65%, 60%)"
-                      : "hsl(145, 12%, 48%)",
-                    minWidth: "64px",
-                  }}
-                  aria-selected={isActive}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span className="text-xs font-medium">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </nav>
       </div>
+
+      {/* ── Mobile bottom nav — outside animated container so position:fixed works ── */}
+      <nav
+        className="sm:hidden"
+        aria-label="Mobile navigation"
+        style={{
+          position: "fixed",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: 100,
+          background: "rgba(6, 14, 9, 0.82)",
+          backdropFilter: "blur(24px)",
+          WebkitBackdropFilter: "blur(24px)",
+          borderTop: "1px solid rgba(100, 200, 120, 0.12)",
+          boxShadow: "0 -4px 24px rgba(0,0,0,0.35)",
+        }}
+      >
+        <div className="flex items-center justify-around px-2 py-2 pb-3">
+          {TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                data-testid={`button-tab-mobile-${tab.id}`}
+                className="flex flex-col items-center gap-1 px-5 py-1.5 rounded-2xl interactive"
+                style={{
+                  background: isActive ? "rgba(52, 211, 100, 0.12)" : "transparent",
+                  color: isActive ? "hsl(142, 65%, 60%)" : "hsl(145, 12%, 48%)",
+                  minWidth: "64px",
+                }}
+                aria-selected={isActive}
+              >
+                <Icon className="w-5 h-5" />
+                <span className="text-xs font-medium">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </QueryClientProvider>
   );
 }
