@@ -39,9 +39,7 @@ function App() {
                 <span
                   className="text-sm font-semibold hidden sm:block"
                   style={{ color: "hsl(140, 15%, 85%)" }}
-                >
-                  LEST
-                </span>
+                >Longevity Economy</span>
               </button>
 
               {/* Nav links */}
