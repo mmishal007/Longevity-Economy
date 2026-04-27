@@ -39,7 +39,7 @@ export default function ProjectsPage() {
 
   const filtered = data
     .filter((row) => {
-      const title = row["title"] || row["project"] || row["project name"] || row["name"] || "";
+      const title = row["project name"] || row["title"] || row["project"] || row["name"] || "";
       if (!title.trim()) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
@@ -54,10 +54,10 @@ export default function ProjectsPage() {
       return true;
     })
     .map((row) => ({
-      title: row["title"] || row["project"] || row["project name"] || row["name"] || "",
+      title: row["project name"] || row["title"] || row["project"] || row["name"] || "",
       description: row["description"] || row["summary"] || row["details"] || "",
       status: row["status"] || row["stage"] || "",
-      lead: row["lead"] || row["lead person"] || row["owner"] || row["contact"] || "",
+      lead: row["shaper hub"] || row["lead"] || row["lead person"] || row["owner"] || row["contact"] || "",
       category: row["category"] || row["type"] || row["theme"] || "",
       link: row["link"] || row["url"] || row["website"] || "",
     }));
