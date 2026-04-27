@@ -20,8 +20,8 @@ export default function PersonCard({ name, title, organization, country, bio, li
 
   return (
     <div
-      className="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-green-900 transition-all duration-200 group"
-      style={{ borderColor: "rgba(52, 211, 100, 0.1)" }}
+      className="liquid-glass rounded-2xl overflow-hidden flex flex-col interactive group"
+      style={{}}
       data-testid={`card-person-${name.replace(/\s+/g, "-").toLowerCase()}`}
     >
       <div

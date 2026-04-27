@@ -35,95 +35,69 @@ const PRINCIPLES = [
 export default function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div className="relative overflow-hidden">
-      {/* Background glow orbs */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full opacity-20"
-          style={{
-            background: "radial-gradient(circle, hsl(142, 70%, 35%) 0%, transparent 70%)",
-            filter: "blur(60px)",
-          }}
-        />
-        <div
-          className="absolute top-1/3 -right-32 w-[500px] h-[500px] rounded-full opacity-15"
-          style={{
-            background: "radial-gradient(circle, hsl(160, 65%, 38%) 0%, transparent 70%)",
-            filter: "blur(80px)",
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-1/3 w-[400px] h-[400px] rounded-full opacity-10"
-          style={{
-            background: "radial-gradient(circle, hsl(120, 55%, 30%) 0%, transparent 70%)",
-            filter: "blur(100px)",
-          }}
-        />
-      </div>
 
       {/* Hero Section */}
       <section className="relative z-10 pt-24 pb-20 px-4 text-center max-w-5xl mx-auto">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8 text-xs font-semibold tracking-widest uppercase"
-          style={{
-            background: "rgba(52, 211, 100, 0.1)",
-            border: "1px solid rgba(52, 211, 100, 0.25)",
-            color: "hsl(142, 65%, 60%)",
-          }}
-        >
-          <Leaf className="w-3 h-3" />
-          Longevity Economy Shapers Taskforce
-        </div>
-
-        {/* Headline */}
-        <h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
-          style={{ fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1.5px" }}
-        >
-          <span className="text-gradient-green">Shaping the Future</span>
-          <br />
-          <span className="text-white">of Longevity</span>
-        </h1>
-
-        {/* Subheadline */}
-        <p
-          className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
-          style={{ color: "hsl(145, 15%, 60%)", letterSpacing: "-0.3px" }}
-        >
-          A global taskforce of leaders, innovators, and changemakers collaborating to build equitable,
-          inclusive, and thriving longevity economies worldwide.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            onClick={() => onNavigate("people")}
-            data-testid="button-hero-explore-people"
-            className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 hover:scale-[1.03] glow-green"
+        {/* Glass hero container */}
+        <div className="liquid-glass-strong px-8 py-14 sm:px-14 sm:py-16 mx-auto max-w-3xl">
+          {/* Badge */}
+          <div
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8 text-xs font-semibold tracking-widest uppercase"
             style={{
-              background: "linear-gradient(135deg, hsl(142, 65%, 38%) 0%, hsl(160, 60%, 40%) 100%)",
-              color: "white",
-              boxShadow: "inset 0px 1px 0px rgba(255,255,255,0.2), 0 4px 24px rgba(52, 211, 100, 0.3)",
+              background: "rgba(52, 211, 100, 0.12)",
+              color: "hsl(142, 65%, 60%)",
             }}
           >
-            <Users className="w-4 h-4" />
-            Meet the Shapers
-            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </button>
+            <Leaf className="w-3 h-3" />
+            Longevity Economy Shapers Taskforce
+          </div>
 
-          <button
-            onClick={() => onNavigate("projects")}
-            data-testid="button-hero-explore-projects"
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 hover:scale-[1.02]"
-            style={{
-              background: "rgba(52, 211, 100, 0.08)",
-              border: "1px solid rgba(52, 211, 100, 0.2)",
-              color: "hsl(142, 60%, 65%)",
-              boxShadow: "inset 0px 1px 0px rgba(52, 211, 100, 0.1)",
-            }}
+          {/* Headline */}
+          <h1
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
+            style={{ fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1.5px" }}
           >
-            <FolderOpen className="w-4 h-4" />
-            Explore Projects
-          </button>
+            <span className="text-gradient-green">Shaping the Future</span>
+            <br />
+            <span className="text-white">of Longevity</span>
+          </h1>
+
+          {/* Subheadline */}
+          <p
+            className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
+            style={{ color: "hsl(145, 15%, 72%)", letterSpacing: "-0.3px" }}
+          >
+            A global taskforce of leaders, innovators, and changemakers collaborating to build equitable,
+            inclusive, and thriving longevity economies worldwide.
+          </p>
+
+          {/* CTAs */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button
+              onClick={() => onNavigate("people")}
+              data-testid="button-hero-explore-people"
+              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold interactive glow-green"
+              style={{
+                background: "linear-gradient(135deg, hsl(142, 65%, 38%) 0%, hsl(160, 60%, 40%) 100%)",
+                color: "white",
+                boxShadow: "inset 0px 1px 0px rgba(255,255,255,0.2), 0 4px 24px rgba(52, 211, 100, 0.3)",
+              }}
+            >
+              <Users className="w-4 h-4" />
+              Meet the Shapers
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </button>
+
+            <button
+              onClick={() => onNavigate("projects")}
+              data-testid="button-hero-explore-projects"
+              className="liquid-glass-strong inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold interactive"
+              style={{ color: "hsl(142, 60%, 65%)" }}
+            >
+              <FolderOpen className="w-4 h-4" />
+              Explore Projects
+            </button>
+          </div>
         </div>
       </section>
 
@@ -132,11 +106,11 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         <div className="text-center mb-12">
           <h2
             className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4"
-            style={{ color: "hsl(140, 15%, 90%)" }}
+            style={{ color: "hsl(140, 15%, 92%)" }}
           >
             Longevity Economy Principles
           </h2>
-          <p className="text-sm sm:text-base max-w-xl mx-auto" style={{ color: "hsl(145, 12%, 52%)" }}>
+          <p className="text-sm sm:text-base max-w-xl mx-auto" style={{ color: "hsl(145, 12%, 60%)" }}>
             The five core principles guiding our work to build sustainable, equitable longevity economies worldwide.
           </p>
         </div>
@@ -147,8 +121,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             return (
               <div
                 key={i}
-                className="glass-card rounded-2xl p-5 sm:p-6 flex gap-5 items-start transition-all duration-200"
-                style={{ borderColor: "rgba(52, 211, 100, 0.1)" }}
+                className="liquid-glass p-5 sm:p-6 flex gap-5 items-start interactive"
                 data-testid={`card-principle-${i + 1}`}
               >
                 {/* Number + icon column */}
@@ -156,15 +129,14 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   <div
                     className="rounded-xl p-2.5"
                     style={{
-                      background: "linear-gradient(135deg, hsl(142, 65%, 20%) 0%, hsl(160, 60%, 22%) 100%)",
-                      border: "1px solid rgba(52, 211, 100, 0.2)",
+                      background: "linear-gradient(135deg, hsl(142, 65%, 18%) 0%, hsl(160, 60%, 20%) 100%)",
                     }}
                   >
                     <Icon className="w-5 h-5" style={{ color: "hsl(142, 65%, 60%)" }} />
                   </div>
                   <span
                     className="text-xs font-bold tabular-nums"
-                    style={{ color: "hsl(142, 50%, 35%)" }}
+                    style={{ color: "hsl(142, 50%, 38%)" }}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -174,11 +146,11 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 <div className="min-w-0">
                   <h3
                     className="font-semibold text-base sm:text-lg mb-1.5 leading-snug"
-                    style={{ color: "hsl(140, 15%, 90%)" }}
+                    style={{ color: "hsl(140, 15%, 92%)" }}
                   >
                     {principle.title}
                   </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "hsl(145, 12%, 52%)" }}>
+                  <p className="text-sm leading-relaxed" style={{ color: "hsl(145, 12%, 58%)" }}>
                     {principle.description}
                   </p>
                 </div>
@@ -190,20 +162,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
       {/* Bottom CTA band */}
       <section className="relative z-10 max-w-5xl mx-auto px-4 pb-24">
-        <div
-          className="rounded-3xl p-8 sm:p-12 text-center overflow-hidden relative"
-          style={{
-            background: "linear-gradient(135deg, hsl(145, 30%, 10%) 0%, hsl(155, 25%, 12%) 100%)",
-            border: "1px solid rgba(52, 211, 100, 0.15)",
-          }}
-        >
-          <div
-            className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-32 opacity-30"
-            style={{
-              background: "radial-gradient(ellipse, hsl(142, 65%, 35%) 0%, transparent 70%)",
-              filter: "blur(30px)",
-            }}
-          />
+        <div className="liquid-glass-strong p-8 sm:p-12 text-center">
           <p
             className="text-xs font-semibold tracking-widest uppercase mb-4"
             style={{ color: "hsl(142, 55%, 55%)" }}
@@ -218,7 +177,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           </h2>
           <p
             className="text-sm sm:text-base max-w-md mx-auto mb-8 leading-relaxed"
-            style={{ color: "hsl(145, 12%, 58%)" }}
+            style={{ color: "hsl(145, 12%, 62%)" }}
           >
             Explore our global community of shapers and projects driving meaningful change in the longevity economy.
           </p>
@@ -226,7 +185,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <button
               onClick={() => onNavigate("people")}
               data-testid="button-cta-people"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold interactive"
               style={{
                 background: "linear-gradient(135deg, hsl(142, 65%, 38%), hsl(160, 60%, 40%))",
                 color: "white",
@@ -239,12 +198,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <button
               onClick={() => onNavigate("projects")}
               data-testid="button-cta-projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-[1.02]"
-              style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                color: "hsl(140, 15%, 85%)",
-              }}
+              className="liquid-glass inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold interactive"
+              style={{ color: "hsl(140, 15%, 85%)" }}
             >
               <FolderOpen className="w-4 h-4" />
               View Projects

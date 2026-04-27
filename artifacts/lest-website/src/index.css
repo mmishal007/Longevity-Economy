@@ -166,27 +166,100 @@
   }
 }
 
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 @layer utilities {
   input[type="search"]::-webkit-search-cancel-button {
     @apply hidden;
   }
 
+  /* Legacy nav / card helpers kept for any remaining references */
   .glass-nav {
-    background: rgba(10, 20, 14, 0.55);
+    background: rgba(6, 14, 9, 0.45);
     backdrop-filter: blur(40px);
     -webkit-backdrop-filter: blur(40px);
-    border: 1px solid rgba(100, 200, 120, 0.15);
-    box-shadow: inset 0px 1px 0px rgba(100, 200, 120, 0.1), 0 8px 32px rgba(0,0,0,0.4);
+    border-bottom: 1px solid rgba(100, 200, 120, 0.1);
   }
 
   .glass-card {
-    background: rgba(12, 24, 16, 0.7);
+    background: rgba(8, 18, 11, 0.35);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(100, 200, 120, 0.12);
-    box-shadow: inset 0px 1px 0px rgba(100, 200, 120, 0.08);
+    border: 1px solid rgba(100, 200, 120, 0.1);
   }
 
+  /* ── Liquid Glass ─────────────────────────────────────────── */
+  .liquid-glass {
+    background: rgba(8, 22, 12, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      transparent 45%,
+      rgba(255, 255, 255, 0.12) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .liquid-glass-strong {
+    background: rgba(6, 18, 10, 0.35);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.25),
+      inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    border-radius: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .liquid-glass-strong::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      transparent 45%,
+      rgba(255, 255, 255, 0.14) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ── Interactions ─────────────────────────────────────────── */
+  .interactive {
+    transition: transform 0.2s ease;
+  }
+  .interactive:hover  { transform: scale(1.05); }
+  .interactive:active { transform: scale(0.95); }
+
+  /* ── Glows / gradients ────────────────────────────────────── */
   .glow-green {
     box-shadow: 0 0 40px rgba(52, 211, 100, 0.25), 0 0 80px rgba(52, 211, 100, 0.1);
   }
@@ -196,5 +269,10 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+
+  /* ── Page fade-in ─────────────────────────────────────────── */
+  .animate-fade-in {
+    animation: fade-in 0.7s ease-out both;
   }
 }

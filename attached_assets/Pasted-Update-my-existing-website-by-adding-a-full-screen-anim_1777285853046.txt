@@ -1,0 +1,83 @@
+Update my existing website by adding a full-screen animated background with a liquid glass morphism overlay, without changing my current layout, content, or structure.
+
+🎥 Background Layer
+Add a full-screen background layer behind all content
+Use either:
+My existing rotating globe animation, OR
+Fallback video:
+https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260315_073750_51473149-4350-4920-ae24-c8214286f323.mp4
+
+Specs:
+
+position: fixed
+inset: 0
+width/height: 100%
+object-fit: cover
+z-index: 0
+autoplay, loop, muted, playsinline
+Slight dark overlay (rgba(0,0,0,0.25)) for readability
+🧊 Glass Morphism Layer (Core Feature)
+
+Apply a liquid glass effect to key containers only, not everything.
+
+Create reusable classes:
+
+.liquid-glass
+background: rgba(255,255,255,0.01)
+backdrop-filter: blur(6px)
+box-shadow: inset 0 1px 1px rgba(255,255,255,0.08)
+border-radius: 1rem
+position: relative
+overflow: hidden
+.liquid-glass-strong
+background: rgba(255,255,255,0.02)
+backdrop-filter: blur(40px)
+box-shadow:
+0 8px 32px rgba(0,0,0,0.1)
+inset 0 1px 1px rgba(255,255,255,0.12)
+border-radius: 1.5rem
+✨ Glass Edge Effect (Important)
+
+Add a ::before pseudo-element to both classes:
+
+subtle vertical gradient edge:
+rgba(255,255,255,0.4) → transparent → rgba(255,255,255,0.4)
+use masking (mask-composite or -webkit-mask-composite: xor)
+this replaces borders entirely
+🎨 Colour System
+Strict grayscale only (no colours)
+Text hierarchy:
+primary: white
+secondary: white/80
+tertiary: white/60
+Background stays dark due to video overlay
+🔤 Typography
+Font: Poppins (all text)
+Optional accent: Source Serif 4 (only for italic/emphasis)
+Headings: medium weight (500)
+🧱 How to Apply (Important)
+
+Do NOT redesign layout.
+
+Instead, wrap or enhance existing sections:
+
+Navbar → .liquid-glass
+Hero content container → .liquid-glass-strong
+Cards / sections → .liquid-glass
+Buttons → .liquid-glass-strong rounded-full
+🎯 Interaction Details
+All interactive elements:
+hover: scale(1.05)
+active: scale(0.95)
+transition: transform 0.2s ease
+No borders anywhere
+Keep everything soft and minimal
+⚙️ Layering Rules
+Background: z-0
+Overlay (optional dim layer): z-5
+Content: z-10
+Ensure all content remains clickable
+🧪 Optional Enhancements
+Add subtle noise/grain overlay for texture
+Slight parallax effect on scroll (background moves slower)
+Smooth fade-in on page load

@@ -42,8 +42,8 @@ function StatusBadge({ status }: { status: string }) {
 export default function ProjectCard({ title, description, status, lead, category, link }: ProjectCardProps) {
   return (
     <div
-      className="glass-card rounded-2xl overflow-hidden flex flex-col transition-all duration-200"
-      style={{ borderColor: "rgba(52, 211, 100, 0.1)" }}
+      className="liquid-glass rounded-2xl overflow-hidden flex flex-col interactive"
+      style={{}}
       data-testid={`card-project-${title.replace(/\s+/g, "-").toLowerCase()}`}
     >
       <div

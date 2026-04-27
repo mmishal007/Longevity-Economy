@@ -13,22 +13,55 @@ const TABS = [
   { id: "projects", label: "Projects", icon: FolderOpen },
 ];
 
+const VIDEO_URL =
+  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260315_073750_51473149-4350-4920-ae24-c8214286f323.mp4";
+
 function App() {
   const [activeTab, setActiveTab] = useState("home");
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="min-h-screen bg-background text-foreground">
+      {/* ── Video background ─────────────────────────────────── */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        style={{
+          position: "fixed",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          zIndex: 0,
+        }}
+      >
+        <source src={VIDEO_URL} type="video/mp4" />
+      </video>
 
-        {/* Glass Navbar */}
+      {/* ── Dark overlay ─────────────────────────────────────── */}
+      <div
+        style={{
+          position: "fixed",
+          inset: 0,
+          background: "rgba(0, 0, 0, 0.45)",
+          zIndex: 5,
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* ── App shell ────────────────────────────────────────── */}
+      <div className="relative min-h-screen text-foreground animate-fade-in" style={{ zIndex: 10 }}>
+
+        {/* Navbar */}
         <div className="sticky top-0 z-50 w-full">
-          <div className="glass-nav">
+          <div className="liquid-glass" style={{ borderRadius: 0 }}>
             <nav className="max-w-5xl mx-auto px-4 flex items-center justify-between h-14" aria-label="Main navigation">
               {/* Logo */}
               <button
                 onClick={() => setActiveTab("home")}
                 data-testid="button-logo"
-                className="flex items-center gap-2.5 group"
+                className="flex items-center gap-2.5 interactive"
               >
                 <div
                   className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
@@ -52,11 +85,12 @@ function App() {
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
                       data-testid={`button-tab-${tab.id}`}
-                      className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-150"
+                      className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium interactive"
                       style={{
-                        background: isActive ? "rgba(52, 211, 100, 0.12)" : "transparent",
+                        background: isActive ? "rgba(52, 211, 100, 0.15)" : "transparent",
                         color: isActive ? "hsl(142, 65%, 60%)" : "hsl(145, 12%, 55%)",
-                        border: isActive ? "1px solid rgba(52, 211, 100, 0.2)" : "1px solid transparent",
+                        boxShadow: isActive ? "inset 0 1px 1px rgba(255,255,255,0.08)" : "none",
+                        transition: "background 0.15s ease, color 0.15s ease, transform 0.2s ease",
                       }}
                       aria-selected={isActive}
                     >
@@ -76,7 +110,6 @@ function App() {
 
           {activeTab !== "home" && (
             <div className="max-w-5xl mx-auto px-4 py-8">
-              {/* Page header */}
               <div className="mb-8">
                 <h2
                   className="text-2xl sm:text-3xl font-bold mb-2"
@@ -100,7 +133,7 @@ function App() {
         {/* Footer */}
         <footer
           className="mt-8 py-8 text-center text-xs border-t"
-          style={{ borderColor: "hsl(145, 15%, 14%)", color: "hsl(145, 12%, 40%)" }}
+          style={{ borderColor: "rgba(100, 200, 120, 0.1)", color: "hsl(145, 12%, 40%)" }}
         >
           <div className="flex items-center justify-center gap-2 mb-2">
             <div
