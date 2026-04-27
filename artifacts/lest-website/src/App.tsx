@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Home, Users, FolderOpen, Leaf } from "lucide-react";
+import { Home, Users, FolderOpen, Leaf, Info } from "lucide-react";
 import HomePage from "@/pages/HomePage";
 import PeoplePage from "@/pages/PeoplePage";
 import ProjectsPage from "@/pages/ProjectsPage";
+import AboutPage from "@/pages/AboutPage";
 
 const queryClient = new QueryClient();
 
@@ -11,6 +12,7 @@ const TABS = [
   { id: "home", label: "Home", icon: Home },
   { id: "people", label: "People", icon: Users },
   { id: "projects", label: "Projects", icon: FolderOpen },
+  { id: "about", label: "About", icon: Info },
 ];
 
 const VIDEO_URL =
@@ -152,17 +154,20 @@ function App() {
                     color: "hsl(140, 15%, 90%)",
                   }}
                 >
-                  {activeTab === "people" ? "People" : "Projects"}
+                  {activeTab === "people" ? "People" : activeTab === "projects" ? "Projects" : "About"}
                 </h2>
                 <p className="text-sm" style={{ color: "hsl(145, 12%, 50%)" }}>
                   {activeTab === "people"
                     ? "Meet the steering committee and shapers driving the longevity economy."
-                    : "Explore the projects shaping the future of longevity."}
+                    : activeTab === "projects"
+                    ? "Explore the projects shaping the future of longevity."
+                    : "What counts as a Longevity Economy project, and how to build one."}
                 </p>
               </div>
 
               {activeTab === "people" && <PeoplePage />}
               {activeTab === "projects" && <ProjectsPage />}
+              {activeTab === "about" && <AboutPage />}
             </div>
           )}
         </main>
