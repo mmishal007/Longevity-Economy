@@ -57,9 +57,10 @@ export default function PeoplePage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+        {/* Sub-tabs */}
         <div
           className="inline-flex rounded-xl p-1 gap-1"
-          style={{ background: "hsl(140, 30%, 91%)" }}
+          style={{ background: "rgba(52, 211, 100, 0.06)", border: "1px solid rgba(52, 211, 100, 0.1)" }}
           data-testid="tabs-people-subtab"
         >
           {SUB_TABS.map((tab) => (
@@ -67,26 +68,33 @@ export default function PeoplePage() {
               key={tab.id}
               onClick={() => { setActiveSubTab(tab.id); setSearch(""); }}
               data-testid={`button-subtab-${tab.id}`}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap ${
-                activeSubTab === tab.id
-                  ? "bg-white text-green-800 shadow-sm"
-                  : "text-green-700 hover:text-green-800"
-              }`}
+              className="px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap"
+              style={{
+                background: activeSubTab === tab.id ? "rgba(52, 211, 100, 0.15)" : "transparent",
+                color: activeSubTab === tab.id ? "hsl(142, 65%, 60%)" : "hsl(145, 12%, 48%)",
+                border: activeSubTab === tab.id ? "1px solid rgba(52, 211, 100, 0.2)" : "1px solid transparent",
+              }}
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        <div className="relative w-full sm:w-64">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-400" />
+        {/* Search */}
+        <div className="relative w-full sm:w-60">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5" style={{ color: "hsl(142, 50%, 40%)" }} />
           <input
             type="search"
             placeholder="Search people..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             data-testid="input-search-people"
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-green-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-green-400/50 focus:border-green-400 placeholder:text-gray-400"
+            className="w-full pl-9 pr-4 py-2 rounded-xl text-sm focus:outline-none placeholder:text-sm"
+            style={{
+              background: "rgba(52, 211, 100, 0.05)",
+              border: "1px solid rgba(52, 211, 100, 0.12)",
+              color: "hsl(140, 15%, 85%)",
+            }}
           />
         </div>
       </div>
@@ -98,13 +106,14 @@ export default function PeoplePage() {
         <>
           {filtered.length === 0 ? (
             <div className="text-center py-16">
-              <p className="text-green-600 font-medium">
+              <p className="text-sm font-medium" style={{ color: "hsl(142, 40%, 45%)" }}>
                 {search ? "No results found for your search." : `No ${activeSubTab === "steering" ? "Steering Committee" : "Shapers Directory"} members found.`}
               </p>
               {search && (
                 <button
                   onClick={() => setSearch("")}
-                  className="mt-2 text-sm text-green-500 underline underline-offset-2"
+                  className="mt-2 text-xs underline underline-offset-2"
+                  style={{ color: "hsl(142, 50%, 45%)" }}
                   data-testid="button-clear-search"
                 >
                   Clear search
@@ -113,8 +122,9 @@ export default function PeoplePage() {
             </div>
           ) : (
             <>
-              <p className="text-sm text-green-600" data-testid="text-count-people">
-                Showing <strong>{filtered.length}</strong> {activeSubTab === "steering" ? "steering committee members" : "shapers"}
+              <p className="text-xs" style={{ color: "hsl(145, 12%, 45%)" }} data-testid="text-count-people">
+                Showing <strong style={{ color: "hsl(142, 55%, 55%)" }}>{filtered.length}</strong>{" "}
+                {activeSubTab === "steering" ? "steering committee members" : "shapers"}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filtered.map((person, i) => (
