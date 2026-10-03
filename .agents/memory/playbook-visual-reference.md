@@ -15,6 +15,12 @@ Use a modern gradient aesthetic within the playbook palette rather than treating
 
 **How to apply:** Blend the reference colors in backgrounds, feature panels, and controls while preserving readable text contrast.
 
+Keep the original revolving globe animation within the gradient theme.
+
+**Why:** After the visual refresh, the user explicitly asked to bring back the revolving globe with the current theme.
+
+**How to apply:** Preserve the animation in future visual updates and blend it with the palette without sacrificing text readability.
+
 Inspect rendered PDF pages when interpreting the reference. Raw text extraction includes overlapping or duplicated hex labels, so it can associate a color with the wrong swatch.
 
 **Why:** The uploaded PDF's text extraction repeated green and blue labels in conflicting positions; the rendered palette clarified the intended colors.

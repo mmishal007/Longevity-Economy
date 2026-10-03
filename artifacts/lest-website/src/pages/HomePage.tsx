@@ -1,4 +1,5 @@
 import { ArrowRight, Leaf, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
+import GlobeBackground from "@/components/GlobeBackground";
 
 interface HomePageProps {
   onNavigate: (tab: string) => void;
@@ -49,8 +50,9 @@ const BLOCKS = [
 export default function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div className="animate-fade-in">
-      <section className="pb-gradient-hero">
-        <div className="max-w-5xl mx-auto px-4 pt-14 pb-14 sm:pt-20 sm:pb-24 min-h-[65dvh] flex flex-col justify-center gap-10 sm:gap-14">
+      <section className="pb-gradient-hero pb-globe-hero">
+        <GlobeBackground />
+        <div className="relative z-10 max-w-5xl mx-auto px-4 pt-14 pb-14 sm:pt-20 sm:pb-24 min-h-[65dvh] flex flex-col justify-center gap-10 sm:gap-14">
           <div className="pb-eyebrow inline-flex items-center gap-2" style={{ color: "var(--bright-green)" }}>
             <Leaf className="w-4 h-4" />
             <span>Longevity Economy Shapers Taskforce</span>
