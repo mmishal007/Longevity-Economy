@@ -21,6 +21,12 @@ Keep the original revolving globe animation within the gradient theme.
 
 **How to apply:** Preserve the animation in future visual updates and blend it with the palette without sacrificing text readability.
 
+Retain a modern glass effect alongside the gradients and globe.
+
+**Why:** The user explicitly said they want the site to still have a nice modern glass effect.
+
+**How to apply:** Use frosted translucent surfaces and subtle reflective borders; do not remove glass styling simply to match the PDF's solid swatches.
+
 Inspect rendered PDF pages when interpreting the reference. Raw text extraction includes overlapping or duplicated hex labels, so it can associate a color with the wrong swatch.
 
 **Why:** The uploaded PDF's text extraction repeated green and blue labels in conflicting positions; the rendered palette clarified the intended colors.

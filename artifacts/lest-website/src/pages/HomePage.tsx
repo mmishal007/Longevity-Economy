@@ -57,7 +57,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <Leaf className="w-4 h-4" />
             <span>Longevity Economy Shapers Taskforce</span>
           </div>
-          <div>
+          <div className="pb-glass-hero-panel">
             <h1 className="pb-display pb-gradient-title text-5xl sm:text-7xl lg:text-8xl mb-6">
               Shaping the Future<br />of Longevity
             </h1>

@@ -48,7 +48,7 @@ function App() {
                     data-testid={`button-tab-${tab.id}`}
                     aria-current={isActive ? "page" : undefined}
                     className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
-                    style={{ background: isActive ? "var(--linen)" : "transparent", color: isActive ? "var(--cover-blue)" : "var(--horizon)" }}
+                    style={{ background: isActive ? "rgba(255,255,255,.18)" : "transparent", color: isActive ? "var(--linen)" : "var(--horizon)" }}
                   >
                     <Icon className="w-4 h-4" />
                     <span>{tab.label}</span>
@@ -109,7 +109,7 @@ function App() {
                 data-testid={`button-tab-mobile-${tab.id}`}
                 aria-current={isActive ? "page" : undefined}
                 className="flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl transition-colors"
-                style={{ background: isActive ? "var(--linen)" : "transparent", color: isActive ? "var(--cover-blue)" : "var(--horizon)", minWidth: 68 }}
+                style={{ background: isActive ? "rgba(255,255,255,.18)" : "transparent", color: isActive ? "var(--linen)" : "var(--horizon)", minWidth: 68 }}
               >
                 <Icon className="w-5 h-5" />
                 <span className="text-xs font-bold">{tab.label}</span>
