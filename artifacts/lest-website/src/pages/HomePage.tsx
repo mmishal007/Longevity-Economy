@@ -1,5 +1,6 @@
 import { ArrowRight, Leaf, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
 import GlobeBackground from "@/components/GlobeBackground";
+import PublicationFeature from "@/components/PublicationFeature";
 
 interface HomePageProps {
   onNavigate: (tab: string) => void;
@@ -79,6 +80,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      <PublicationFeature />
 
       <section className="max-w-5xl mx-auto px-4 py-14 sm:py-24">
         <p className="pb-eyebrow mb-3" style={{ color: "var(--forest)" }}>Six principles</p>
