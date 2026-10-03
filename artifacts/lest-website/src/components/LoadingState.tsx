@@ -1,16 +1,10 @@
 export default function LoadingState({ message = "Loading data..." }: { message?: string }) {
   return (
-    <div className="flex flex-col items-center justify-center py-20 gap-4">
-      <div
-        className="w-9 h-9 rounded-full border-2 animate-spin"
-        style={{
-          borderColor: "rgba(52, 211, 100, 0.15)",
-          borderTopColor: "hsl(142, 65%, 50%)",
-        }}
-      />
-      <p className="text-sm font-medium" style={{ color: "hsl(142, 50%, 50%)" }}>
-        {message}
-      </p>
+    <div role="status" aria-live="polite" className="py-6">
+      <p className="text-sm font-bold mb-4" style={{ color: "var(--wef-blue)" }}>{message}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" aria-hidden="true">
+        {[0, 1, 2].map((i) => <div key={i} className="pb-skel h-40" />)}
+      </div>
     </div>
   );
 }

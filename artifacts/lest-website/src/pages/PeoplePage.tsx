@@ -61,57 +61,30 @@ export default function PeoplePage() {
 
   return (
     <div className="space-y-6">
-      {/* Controls — centered */}
-      <div className="flex flex-col items-center gap-3">
-        {/* Sub-tabs */}
-        <div
-          className="inline-flex rounded-xl p-1 gap-1"
-          style={{ background: "rgba(52, 211, 100, 0.06)", border: "1px solid rgba(52, 211, 100, 0.1)" }}
-          data-testid="tabs-people-subtab"
-        >
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="pb-seg" data-testid="tabs-people-subtab">
           {SUB_TAB_IDS.map((tab) => (
             <button
               key={tab.id}
               onClick={() => { setActiveSubTab(tab.id); setSearch(""); }}
               data-testid={`button-subtab-${tab.id}`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap"
-              style={{
-                background: activeSubTab === tab.id ? "rgba(52, 211, 100, 0.15)" : "transparent",
-                color: activeSubTab === tab.id ? "hsl(142, 65%, 60%)" : "hsl(145, 12%, 48%)",
-                border: activeSubTab === tab.id ? "1px solid rgba(52, 211, 100, 0.2)" : "1px solid transparent",
-              }}
+              aria-pressed={activeSubTab === tab.id}
             >
               {tab.label}
-              {!loading && tabCounts[tab.id] > 0 && (
-                <span
-                  className="inline-flex items-center justify-center rounded-full text-xs min-w-[18px] h-[18px] px-1 font-bold"
-                  style={{
-                    background: activeSubTab === tab.id ? "rgba(52,211,100,0.25)" : "rgba(52,211,100,0.08)",
-                    color: activeSubTab === tab.id ? "hsl(142,65%,62%)" : "hsl(142,40%,48%)",
-                  }}
-                >
-                  {tabCounts[tab.id]}
-                </span>
-              )}
+              {!loading && tabCounts[tab.id] > 0 && <span className="pb-count">{tabCounts[tab.id]}</span>}
             </button>
           ))}
         </div>
-
-        {/* Search */}
-        <div className="relative w-full sm:w-64">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5" style={{ color: "hsl(142, 50%, 40%)" }} />
+        <div className="relative w-full sm:w-72">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--wef-blue)" }} />
           <input
             type="search"
             placeholder="Search people..."
+            aria-label="Search people"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             data-testid="input-search-people"
-            className="w-full pl-9 pr-4 py-2 rounded-xl text-sm focus:outline-none placeholder:text-sm"
-            style={{
-              background: "rgba(52, 211, 100, 0.05)",
-              border: "1px solid rgba(52, 211, 100, 0.12)",
-              color: "hsl(140, 15%, 85%)",
-            }}
+            className="pb-input"
           />
         </div>
       </div>
@@ -120,35 +93,27 @@ export default function PeoplePage() {
       {error && !loading && <ErrorState message={error} />}
 
       {!loading && !error && (
-        <>
-          {filtered.length === 0 ? (
-            <div className="text-center py-16">
-              <p className="text-sm font-medium" style={{ color: "hsl(142, 40%, 45%)" }}>
-                {search
-                  ? "No results found for your search."
-                  : `No ${activeSubTab === "steering" ? "Steering Committee" : "Shapers Directory"} members found.`}
-              </p>
-              {search && (
-                <button
-                  onClick={() => setSearch("")}
-                  className="mt-2 text-xs underline underline-offset-2"
-                  style={{ color: "hsl(142, 50%, 45%)" }}
-                  data-testid="button-clear-search"
-                >
-                  Clear search
-                </button>
-              )}
-            </div>
-          ) : (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filtered.map((person, i) => (
-                  <PersonCard key={`${person.name}-${i}`} {...person} />
-                ))}
-              </div>
-            </>
-          )}
-        </>
+        filtered.length === 0 ? (
+          <div className="pb-card text-center py-14 px-6">
+            <Search className="w-8 h-8 mx-auto mb-3" style={{ color: "var(--wef-blue)" }} />
+            <p className="text-base font-extrabold">
+              {search
+                ? "No results found for your search."
+                : `No ${activeSubTab === "steering" ? "Steering Committee" : "Shapers Directory"} members found.`}
+            </p>
+            {search && (
+              <button onClick={() => setSearch("")} className="pb-link mt-3" data-testid="button-clear-search">
+                Clear search
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filtered.map((person, i) => (
+              <PersonCard key={`${person.name}-${i}`} {...person} />
+            ))}
+          </div>
+        )
       )}
     </div>
   );

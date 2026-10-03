@@ -1,0 +1,1 @@
+- [Playbook visual reference](playbook-visual-reference.md) — the supplied Longevity Economy Playbook PDF is the app-wide style authority; inspect rendered swatches, not raw text alone.

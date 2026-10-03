@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Clock, Zap, CheckCircle2, LifeBuoy, Users2,
-  ChevronLeft, ChevronRight, CircleDot, Layers
+  ChevronLeft, ChevronRight, CircleDot, Layers, XCircle
 } from "lucide-react";
 
 const CORE_CRITERIA = [
@@ -84,12 +84,12 @@ const COMBINATIONS = [
   {
     principles: "Principle 1 + Principle 6",
     description: "Building financial resilience specifically tailored for marginalized or vulnerable groups.",
-    color: "hsl(142, 65%, 35%)",
+    color: "var(--wef-blue)",
   },
   {
     principles: "Principle 3 + Principle 5",
     description: "Promoting healthy aging driven by intentional social connection and community building.",
-    color: "hsl(160, 55%, 38%)",
+    color: "var(--forest)",
   },
 ];
 
@@ -144,117 +144,72 @@ const ISHAPE_ROWS = [
   },
 ];
 
+function SectionHead({ eyebrow, title, sub, icon }: { eyebrow: string; title: string; sub?: string; icon?: React.ReactNode }) {
+  return (
+    <div className="mb-6 sm:mb-8">
+      <p className="pb-eyebrow mb-2 inline-flex items-center gap-2" style={{ color: "var(--forest)" }}>{icon}{eyebrow}</p>
+      <h3 className="pb-display text-3xl sm:text-5xl">{title}</h3>
+      {sub && <p className="text-sm sm:text-base mt-3 max-w-2xl" style={{ color: "var(--grey)" }}>{sub}</p>}
+    </div>
+  );
+}
+
 export default function AboutPage() {
   const [activeSlide, setActiveSlide] = useState(0);
-
   const prev = () => setActiveSlide((i) => (i === 0 ? PRINCIPLES.length - 1 : i - 1));
   const next = () => setActiveSlide((i) => (i === PRINCIPLES.length - 1 ? 0 : i + 1));
-
   const principle = PRINCIPLES[activeSlide];
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-4">
-
-      {/* ── Intro ──────────────────────────────────────────────── */}
-      <div className="liquid-glass-strong p-6 sm:p-10 text-center">
-        <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: "hsl(142, 55%, 55%)" }}>
-          Definition
-        </p>
-        <h2 className="text-xl sm:text-2xl font-bold mb-4" style={{ color: "hsl(140, 15%, 92%)" }}>
+    <div className="space-y-14 sm:space-y-20 pb-4">
+      <div className="rounded-3xl p-6 sm:p-12" style={{ background: "var(--horizon)" }}>
+        <p className="pb-eyebrow mb-3" style={{ color: "var(--wef-blue)" }}>Definition</p>
+        <h2 className="pb-display text-3xl sm:text-5xl mb-5" style={{ color: "var(--navy)" }}>
           What counts as a Longevity Economy project?
         </h2>
-        <p className="text-sm sm:text-base leading-relaxed max-w-2xl mx-auto" style={{ color: "hsl(145, 12%, 62%)" }}>
+        <p className="text-base sm:text-lg leading-relaxed max-w-3xl" style={{ color: "var(--navy)" }}>
           A Longevity Economy (LE) project is not restricted to serving older populations — it is designed to
-          empower <strong style={{ color: "hsl(140, 15%, 82%)" }}>all generations</strong>. Whether helping gig-economy
+          empower <strong>all generations</strong>. Whether helping gig-economy
           workers build long-term savings or designing urban spaces that foster community connection, the defining
           factor is that the project creates{" "}
-          <strong style={{ color: "hsl(140, 15%, 82%)" }}>capacity-building for longer lives</strong>.
+          <strong>capacity-building for longer lives</strong>.
         </p>
       </div>
 
-      {/* ── Core criteria ──────────────────────────────────────── */}
       <div>
-        <div className="text-center mb-6">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "hsl(142, 55%, 55%)" }}>
-            Required
-          </p>
-          <h3 className="text-lg sm:text-2xl font-bold" style={{ color: "hsl(140, 15%, 92%)" }}>
-            3 Core Criteria
-          </h3>
-          <p className="text-xs sm:text-sm mt-1" style={{ color: "hsl(145, 12%, 55%)" }}>
-            All three must be met to qualify as a true LE project.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {CORE_CRITERIA.map((c) => {
+        <SectionHead eyebrow="Required" title="3 Core Criteria" sub="All three must be met to qualify as a true LE project." />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {CORE_CRITERIA.map((c, idx) => {
             const Icon = c.icon;
+            const bg = ["var(--wef-blue)", "var(--forest)", "var(--navy)"][idx];
             return (
-              <div
-                key={c.number}
-                className="liquid-glass rounded-2xl p-5 sm:p-6 flex flex-col gap-3"
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="rounded-xl p-2.5 flex-shrink-0"
-                    style={{ background: "linear-gradient(135deg, hsl(142,65%,18%), hsl(160,60%,20%))" }}
-                  >
-                    <Icon className="w-4 h-4" style={{ color: "hsl(142, 65%, 60%)" }} />
-                  </div>
-                  <span className="text-2xl font-black tabular-nums" style={{ color: "hsl(142, 40%, 28%)" }}>
-                    {c.number}
-                  </span>
+              <div key={c.number} className="rounded-2xl p-6 flex flex-col gap-3" style={{ background: bg, color: "var(--linen)" }}>
+                <div className="flex items-center justify-between">
+                  <Icon className="w-6 h-6" style={{ color: "var(--bright-green)" }} />
+                  <span className="text-4xl font-extrabold tabular-nums" style={{ letterSpacing: "-0.04em" }}>{c.number}</span>
                 </div>
-                <h4 className="font-bold text-sm sm:text-base" style={{ color: "hsl(140, 15%, 90%)" }}>
-                  {c.title}
-                </h4>
-                <p className="text-xs italic leading-relaxed" style={{ color: "hsl(142, 50%, 55%)" }}>
-                  "{c.question}"
-                </p>
-                <p className="text-xs leading-relaxed mt-auto" style={{ color: "hsl(145, 10%, 55%)" }}>
-                  {c.description}
-                </p>
+                <h4 className="text-xl">{c.title}</h4>
+                <p className="text-sm font-semibold italic leading-relaxed" style={{ color: "var(--horizon)" }}>"{c.question}"</p>
+                <p className="text-sm leading-relaxed mt-auto" style={{ color: "#E6EEF4" }}>{c.description}</p>
               </div>
             );
           })}
         </div>
       </div>
 
-      {/* ── Flexible criteria ──────────────────────────────────── */}
       <div>
-        <div className="text-center mb-6">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "hsl(160, 50%, 48%)" }}>
-            Recommended
-          </p>
-          <h3 className="text-lg sm:text-2xl font-bold" style={{ color: "hsl(140, 15%, 92%)" }}>
-            Flexible Criteria
-          </h3>
-          <p className="text-xs sm:text-sm mt-1" style={{ color: "hsl(145, 12%, 55%)" }}>
-            Strong LE projects incorporate at least one of these.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        <SectionHead eyebrow="Recommended" title="Flexible Criteria" sub="Strong LE projects incorporate at least one of these." />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {FLEXIBLE_CRITERIA.map((c) => {
             const Icon = c.icon;
             return (
-              <div
-                key={c.title}
-                className="liquid-glass rounded-2xl p-5 flex gap-4 items-start"
-              >
-                <div
-                  className="rounded-xl p-2.5 flex-shrink-0"
-                  style={{ background: "rgba(52, 211, 100, 0.08)", border: "1px solid rgba(52,211,100,0.15)" }}
-                >
-                  <Icon className="w-4 h-4" style={{ color: "hsl(142, 60%, 58%)" }} />
+              <div key={c.title} className="pb-card p-5 sm:p-6 flex gap-4 items-start">
+                <div className="rounded-lg p-2.5 flex-shrink-0" style={{ background: "var(--vitality)" }}>
+                  <Icon className="w-5 h-5" style={{ color: "var(--deep-green)" }} />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-sm mb-1" style={{ color: "hsl(140, 15%, 90%)" }}>
-                    {c.title}
-                  </h4>
-                  <p className="text-xs leading-relaxed" style={{ color: "hsl(145, 10%, 55%)" }}>
-                    {c.description}
-                  </p>
+                  <h4 className="font-extrabold text-base mb-1">{c.title}</h4>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--grey)" }}>{c.description}</p>
                 </div>
               </div>
             );
@@ -262,31 +217,19 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* ── Green / Red carousel ───────────────────────────────── */}
       <div>
-        <div className="text-center mb-6">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "hsl(142, 55%, 55%)" }}>
-            Examples
-          </p>
-          <h3 className="text-lg sm:text-2xl font-bold" style={{ color: "hsl(140, 15%, 92%)" }}>
-            Green Light vs. Red Light
-          </h3>
-          <p className="text-xs sm:text-sm mt-1" style={{ color: "hsl(145, 12%, 55%)" }}>
-            How community projects differ from true Longevity Economy projects.
-          </p>
-        </div>
-
-        {/* Principle selector pills */}
-        <div className="flex gap-2 overflow-x-auto pb-2 justify-center flex-nowrap sm:flex-wrap mb-5 px-1">
+        <SectionHead eyebrow="Examples" title="Green Light vs. Red Light" sub="How community projects differ from true Longevity Economy projects." />
+        <div className="flex gap-2 overflow-x-auto pb-2 flex-nowrap sm:flex-wrap mb-5" role="group" aria-label="Select principle">
           {PRINCIPLES.map((p, i) => (
             <button
               key={p.number}
               onClick={() => setActiveSlide(i)}
-              className="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 interactive"
+              aria-pressed={activeSlide === i}
+              className="flex-shrink-0 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
               style={{
-                background: activeSlide === i ? "rgba(52,211,100,0.18)" : "rgba(52,211,100,0.06)",
-                color: activeSlide === i ? "hsl(142,65%,62%)" : "hsl(145,12%,48%)",
-                border: activeSlide === i ? "1px solid rgba(52,211,100,0.3)" : "1px solid rgba(52,211,100,0.1)",
+                background: activeSlide === i ? "var(--wef-blue)" : "#fff",
+                color: activeSlide === i ? "#fff" : "var(--navy)",
+                border: "1.5px solid " + (activeSlide === i ? "var(--wef-blue)" : "hsl(24 18% 72%)"),
               }}
             >
               P{p.number}
@@ -294,181 +237,93 @@ export default function AboutPage() {
           ))}
         </div>
 
-        {/* Slide */}
-        <div className="liquid-glass-strong p-5 sm:p-8 relative">
-          {/* Principle label */}
-          <p className="text-xs font-semibold tracking-wider uppercase mb-1" style={{ color: "hsl(142, 55%, 50%)" }}>
-            Principle {principle.number}
-          </p>
-          <h4 className="font-bold text-sm sm:text-base mb-5 sm:mb-6" style={{ color: "hsl(140, 15%, 88%)" }}>
-            {principle.title}
-          </h4>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Red */}
-            <div
-              className="rounded-xl p-4 flex flex-col gap-2"
-              style={{ background: "rgba(220, 60, 60, 0.07)", border: "1px solid rgba(220,60,60,0.18)" }}
-            >
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-base">🔴</span>
-                <span className="text-xs font-bold" style={{ color: "hsl(0, 70%, 60%)" }}>Red Light</span>
+        <div className="pb-card p-5 sm:p-8" aria-live="polite">
+          <p className="pb-eyebrow mb-1" style={{ color: "var(--forest)" }}>Principle {principle.number}</p>
+          <h4 className="text-xl sm:text-2xl mb-6">{principle.title}</h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-xl p-5 flex flex-col gap-2" style={{ background: "#FBE9E7", border: "2px solid #9B2C2C" }}>
+              <div className="flex items-center gap-2">
+                <XCircle className="w-5 h-5" style={{ color: "#9B2C2C" }} />
+                <span className="text-sm font-extrabold" style={{ color: "#7A1F1F" }}>Red Light</span>
               </div>
-              <p className="text-xs leading-relaxed" style={{ color: "hsl(0, 10%, 72%)" }}>
-                {principle.red}
-              </p>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--navy)" }}>{principle.red}</p>
             </div>
-
-            {/* Green */}
-            <div
-              className="rounded-xl p-4 flex flex-col gap-2"
-              style={{ background: "rgba(52, 211, 100, 0.07)", border: "1px solid rgba(52,211,100,0.2)" }}
-            >
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-base">🟢</span>
-                <span className="text-xs font-bold" style={{ color: "hsl(142, 65%, 58%)" }}>Green Light</span>
+            <div className="rounded-xl p-5 flex flex-col gap-2" style={{ background: "#DDF3E8", border: "2px solid var(--forest)" }}>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5" style={{ color: "var(--forest)" }} />
+                <span className="text-sm font-extrabold" style={{ color: "var(--forest)" }}>Green Light</span>
               </div>
-              <p className="text-xs leading-relaxed" style={{ color: "hsl(140, 10%, 72%)" }}>
-                {principle.green}
-              </p>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--navy)" }}>{principle.green}</p>
             </div>
           </div>
 
-          {/* Carousel nav */}
-          <div className="flex items-center justify-between mt-5">
-            <button
-              onClick={prev}
-              className="interactive flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-lg"
-              style={{ color: "hsl(145, 12%, 50%)", background: "rgba(52,211,100,0.06)" }}
-            >
+          <div className="flex items-center justify-between mt-6">
+            <button onClick={prev} className="pb-btn pb-btn-ghost" style={{ padding: ".5rem .9rem" }}>
               <ChevronLeft className="w-4 h-4" /> Prev
             </button>
-
-            {/* Dots */}
             <div className="flex gap-1.5">
               {PRINCIPLES.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setActiveSlide(i)}
+                  aria-label={`Go to principle ${i + 1}`}
                   className="rounded-full transition-all duration-200"
-                  style={{
-                    width: activeSlide === i ? "18px" : "6px",
-                    height: "6px",
-                    background: activeSlide === i ? "hsl(142,65%,55%)" : "rgba(52,211,100,0.2)",
-                  }}
+                  style={{ width: activeSlide === i ? 22 : 8, height: 8, background: activeSlide === i ? "var(--wef-blue)" : "var(--horizon)" }}
                 />
               ))}
             </div>
-
-            <button
-              onClick={next}
-              className="interactive flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-lg"
-              style={{ color: "hsl(145, 12%, 50%)", background: "rgba(52,211,100,0.06)" }}
-            >
+            <button onClick={next} className="pb-btn pb-btn-ghost" style={{ padding: ".5rem .9rem" }}>
               Next <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* ── Multi-principle combos ─────────────────────────────── */}
       <div>
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 mb-2">
-            <Layers className="w-4 h-4" style={{ color: "hsl(142, 55%, 55%)" }} />
-            <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: "hsl(142, 55%, 55%)" }}>
-              Multiply your impact
-            </p>
-          </div>
-          <h3 className="text-lg sm:text-2xl font-bold" style={{ color: "hsl(140, 15%, 92%)" }}>
-            Combining Principles
-          </h3>
-          <p className="text-xs sm:text-sm mt-1 max-w-md mx-auto" style={{ color: "hsl(145, 12%, 55%)" }}>
-            Strong projects often hit multiple principles simultaneously — maximizing systemic impact.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        <SectionHead eyebrow="Multiply your impact" icon={<Layers className="w-4 h-4" />} title="Combining Principles" sub="Strong projects often hit multiple principles simultaneously — maximizing systemic impact." />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {COMBINATIONS.map((c) => (
-            <div
-              key={c.principles}
-              className="liquid-glass rounded-2xl p-5 flex flex-col gap-3"
-            >
+            <div key={c.principles} className="pb-card p-5 sm:p-6 flex flex-col gap-3">
               <div className="flex items-center gap-2">
                 <CircleDot className="w-4 h-4 flex-shrink-0" style={{ color: c.color }} />
-                <span className="text-xs font-bold" style={{ color: c.color }}>{c.principles}</span>
+                <span className="text-sm font-extrabold" style={{ color: c.color }}>{c.principles}</span>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: "hsl(145, 10%, 62%)" }}>
-                {c.description}
-              </p>
+              <p className="text-base leading-relaxed">{c.description}</p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* ── I-SHAPE matrix ────────────────────────────────────── */}
       <div>
-        <div className="text-center mb-6">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "hsl(142, 55%, 55%)" }}>
-            Framework
-          </p>
-          <h3 className="text-lg sm:text-2xl font-bold" style={{ color: "hsl(140, 15%, 92%)" }}>
-            Mapping to I-SHAPE
-          </h3>
-          <p className="text-xs sm:text-sm mt-1 max-w-xl mx-auto" style={{ color: "hsl(145, 12%, 55%)" }}>
-            LE Projects fulfill both the LE Principles and GSC's project criteria within I-SHAPE Impact Areas
-            (Inclusion, Skills, Health, Aid, Planet, Engagement).
-          </p>
-        </div>
-
-        <div className="liquid-glass rounded-2xl overflow-hidden">
-          {/* Header */}
-          <div
-            className="grid grid-cols-3 gap-px text-xs font-bold uppercase tracking-wider px-4 py-3"
-            style={{ background: "rgba(52,211,100,0.1)", color: "hsl(142, 55%, 55%)" }}
-          >
+        <SectionHead eyebrow="Framework" title="Mapping to I-SHAPE" sub="LE Projects fulfill both the LE Principles and GSC's project criteria within I-SHAPE Impact Areas (Inclusion, Skills, Health, Aid, Planet, Engagement)." />
+        <div className="pb-card overflow-hidden">
+          <div className="grid grid-cols-[1.3fr_1fr_1fr] gap-3 pb-eyebrow px-3 sm:px-5 py-3" style={{ background: "var(--navy)", color: "var(--linen)" }}>
             <span>Longevity Principle</span>
-            <span className="text-center">Primary I-SHAPE</span>
-            <span className="text-center">Secondary I-SHAPE</span>
+            <span>Primary I-SHAPE</span>
+            <span>Secondary I-SHAPE</span>
           </div>
-
           {ISHAPE_ROWS.map((row, i) => (
             <div
               key={row.principle}
-              className="grid grid-cols-3 gap-px px-4 py-4 border-t"
-              style={{ borderColor: "rgba(52,211,100,0.06)", background: i % 2 === 0 ? "transparent" : "rgba(52,211,100,0.02)" }}
+              className="grid grid-cols-[1.3fr_1fr_1fr] gap-3 px-3 sm:px-5 py-4 border-t items-start"
+              style={{ background: i % 2 === 0 ? "#fff" : "hsl(24 62% 97%)" }}
             >
-              <div className="pr-3">
-                <p className="text-xs font-semibold" style={{ color: "hsl(142, 55%, 58%)" }}>{row.principle}</p>
-                <p className="text-xs leading-snug mt-0.5" style={{ color: "hsl(145, 10%, 52%)" }}>{row.subtitle}</p>
+              <div className="min-w-0">
+                <p className="text-sm font-extrabold" style={{ color: "var(--wef-blue)" }}>{row.principle}</p>
+                <p className="text-xs leading-snug mt-0.5 break-words" style={{ color: "var(--grey)" }}>{row.subtitle}</p>
               </div>
-              <div className="text-center px-2">
-                <span
-                  className="inline-block px-2 py-0.5 rounded-full text-xs font-semibold mb-0.5"
-                  style={{ background: "rgba(52,211,100,0.12)", color: "hsl(142, 65%, 60%)" }}
-                >
-                  {row.primary}
-                </span>
-                {row.primarySub && (
-                  <p className="text-xs" style={{ color: "hsl(145, 10%, 48%)" }}>{row.primarySub}</p>
-                )}
+              <div className="min-w-0">
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-1" style={{ background: "var(--wef-blue)", color: "#fff" }}>{row.primary}</span>
+                {row.primarySub && <p className="text-xs break-words" style={{ color: "var(--grey)" }}>{row.primarySub}</p>}
               </div>
-              <div className="text-center px-2">
-                <span
-                  className="inline-block px-2 py-0.5 rounded-full text-xs font-semibold mb-0.5"
-                  style={{ background: "rgba(52,211,100,0.07)", color: "hsl(142, 50%, 52%)" }}
-                >
-                  {row.secondary}
-                </span>
-                {row.secondarySub && (
-                  <p className="text-xs" style={{ color: "hsl(145, 10%, 48%)" }}>{row.secondarySub}</p>
-                )}
+              <div className="min-w-0">
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-1" style={{ background: "var(--horizon)", color: "var(--navy)" }}>{row.secondary}</span>
+                {row.secondarySub && <p className="text-xs break-words" style={{ color: "var(--grey)" }}>{row.secondarySub}</p>}
               </div>
             </div>
           ))}
         </div>
       </div>
-
     </div>
   );
 }

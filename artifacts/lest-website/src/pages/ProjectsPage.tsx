@@ -7,27 +7,20 @@ import ErrorState from "@/components/ErrorState";
 
 function EmptySheet() {
   return (
-    <div className="flex flex-col items-center justify-center py-20 gap-4">
-      <div
-        className="rounded-full p-5"
-        style={{
-          background: "rgba(52, 211, 100, 0.07)",
-          border: "1px solid rgba(52, 211, 100, 0.15)",
-        }}
-      >
-        <FolderOpen className="w-9 h-9" style={{ color: "hsl(142, 55%, 45%)" }} />
+    <div className="pb-card flex flex-col items-center justify-center py-16 px-6 gap-4 text-center">
+      <div className="rounded-xl p-4" style={{ background: "var(--horizon)" }}>
+        <FolderOpen className="w-8 h-8" style={{ color: "var(--wef-blue)" }} />
       </div>
-      <div className="text-center max-w-sm">
-        <p className="font-semibold text-base mb-2" style={{ color: "hsl(140, 15%, 80%)" }}>
-          Projects coming soon
-        </p>
-        <p className="text-sm leading-relaxed" style={{ color: "hsl(145, 10%, 45%)" }}>
+      <div className="max-w-sm">
+        <p className="font-extrabold text-xl mb-2">Projects coming soon</p>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--grey)" }}>
           Project information will appear here once the Projects sheet is added to the Google Spreadsheet.
         </p>
       </div>
     </div>
   );
 }
+
 
 export default function ProjectsPage() {
   const [activeStatus, setActiveStatus] = useState("all");
@@ -80,59 +73,32 @@ export default function ProjectsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Controls — centered */}
-      <div className="flex flex-col items-center gap-3">
-        {/* Status sub-tabs */}
-        {!loading && statusTabs.length > 1 && (
-          <div
-            className="inline-flex rounded-xl p-1 gap-1 flex-wrap justify-center"
-            style={{ background: "rgba(52, 211, 100, 0.06)", border: "1px solid rgba(52, 211, 100, 0.1)" }}
-            data-testid="tabs-projects-status"
-          >
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        {!loading && statusTabs.length > 1 ? (
+          <div className="pb-seg" data-testid="tabs-projects-status">
             {statusTabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => { setActiveStatus(tab.id); setSearch(""); }}
                 data-testid={`button-status-${tab.id}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap"
-                style={{
-                  background: activeStatus === tab.id ? "rgba(52, 211, 100, 0.15)" : "transparent",
-                  color: activeStatus === tab.id ? "hsl(142, 65%, 60%)" : "hsl(145, 12%, 48%)",
-                  border: activeStatus === tab.id ? "1px solid rgba(52, 211, 100, 0.2)" : "1px solid transparent",
-                }}
+                aria-pressed={activeStatus === tab.id}
               >
                 {tab.label}
-                {tabCounts[tab.id] > 0 && (
-                  <span
-                    className="inline-flex items-center justify-center rounded-full text-xs min-w-[18px] h-[18px] px-1 font-bold"
-                    style={{
-                      background: activeStatus === tab.id ? "rgba(52,211,100,0.25)" : "rgba(52,211,100,0.08)",
-                      color: activeStatus === tab.id ? "hsl(142,65%,62%)" : "hsl(142,40%,48%)",
-                    }}
-                  >
-                    {tabCounts[tab.id]}
-                  </span>
-                )}
+                {tabCounts[tab.id] > 0 && <span className="pb-count">{tabCounts[tab.id]}</span>}
               </button>
             ))}
           </div>
-        )}
-
-        {/* Search */}
-        <div className="relative w-full sm:w-64">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5" style={{ color: "hsl(142, 50%, 40%)" }} />
+        ) : <span />}
+        <div className="relative w-full sm:w-72">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--wef-blue)" }} />
           <input
             type="search"
             placeholder="Search projects..."
+            aria-label="Search projects"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             data-testid="input-search-projects"
-            className="w-full pl-9 pr-4 py-2 rounded-xl text-sm focus:outline-none placeholder:text-sm"
-            style={{
-              background: "rgba(52, 211, 100, 0.05)",
-              border: "1px solid rgba(52, 211, 100, 0.12)",
-              color: "hsl(140, 15%, 85%)",
-            }}
+            className="pb-input"
           />
         </div>
       </div>
@@ -141,31 +107,25 @@ export default function ProjectsPage() {
       {error && !loading && <ErrorState message={error} />}
 
       {!loading && !error && available && (
-        <>
-          {filtered.length === 0 ? (
-            <div className="text-center py-16">
-              <p className="text-sm font-medium" style={{ color: "hsl(142, 40%, 45%)" }}>
-                {search ? "No projects match your search." : "No projects found."}
-              </p>
-              {(search || activeStatus !== "all") && (
-                <button
-                  onClick={() => { setSearch(""); setActiveStatus("all"); }}
-                  className="mt-2 text-xs underline underline-offset-2"
-                  style={{ color: "hsl(142, 50%, 45%)" }}
-                  data-testid="button-clear-search"
-                >
-                  Clear filters
-                </button>
-              )}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filtered.map((project, i) => (
-                <ProjectCard key={`${project.title}-${i}`} {...project} />
-              ))}
-            </div>
-          )}
-        </>
+        filtered.length === 0 ? (
+          <div className="pb-card text-center py-14 px-6">
+            <Search className="w-8 h-8 mx-auto mb-3" style={{ color: "var(--wef-blue)" }} />
+            <p className="text-base font-extrabold">
+              {search ? "No projects match your search." : "No projects found."}
+            </p>
+            {(search || activeStatus !== "all") && (
+              <button onClick={() => { setSearch(""); setActiveStatus("all"); }} className="pb-link mt-3" data-testid="button-clear-search">
+                Clear filters
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filtered.map((project, i) => (
+              <ProjectCard key={`${project.title}-${i}`} {...project} />
+            ))}
+          </div>
+        )
       )}
     </div>
   );
