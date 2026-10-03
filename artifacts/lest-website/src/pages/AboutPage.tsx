@@ -162,7 +162,7 @@ export default function AboutPage() {
 
   return (
     <div className="space-y-14 sm:space-y-20 pb-4">
-      <div className="rounded-3xl p-6 sm:p-12" style={{ background: "var(--horizon)" }}>
+      <div className="pb-gradient-block rounded-3xl p-6 sm:p-12" style={{ background: "var(--gradient-horizon)" }}>
         <p className="pb-eyebrow mb-3" style={{ color: "var(--wef-blue)" }}>Definition</p>
         <h2 className="pb-display text-3xl sm:text-5xl mb-5" style={{ color: "var(--navy)" }}>
           What counts as a Longevity Economy project?
@@ -181,9 +181,9 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {CORE_CRITERIA.map((c, idx) => {
             const Icon = c.icon;
-            const bg = ["var(--wef-blue)", "var(--forest)", "var(--navy)"][idx];
+            const bg = ["var(--gradient-blue)", "var(--gradient-green)", "linear-gradient(135deg, #18263F, #184093)"][idx];
             return (
-              <div key={c.number} className="rounded-2xl p-6 flex flex-col gap-3" style={{ background: bg, color: "var(--linen)" }}>
+              <div key={c.number} className="pb-gradient-block rounded-2xl p-6 flex flex-col gap-3" style={{ background: bg, color: "var(--linen)" }}>
                 <div className="flex items-center justify-between">
                   <Icon className="w-6 h-6" style={{ color: "var(--bright-green)" }} />
                   <span className="text-4xl font-extrabold tabular-nums" style={{ letterSpacing: "-0.04em" }}>{c.number}</span>

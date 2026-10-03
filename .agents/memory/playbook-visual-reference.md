@@ -9,6 +9,12 @@ Use the supplied Longevity Economy Playbook Design System PDF as the visual refe
 
 **How to apply:** Carry the reference consistently through every page and shared state while retaining the existing content and behavior. The PDF provides colors, shade ranges, and a bold sans-serif visual example rather than a complete component specification.
 
+Use a modern gradient aesthetic within the playbook palette rather than treating its solid swatches as a ban on gradients.
+
+**Why:** The user explicitly requested a modern gradient aesthetic and gave permission to use gradients.
+
+**How to apply:** Blend the reference colors in backgrounds, feature panels, and controls while preserving readable text contrast.
+
 Inspect rendered PDF pages when interpreting the reference. Raw text extraction includes overlapping or duplicated hex labels, so it can associate a color with the wrong swatch.
 
 **Why:** The uploaded PDF's text extraction repeated green and blue labels in conflicting positions; the rendered palette clarified the intended colors.

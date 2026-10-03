@@ -29,7 +29,7 @@ export default function ProjectCard({ title, description, status, lead, category
       className="pb-card pb-card-hover overflow-hidden flex flex-col"
       data-testid={`card-project-${title.replace(/\s+/g, "-").toLowerCase()}`}
     >
-      <div className="h-2 w-full" style={{ background: "var(--wef-blue)" }} />
+      <div className="h-2 w-full" style={{ background: "linear-gradient(90deg, var(--wef-blue), var(--indigo), var(--vitality))" }} />
       <div className="p-5 flex flex-col gap-3 flex-1">
         <div className="flex items-start gap-3">
           <div className="rounded-lg p-2.5 flex-shrink-0" style={{ background: "var(--horizon)" }}>

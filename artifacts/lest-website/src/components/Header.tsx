@@ -1,6 +1,6 @@
 export default function Header() {
   return (
-    <header className="w-full" style={{ background: "var(--cover-blue)" }}>
+    <header className="pb-gradient-hero w-full">
       <div className="max-w-5xl mx-auto px-4 py-10">
         <span className="pb-eyebrow" style={{ color: "var(--horizon)" }}>LEST</span>
         <h1 className="pb-display text-3xl sm:text-5xl mt-3" style={{ color: "var(--linen)" }}>

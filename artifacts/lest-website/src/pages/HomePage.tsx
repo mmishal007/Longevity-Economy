@@ -38,25 +38,25 @@ const PRINCIPLES = [
 ];
 
 const BLOCKS = [
-  { bg: "var(--wef-blue)", fg: "#fff", sub: "var(--horizon)", icon: "var(--bright-green)" },
-  { bg: "var(--forest)", fg: "#fff", sub: "#D5EFE3", icon: "var(--bright-green)" },
-  { bg: "var(--horizon)", fg: "var(--navy)", sub: "var(--navy)", icon: "var(--wef-blue)" },
-  { bg: "var(--navy)", fg: "var(--linen)", sub: "var(--horizon)", icon: "var(--bright-green)" },
-  { bg: "var(--vitality)", fg: "var(--deep-green)", sub: "var(--deep-green)", icon: "var(--deep-green)" },
-  { bg: "var(--deep-green)", fg: "var(--linen)", sub: "#CDE3D8", icon: "var(--bright-green)" },
+  { bg: "linear-gradient(135deg, #184093, #004A93)", fg: "#fff", sub: "#D6EAF4", icon: "var(--bright-green)" },
+  { bg: "linear-gradient(135deg, #012B1B, #016A4E)", fg: "#fff", sub: "#D5EFE3", icon: "var(--bright-green)" },
+  { bg: "var(--gradient-horizon)", fg: "var(--navy)", sub: "var(--navy)", icon: "var(--wef-blue)" },
+  { bg: "linear-gradient(135deg, #18263F, #184093)", fg: "var(--linen)", sub: "#D6EAF4", icon: "var(--bright-green)" },
+  { bg: "linear-gradient(135deg, #4FC879, #B3D7EA)", fg: "var(--deep-green)", sub: "var(--deep-green)", icon: "var(--deep-green)" },
+  { bg: "linear-gradient(135deg, #012B1B, #016A4E)", fg: "var(--linen)", sub: "#D5EFE3", icon: "var(--bright-green)" },
 ];
 
 export default function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div className="animate-fade-in">
-      <section style={{ background: "var(--cover-blue)" }}>
-        <div className="max-w-5xl mx-auto px-4 pt-14 pb-14 sm:pt-28 sm:pb-24 min-h-[70dvh] flex flex-col justify-between gap-16">
+      <section className="pb-gradient-hero">
+        <div className="max-w-5xl mx-auto px-4 pt-14 pb-14 sm:pt-20 sm:pb-24 min-h-[65dvh] flex flex-col justify-center gap-10 sm:gap-14">
           <div className="pb-eyebrow inline-flex items-center gap-2" style={{ color: "var(--bright-green)" }}>
             <Leaf className="w-4 h-4" />
             <span>Longevity Economy Shapers Taskforce</span>
           </div>
           <div>
-            <h1 className="pb-display text-5xl sm:text-7xl lg:text-8xl mb-6" style={{ color: "var(--linen)" }}>
+            <h1 className="pb-display pb-gradient-title text-5xl sm:text-7xl lg:text-8xl mb-6">
               Shaping the Future<br />of Longevity
             </h1>
             <p className="text-base sm:text-xl max-w-2xl mb-9 leading-relaxed" style={{ color: "var(--horizon)" }}>
@@ -91,7 +91,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             return (
               <div
                 key={i}
-                className="rounded-2xl p-6 sm:p-8 flex flex-col gap-4 transition-transform duration-200 hover:-translate-y-1"
+                className="pb-gradient-block rounded-2xl p-6 sm:p-8 flex flex-col gap-4 transition-transform duration-200 hover:-translate-y-1"
                 style={{ background: b.bg, color: b.fg }}
                 data-testid={`card-principle-${i + 1}`}
               >
@@ -110,7 +110,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       <section className="px-4 pb-14 sm:pb-24">
-        <div className="max-w-5xl mx-auto rounded-3xl p-8 sm:p-14" style={{ background: "var(--deep-green)" }}>
+        <div className="pb-gradient-cta max-w-5xl mx-auto rounded-3xl p-8 sm:p-14">
           <p className="pb-eyebrow mb-4" style={{ color: "var(--bright-green)" }}>Get Involved</p>
           <h2 className="pb-display text-4xl sm:text-6xl mb-4" style={{ color: "var(--linen)" }}>Join the Longevity Movement</h2>
           <p className="text-base max-w-md mb-8 leading-relaxed" style={{ color: "#CDE3D8" }}>

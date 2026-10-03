@@ -29,7 +29,7 @@ export default function PersonCard({ name, country, linkedin, image }: PersonCar
       ) : (
         <div
           className="rounded-full flex items-center justify-center flex-shrink-0 font-extrabold text-xl"
-          style={{ width: 80, height: 80, background: "var(--wef-blue)", color: "var(--linen)" }}
+          style={{ width: 80, height: 80, background: "var(--gradient-blue)", color: "var(--linen)" }}
         >
           {initials || <User className="w-6 h-6" />}
         </div>
