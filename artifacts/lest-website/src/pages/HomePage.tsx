@@ -1,4 +1,4 @@
-import { ArrowRight, Leaf, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
+import { ArrowRight, Leaf, MapPin, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
 import GlobeBackground from "@/components/GlobeBackground";
 import PublicationFeature from "@/components/PublicationFeature";
 
@@ -53,28 +53,35 @@ export default function HomePage({ onNavigate }: HomePageProps) {
     <div className="animate-fade-in">
       <section className="pb-gradient-hero pb-globe-hero">
         <GlobeBackground />
-        <div className="relative z-10 max-w-5xl mx-auto px-4 pt-14 pb-14 sm:pt-20 sm:pb-24 min-h-[65dvh] flex flex-col justify-center gap-10 sm:gap-14">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 pt-14 pb-14 sm:pt-20 sm:pb-24 min-h-[65dvh] flex flex-col justify-center gap-8 sm:gap-10">
           <div className="pb-eyebrow inline-flex items-center gap-2" style={{ color: "var(--bright-green)" }}>
             <Leaf className="w-4 h-4" />
             <span>Longevity Economy Shapers Taskforce</span>
           </div>
-          <div className="pb-glass-hero-panel">
-            <h1 className="pb-display pb-gradient-title text-5xl sm:text-7xl lg:text-8xl mb-6">
-              Shaping the Future<br />of Longevity
+          <div className="pb-glass-hero-panel max-w-4xl">
+            <h1 className="pb-display pb-gradient-title text-4xl sm:text-6xl lg:text-7xl mb-7">
+              Do you look forward to<br className="hidden sm:block" /> living 100 years?
             </h1>
-            <p className="text-base sm:text-xl max-w-2xl mb-9 leading-relaxed" style={{ color: "var(--horizon)" }}>
-              A global taskforce of leaders, innovators, and changemakers collaborating to build equitable,
-              inclusive, and thriving longevity economies worldwide.
+            <div className="flex flex-col sm:flex-row sm:items-end gap-1 sm:gap-4 mb-6">
+              <span className="pb-display text-5xl sm:text-7xl leading-none" style={{ color: "var(--bright-green)" }}>
+                2.1 billion
+              </span>
+              <span className="pb-eyebrow pb-1" style={{ color: "var(--horizon)" }}>
+                people aged 60+ by 2050
+              </span>
+            </div>
+            <p className="font-serif italic text-lg sm:text-2xl max-w-3xl mb-8 leading-relaxed" style={{ color: "var(--linen)" }}>
+              Longer lives are a shared reality, but not yet a shared opportunity.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <button onClick={() => onNavigate("people")} data-testid="button-hero-explore-people" className="group pb-btn pb-btn-green">
-                <Users className="w-4 h-4" />
-                Meet the Shapers
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              <button onClick={() => onNavigate("regions")} data-testid="button-hero-explore-region" className="group pb-btn pb-btn-green">
+                <MapPin className="w-4 h-4" aria-hidden="true" />
+                Explore your region
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </button>
-              <button onClick={() => onNavigate("projects")} data-testid="button-hero-explore-projects" className="pb-btn pb-btn-ghost-light">
-                <FolderOpen className="w-4 h-4" />
-                Explore Projects
+              <button onClick={() => onNavigate("about")} data-testid="button-hero-start-project" className="pb-btn pb-btn-ghost-light">
+                Start a project
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>

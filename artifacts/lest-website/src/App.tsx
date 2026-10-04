@@ -17,13 +17,26 @@ const TABS = [
 
 function App() {
   const [activeTab, setActiveTab] = useState("home");
+  const [peopleStartMode, setPeopleStartMode] = useState<"standard" | "regions">("standard");
   const isInnerPage = activeTab !== "home";
-  const go = (t: string) => { setActiveTab(t); window.scrollTo({ top: 0 }); };
+  const go = (t: string) => {
+    if (t === "regions") {
+      setActiveTab("people");
+      setPeopleStartMode("regions");
+    } else {
+      setActiveTab(t);
+      setPeopleStartMode("standard");
+    }
+    window.scrollTo({ top: 0 });
+  };
   const TITLES: Record<string, [string, string]> = {
     people: ["People", "Meet the steering committee and shapers driving the longevity economy."],
     projects: ["Projects", "Explore the projects shaping the future of longevity."],
     about: ["About", "What counts as a Longevity Economy project, and how to build one."],
   };
+  const peopleTitle: [string, string] = peopleStartMode === "regions"
+    ? ["Explore Your Region", "Browse the Shapers Directory and search by country to find people shaping longevity economies in your region."]
+    : TITLES.people;
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -66,12 +79,17 @@ function App() {
               <div className="pb-gradient-hero">
                 <div className="max-w-5xl mx-auto px-4 pt-10 pb-12 sm:pt-16 sm:pb-16">
                   <p className="pb-eyebrow mb-3" style={{ color: "var(--bright-green)" }}>Longevity Economy Playbook</p>
-                  <h2 className="pb-display text-5xl sm:text-7xl mb-4" style={{ color: "var(--linen)" }}>{TITLES[activeTab][0]}</h2>
-                  <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--horizon)" }}>{TITLES[activeTab][1]}</p>
+                  <h2 className="pb-display text-5xl sm:text-7xl mb-4" style={{ color: "var(--linen)" }}>{activeTab === "people" ? peopleTitle[0] : TITLES[activeTab][0]}</h2>
+                  <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--horizon)" }}>{activeTab === "people" ? peopleTitle[1] : TITLES[activeTab][1]}</p>
                 </div>
               </div>
               <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12">
-                {activeTab === "people" && <PeoplePage />}
+                {activeTab === "people" && (
+                  <PeoplePage
+                    key={peopleStartMode}
+                    initialMode={peopleStartMode}
+                  />
+                )}
                 {activeTab === "projects" && <ProjectsPage />}
                 {activeTab === "about" && <AboutPage />}
               </div>
