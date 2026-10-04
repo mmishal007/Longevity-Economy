@@ -47,7 +47,7 @@ export default function PeoplePage({ initialMode = "standard" }: PeoplePageProps
           name.toLowerCase().includes(q) ||
           (row["organization"] || row["org"] || row["company"] || "").toLowerCase().includes(q) ||
           (row["title"] || row["position"] || "").toLowerCase().includes(q) ||
-          (row["country"] || "").toLowerCase().includes(q)
+          (row["country"] || row["location"] || "").toLowerCase().includes(q)
         );
       }
       return true;
