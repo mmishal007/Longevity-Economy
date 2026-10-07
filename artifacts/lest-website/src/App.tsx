@@ -8,6 +8,7 @@ import ProjectsPage from "@/pages/ProjectsPage";
 import AboutPage from "@/pages/AboutPage";
 
 const queryClient = new QueryClient();
+const THEME_PREFERENCE_KEY = "lest-color-mode-choice";
 
 const TABS = [
   { id: "home", label: "Home", icon: Home },
@@ -28,18 +29,21 @@ function App() {
     setPeopleTab(t === "shapers" ? "shapers" : "steering");
     window.scrollTo({ top: 0 });
   };
-  const toggleTheme = () => setIsDarkMode((dark) => !dark);
+  const toggleTheme = () => setIsDarkMode((dark) => {
+    const nextMode = !dark;
+    try {
+      localStorage.setItem(THEME_PREFERENCE_KEY, nextMode ? "dark" : "light");
+    } catch {
+      // Theme switching still works when browser storage is unavailable.
+    }
+    return nextMode;
+  });
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("dark", isDarkMode);
     root.style.colorScheme = isDarkMode ? "dark" : "light";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDarkMode ? "#0B1425" : "#F9EFE8");
-    try {
-      localStorage.setItem("lest-color-mode", isDarkMode ? "dark" : "light");
-    } catch {
-      // Theme switching still works when browser storage is unavailable.
-    }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDarkMode ? "#0B1425" : "#FFFFFF");
   }, [isDarkMode]);
   const TITLES: Record<string, [string, string]> = {
     people: ["People", "Meet the steering committee and shapers driving the longevity economy."],
@@ -62,7 +66,7 @@ function App() {
               <span className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "var(--vitality)" }}>
                 <Leaf className="w-4 h-4" style={{ color: "var(--deep-green)" }} />
               </span>
-              <span className="hidden md:inline text-base font-extrabold" style={{ color: "var(--linen)", letterSpacing: "-0.02em" }}>Longevity Economy</span>
+              <span className="hidden md:inline text-base font-extrabold" style={{ color: "var(--nav-text)", letterSpacing: "-0.02em" }}>Longevity Economy</span>
             </button>
             <div className="flex items-center gap-1">
               {TABS.map((tab) => {
@@ -75,7 +79,7 @@ function App() {
                     data-testid={`button-tab-${tab.id}`}
                     aria-current={isActive ? "page" : undefined}
                     className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
-                    style={{ background: isActive ? "rgba(255,255,255,.18)" : "transparent", color: isActive ? "var(--linen)" : "var(--horizon)" }}
+                    style={{ background: isActive ? "var(--nav-active-background)" : "transparent", color: isActive ? "var(--nav-active-text)" : "var(--nav-muted)" }}
                   >
                     <Icon className="w-4 h-4" />
                     <span>{tab.label}</span>
@@ -124,7 +128,7 @@ function App() {
       <nav
         className="pb-gradient-nav sm:hidden fixed bottom-0 left-0 right-0 z-[100]"
         aria-label="Mobile navigation"
-        style={{ borderTop: "1px solid rgba(179,215,234,.25)" }}
+        style={{ borderTop: "1px solid var(--nav-border)" }}
       >
         <div className="flex items-center justify-around px-2 py-2 pb-3">
           {TABS.map((tab) => {
@@ -137,7 +141,7 @@ function App() {
                 data-testid={`button-tab-mobile-${tab.id}`}
                 aria-current={isActive ? "page" : undefined}
                 className="flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl transition-colors"
-                style={{ background: isActive ? "rgba(255,255,255,.18)" : "transparent", color: isActive ? "var(--linen)" : "var(--horizon)", minWidth: 68 }}
+                style={{ background: isActive ? "var(--nav-active-background)" : "transparent", color: isActive ? "var(--nav-active-text)" : "var(--nav-muted)", minWidth: 68 }}
               >
                 <Icon className="w-5 h-5" />
                 <span className="text-xs font-bold">{tab.label}</span>

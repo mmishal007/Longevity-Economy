@@ -3,16 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <meta name="theme-color" content="#F9EFE8" />
+    <meta name="theme-color" content="#FFFFFF" />
     <script>
       // Apply the saved choice before the first paint.
       try {
-        document.documentElement.classList.toggle("dark", localStorage.getItem("lest-color-mode") === "dark");
+        const savedMode = localStorage.getItem("lest-color-mode-choice");
+        document.documentElement.classList.toggle("dark", savedMode !== "light");
       } catch {
-        // The toggle still works when the browser blocks local storage.
+        document.documentElement.classList.add("dark");
       }
       document.documentElement.style.colorScheme = document.documentElement.classList.contains("dark") ? "dark" : "light";
-      document.querySelector('meta[name="theme-color"]').content = document.documentElement.classList.contains("dark") ? "#0B1425" : "#F9EFE8";
+      document.querySelector('meta[name="theme-color"]').content = document.documentElement.classList.contains("dark") ? "#0B1425" : "#FFFFFF";
     </script>
     <title>Longevity Economy Shapers Taskforce</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

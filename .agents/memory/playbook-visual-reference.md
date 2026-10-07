@@ -27,9 +27,9 @@ Retain a modern glass effect alongside the gradients and globe.
 
 **How to apply:** Use frosted translucent surfaces and subtle reflective borders; do not remove glass styling simply to match the PDF's solid swatches.
 
-Use light-colored blocks across the home page in light mode, not dark blocks on a light page background.
+Use white page backgrounds and light toolbar styling in light mode, with light-colored home-page blocks rather than dark blocks on a light page.
 
-**Why:** The user explicitly requested that light mode use light color blocks on the home page too.
+**Why:** The user explicitly requested light color blocks on the home page, a white light-mode background, and a light-mode toolbar design.
 
 **How to apply:** Use pastel versions of the playbook palette for home-page feature panels while preserving the globe and glass effect. Keep deeper navy and green treatments for dark mode.
 
