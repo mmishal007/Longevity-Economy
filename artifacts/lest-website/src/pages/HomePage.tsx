@@ -135,8 +135,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               The six core principles guiding our work to build sustainable, equitable longevity economies worldwide.
             </p>
           </div>
-          <div className="flex items-center gap-3 self-start sm:self-auto">
-            <span className="text-sm font-bold tabular-nums" aria-live="polite" aria-atomic="true">
+          <div className="flex items-center gap-3 self-start sm:self-auto shrink-0">
+            <span className="text-sm font-bold tabular-nums whitespace-nowrap" aria-live="polite" aria-atomic="true">
               {String(scrollState.index + 1).padStart(2, "0")} <span style={{ color: "var(--grey)" }}>/ 06</span>
             </span>
             <button
