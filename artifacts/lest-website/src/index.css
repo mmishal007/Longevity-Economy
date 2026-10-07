@@ -282,6 +282,14 @@
 
   .pb-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
   .pb-display { font-weight: 800; letter-spacing: -0.045em; line-height: .98; }
+  .pb-people-page-header .max-w-5xl {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .pb-people-page-header .max-w-5xl > p.max-w-xl { margin-inline: auto; }
+  .pb-people-page > :first-child { justify-content: center; }
+  .pb-people-page .pb-seg { align-self: center; justify-content: center; max-width: 100%; }
+  .pb-people-page > :first-child > .relative { margin-inline: auto; }
+  .pb-people-page .pb-input { text-align: center; }
   .pb-gradient-hero {
     position: relative; isolation: isolate; overflow: hidden;
     background: radial-gradient(ellipse at 95% 15%, rgba(151,130,255,.48), transparent 48%), radial-gradient(ellipse at 85% 95%, rgba(0,158,95,.48), transparent 50%), var(--gradient-blue);

@@ -95,7 +95,7 @@ function App() {
           {activeTab === "home" && <HomePage onNavigate={go} />}
           {isInnerPage && (
             <div key={activeTab} className="animate-fade-in">
-              <div className="pb-gradient-hero">
+              <div className={`pb-gradient-hero${activeTab === "people" ? " pb-people-page-header" : ""}`}>
                 <div className="max-w-5xl mx-auto px-4 pt-10 pb-12 sm:pt-16 sm:pb-16">
                   <p className="pb-eyebrow mb-3" style={{ color: "var(--bright-green)" }}>Longevity Economy Playbook</p>
                   <h2 className="pb-display text-5xl sm:text-7xl mb-4" style={{ color: "var(--linen)" }}>{TITLES[activeTab][0]}</h2>

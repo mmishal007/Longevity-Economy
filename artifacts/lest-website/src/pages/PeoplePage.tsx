@@ -60,7 +60,7 @@ export default function PeoplePage({ initialTab = "steering" }: { initialTab?: "
     }));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-people-page">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="pb-seg" data-testid="tabs-people-subtab">
           {SUB_TAB_IDS.map((tab) => (
