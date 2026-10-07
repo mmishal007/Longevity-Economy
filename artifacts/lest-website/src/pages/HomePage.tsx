@@ -40,23 +40,16 @@ const PRINCIPLES = [
   },
 ];
 
-const BLOCKS = [
-  { bg: "linear-gradient(135deg, #184093, #004A93)", fg: "#fff", sub: "#D6EAF4", icon: "var(--bright-green)" },
-  { bg: "linear-gradient(135deg, #012B1B, #016A4E)", fg: "#fff", sub: "#D5EFE3", icon: "var(--bright-green)" },
-  { bg: "var(--gradient-horizon)", fg: "var(--navy)", sub: "var(--navy)", icon: "var(--wef-blue)" },
-  { bg: "linear-gradient(135deg, #18263F, #184093)", fg: "var(--linen)", sub: "#D6EAF4", icon: "var(--bright-green)" },
-  { bg: "linear-gradient(135deg, #4FC879, #B3D7EA)", fg: "var(--deep-green)", sub: "var(--deep-green)", icon: "var(--deep-green)" },
-  { bg: "linear-gradient(135deg, #012B1B, #016A4E)", fg: "var(--linen)", sub: "#D5EFE3", icon: "var(--bright-green)" },
-];
+const BLOCK_BACKGROUNDS = Array.from({ length: 6 }, (_, i) => `var(--home-block-${i + 1})`);
 
 export default function HomePage({ onNavigate }: HomePageProps) {
   return (
-    <div className="animate-fade-in">
+    <div className="pb-home animate-fade-in">
       <section className="pb-gradient-hero pb-globe-hero">
         <GlobeBackground />
         <div className="relative z-10 max-w-5xl mx-auto px-4 pt-14 pb-14 sm:pt-20 sm:pb-24 min-h-[65dvh] flex flex-col justify-center gap-8 sm:gap-10">
           <div className="flex flex-col items-center text-center sm:items-start sm:text-left gap-3">
-            <div className="pb-eyebrow pb-team-badge" style={{ color: "var(--bright-green)" }}>
+            <div className="pb-eyebrow pb-team-badge" style={{ color: "var(--home-accent)" }}>
               <span className="pb-team-icon"><Leaf className="w-4 h-4" aria-hidden="true" /></span>
               <span>Longevity Economy Shapers Taskforce</span>
             </div>
@@ -66,11 +59,11 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               Do you look forward to<br className="hidden sm:block" /> living 100 years?
             </h1>
             <PopulationInfographic />
-            <p className="font-serif italic text-lg sm:text-2xl max-w-3xl mb-8 leading-relaxed" style={{ color: "var(--linen)" }}>
+            <p className="font-serif italic text-lg sm:text-2xl max-w-3xl mb-8 leading-relaxed" style={{ color: "var(--home-foreground)" }}>
               Longer lives are a shared reality, but not yet a shared opportunity.
             </p>
             <div className="flex flex-col sm:flex-row justify-center sm:justify-start gap-3">
-              <button onClick={() => onNavigate("people")} data-testid="button-hero-meet-shapers" className="group pb-btn pb-btn-green">
+              <button onClick={() => onNavigate("shapers")} data-testid="button-hero-meet-shapers" className="group pb-btn pb-btn-green">
                 <Users className="w-4 h-4" aria-hidden="true" />
                 Meet the Shapers
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -96,22 +89,21 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {PRINCIPLES.map((principle, i) => {
             const Icon = principle.icon;
-            const b = BLOCKS[i];
             return (
               <div
                 key={i}
                 className="pb-gradient-block rounded-2xl p-6 sm:p-8 flex flex-col gap-4 transition-transform duration-200 hover:-translate-y-1"
-                style={{ background: b.bg, color: b.fg }}
+                style={{ background: BLOCK_BACKGROUNDS[i], color: "var(--home-foreground)" }}
                 data-testid={`card-principle-${i + 1}`}
               >
                 <div className="flex items-center justify-between">
-                  <Icon className="w-7 h-7" style={{ color: b.icon }} />
+                  <Icon className="w-7 h-7" style={{ color: "var(--home-accent)" }} />
                   <span className="text-4xl font-extrabold tabular-nums" style={{ letterSpacing: "-0.04em", opacity: 0.85 }}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl leading-tight">{principle.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: b.sub }}>{principle.description}</p>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--home-muted)" }}>{principle.description}</p>
               </div>
             );
           })}
@@ -120,9 +112,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
       <section className="px-4 pb-14 sm:pb-24">
         <div className="pb-gradient-cta max-w-5xl mx-auto rounded-3xl p-8 sm:p-14">
-          <p className="pb-eyebrow mb-4" style={{ color: "var(--bright-green)" }}>Get Involved</p>
-          <h2 className="pb-display text-4xl sm:text-6xl mb-4" style={{ color: "var(--linen)" }}>Join the Longevity Movement</h2>
-          <p className="text-base max-w-md mb-8 leading-relaxed" style={{ color: "#CDE3D8" }}>
+          <p className="pb-eyebrow mb-4" style={{ color: "var(--home-accent)" }}>Get Involved</p>
+          <h2 className="pb-display text-4xl sm:text-6xl mb-4" style={{ color: "var(--home-foreground)" }}>Join the Longevity Movement</h2>
+          <p className="text-base max-w-md mb-8 leading-relaxed" style={{ color: "var(--home-muted)" }}>
             Explore our global community of shapers and projects driving meaningful change in the longevity economy.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">

@@ -8,7 +8,7 @@ import ErrorState from "@/components/ErrorState";
 const SUB_TAB_IDS = [
   { id: "steering", label: "Steering Committee" },
   { id: "shapers", label: "Shapers Directory" },
-];
+] as const;
 
 function matchesType(type: string, subTab: string): boolean {
   const t = (type || "").toLowerCase().trim();
@@ -17,8 +17,8 @@ function matchesType(type: string, subTab: string): boolean {
   return true;
 }
 
-export default function PeoplePage() {
-  const [activeSubTab, setActiveSubTab] = useState("steering");
+export default function PeoplePage({ initialTab = "steering" }: { initialTab?: "steering" | "shapers" }) {
+  const [activeSubTab, setActiveSubTab] = useState(initialTab);
   const [search, setSearch] = useState("");
   const { data, loading, error } = useGoogleSheetData(PEOPLE_GID);
 

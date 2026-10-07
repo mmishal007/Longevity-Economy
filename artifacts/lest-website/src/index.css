@@ -146,6 +146,15 @@
   --green-surface: #DDF3E8;
   --green-text: var(--forest);
   --error-color: #9B2C2C;
+  --home-foreground: var(--navy);
+  --home-muted: #36516A;
+  --home-accent: var(--forest);
+  --home-block-1: linear-gradient(135deg, #E3F1F8, #BEDDEB);
+  --home-block-2: linear-gradient(135deg, #E1F4E9, #BCE5D4);
+  --home-block-3: linear-gradient(135deg, #E8EEF9, #D8D2F1);
+  --home-block-4: linear-gradient(135deg, #F9EFE8, #F0DDC9);
+  --home-block-5: linear-gradient(135deg, #DCF2ED, #C7E5EB);
+  --home-block-6: linear-gradient(135deg, #F0EAF8, #DFE6F6);
 }
 
 :root.dark {
@@ -191,6 +200,15 @@
   --green-surface: rgba(1,106,78,.24);
   --green-text: #9BEAC7;
   --error-color: #FF9F9F;
+  --home-foreground: var(--linen);
+  --home-muted: var(--horizon);
+  --home-accent: var(--bright-green);
+  --home-block-1: linear-gradient(135deg, #184093, #004A93);
+  --home-block-2: linear-gradient(135deg, #012B1B, #016A4E);
+  --home-block-3: linear-gradient(135deg, #18364F, #24516B);
+  --home-block-4: linear-gradient(135deg, #18263F, #184093);
+  --home-block-5: linear-gradient(135deg, #0F4238, #18414F);
+  --home-block-6: linear-gradient(135deg, #012B1B, #016A4E);
 }
 
 @layer base {
@@ -287,11 +305,11 @@
    }
    .pb-population-person {
      width: 100%; max-width: 20px; height: 28px; justify-self: center;
-     color: var(--horizon); opacity: .15; transform: scale(.8);
+      color: var(--home-muted); opacity: .15; transform: scale(.8);
      transition: opacity .22s ease, transform .22s ease, color .22s ease;
    }
    .pb-population-person.is-visible {
-     color: var(--bright-green); opacity: 1; transform: scale(1);
+      color: var(--home-accent); opacity: 1; transform: scale(1);
      filter: drop-shadow(0 0 4px rgba(79,200,121,.2));
    }
    @media (min-width: 640px) { .pb-population-grid { grid-template-columns: repeat(14, minmax(0, 1fr)); } }
@@ -344,6 +362,32 @@
   .pb-link { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; color: var(--content-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
   .pb-link:hover { color: var(--content-accent); }
   .pb-skel { background: linear-gradient(90deg, hsl(24 40% 90%), hsl(24 40% 95%), hsl(24 40% 90%)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: .6rem; }
+  :root:not(.dark) .pb-home .pb-gradient-hero {
+    background: radial-gradient(ellipse at 95% 15%, rgba(151,130,255,.12), transparent 50%), linear-gradient(135deg, #E3F1F8, #E7F2ED 65%, #EEEAF8);
+  }
+  :root:not(.dark) .pb-home .pb-globe-overlay {
+    background: linear-gradient(100deg, rgba(232,246,250,.96), rgba(222,241,248,.87) 50%, rgba(230,240,251,.62)), linear-gradient(0deg, rgba(221,244,234,.35), rgba(239,234,252,.2));
+  }
+  :root:not(.dark) .pb-home .pb-glass-hero-panel {
+    background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(239,247,250,.4));
+    border-color: rgba(255,255,255,.9);
+    box-shadow: 0 24px 64px rgba(24,64,147,.08), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  :root:not(.dark) .pb-home .pb-gradient-title { background-image: linear-gradient(110deg, #18263F, #004A93 65%, #016A4E); }
+  :root:not(.dark) .pb-home .pb-team-badge {
+    background: linear-gradient(120deg, rgba(255,255,255,.65), rgba(227,241,248,.45));
+    border-color: rgba(24,64,147,.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 20px rgba(24,64,147,.06);
+  }
+  :root:not(.dark) .pb-home .pb-population-grid {
+    background: rgba(255,255,255,.44); border-color: rgba(24,64,147,.14);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  :root:not(.dark) .pb-home .pb-population-person:not(.is-visible) { opacity: .25; }
+  :root:not(.dark) .pb-home .pb-gradient-cta { background: linear-gradient(135deg, #E1F4E9, #CBE7E4 70%, #DCEAF6); }
+  :root:not(.dark) .pb-home .pb-btn-green { background: linear-gradient(115deg, #BCEBCD, #CDE8BC); color: var(--forest); }
+  :root:not(.dark) .pb-home .pb-btn-ghost-light { background: rgba(255,255,255,.55); color: var(--navy); border-color: rgba(24,64,147,.2); }
+  :root:not(.dark) .pb-home .pb-btn-ghost-light:hover { background: #fff; }
 }
 @keyframes shimmer { to { background-position: -200% 0; } }
 

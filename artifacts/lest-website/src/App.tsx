@@ -18,11 +18,16 @@ const TABS = [
 
 function App() {
   const [activeTab, setActiveTab] = useState("home");
+  const [peopleTab, setPeopleTab] = useState<"steering" | "shapers">("steering");
   const [isDarkMode, setIsDarkMode] = useState(
     () => document.documentElement.classList.contains("dark"),
   );
   const isInnerPage = activeTab !== "home";
-  const go = (t: string) => { setActiveTab(t); window.scrollTo({ top: 0 }); };
+  const go = (t: string) => {
+    setActiveTab(t === "shapers" ? "people" : t);
+    setPeopleTab(t === "shapers" ? "shapers" : "steering");
+    window.scrollTo({ top: 0 });
+  };
   const toggleTheme = () => setIsDarkMode((dark) => !dark);
 
   useEffect(() => {
@@ -94,7 +99,7 @@ function App() {
                 </div>
               </div>
               <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12">
-                {activeTab === "people" && <PeoplePage />}
+                {activeTab === "people" && <PeoplePage key={peopleTab} initialTab={peopleTab} />}
                 {activeTab === "projects" && <ProjectsPage />}
                 {activeTab === "about" && <AboutPage />}
               </div>

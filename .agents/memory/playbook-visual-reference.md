@@ -27,6 +27,12 @@ Retain a modern glass effect alongside the gradients and globe.
 
 **How to apply:** Use frosted translucent surfaces and subtle reflective borders; do not remove glass styling simply to match the PDF's solid swatches.
 
+Use light-colored blocks across the home page in light mode, not dark blocks on a light page background.
+
+**Why:** The user explicitly requested that light mode use light color blocks on the home page too.
+
+**How to apply:** Use pastel versions of the playbook palette for home-page feature panels while preserving the globe and glass effect. Keep deeper navy and green treatments for dark mode.
+
 Inspect rendered PDF pages when interpreting the reference. Raw text extraction includes overlapping or duplicated hex labels, so it can associate a color with the wrong swatch.
 
 **Why:** The uploaded PDF's text extraction repeated green and blue labels in conflicting positions; the rendered palette clarified the intended colors.

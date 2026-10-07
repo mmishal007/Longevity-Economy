@@ -33,7 +33,7 @@ export default function PublicationFeature() {
           <div>
             <span
               className="pb-eyebrow inline-flex items-center gap-2 rounded-full px-3 py-2 mb-5 border border-white/20 bg-white/10"
-              style={{ color: "var(--bright-green)" }}
+              style={{ color: "var(--home-accent)" }}
             >
               <BookOpen className="w-4 h-4" aria-hidden="true" />
               Newly released
@@ -41,19 +41,19 @@ export default function PublicationFeature() {
             <h2
               id="publication-title"
               className="pb-display text-3xl sm:text-4xl lg:text-5xl mb-4"
-              style={{ color: "var(--linen)" }}
+              style={{ color: "var(--home-foreground)" }}
             >
               The Longevity Economy Playbook
             </h2>
             <p
               className="text-lg sm:text-xl leading-snug mb-5"
-              style={{ color: "var(--horizon)" }}
+              style={{ color: "var(--home-muted)" }}
             >
               Designing the Future for an Ageing World
             </p>
             <p
               className="text-sm leading-relaxed mb-7"
-              style={{ color: "var(--horizon)" }}
+              style={{ color: "var(--home-muted)" }}
             >
               World Economic Forum · Community Paper · October 2026
             </p>
@@ -68,7 +68,7 @@ export default function PublicationFeature() {
               Read the Playbook
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
-            <p className="text-xs mt-3" style={{ color: "var(--horizon)" }}>
+            <p className="text-xs mt-3" style={{ color: "var(--home-muted)" }}>
               PDF · Opens in a new tab
             </p>
           </div>
