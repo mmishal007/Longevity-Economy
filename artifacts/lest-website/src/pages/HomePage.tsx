@@ -1,4 +1,5 @@
-import { ArrowRight, Leaf, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, Leaf, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
 import GlobeBackground from "@/components/GlobeBackground";
 import PublicationFeature from "@/components/PublicationFeature";
 import PopulationInfographic from "@/components/PopulationInfographic";
@@ -42,7 +43,52 @@ const PRINCIPLES = [
 
 const BLOCK_BACKGROUNDS = Array.from({ length: 6 }, (_, i) => `var(--home-block-${i + 1})`);
 
+interface PrinciplesScrollState {
+  index: number;
+  atStart: boolean;
+  atEnd: boolean;
+}
+
 export default function HomePage({ onNavigate }: HomePageProps) {
+  const principlesTrack = useRef<HTMLDivElement>(null);
+  const [scrollState, setScrollState] = useState<PrinciplesScrollState>({
+    index: 0,
+    atStart: true,
+    atEnd: false,
+  });
+
+  const scrollPrinciples = (direction: -1 | 1) => {
+    const track = principlesTrack.current;
+    const firstCard = track?.querySelector<HTMLElement>(".pb-principle-card");
+    if (!track || !firstCard) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 16;
+    const step = firstCard.getBoundingClientRect().width + gap;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollBy({ left: direction * step, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  const updateActivePrinciple = () => {
+    const track = principlesTrack.current;
+    const firstCard = track?.querySelector<HTMLElement>(".pb-principle-card");
+    if (!track || !firstCard) return;
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 16;
+    const step = firstCard.getBoundingClientRect().width + gap;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const atStart = track.scrollLeft <= 1;
+    const atEnd = track.scrollLeft >= maxScroll - 1;
+    const index = Math.min(
+      PRINCIPLES.length - 1,
+      Math.max(0, Math.round((atEnd ? maxScroll : track.scrollLeft) / step)),
+    );
+
+    setScrollState((previous) =>
+      previous.index === index && previous.atStart === atStart && previous.atEnd === atEnd
+        ? previous
+        : { index, atStart, atEnd },
+    );
+  };
+
   return (
     <div className="pb-home animate-fade-in">
       <section className="pb-gradient-hero pb-globe-hero">
@@ -81,20 +127,68 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       <PublicationFeature />
 
       <section className="max-w-5xl mx-auto px-4 py-14 sm:py-24">
-        <p className="pb-eyebrow mb-3" style={{ color: "var(--content-accent)" }}>Six principles</p>
-        <h2 className="pb-display text-4xl sm:text-6xl mb-4">Longevity Economy Principles</h2>
-        <p className="text-base sm:text-lg max-w-xl mb-10" style={{ color: "var(--grey)" }}>
-          The six core principles guiding our work to build sustainable, equitable longevity economies worldwide.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8">
+          <div>
+            <p className="pb-eyebrow mb-3" style={{ color: "var(--content-accent)" }}>Six principles</p>
+            <h2 id="principles-heading" className="pb-display text-4xl sm:text-6xl mb-4">Longevity Economy Principles</h2>
+            <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--grey)" }}>
+              The six core principles guiding our work to build sustainable, equitable longevity economies worldwide.
+            </p>
+          </div>
+          <div className="flex items-center gap-3 self-start sm:self-auto">
+            <span className="text-sm font-bold tabular-nums" aria-live="polite" aria-atomic="true">
+              {String(scrollState.index + 1).padStart(2, "0")} <span style={{ color: "var(--grey)" }}>/ 06</span>
+            </span>
+            <button
+              type="button"
+              className="pb-carousel-control"
+              onClick={() => scrollPrinciples(-1)}
+              disabled={scrollState.atStart}
+              aria-label="Previous principle"
+              aria-controls="principles-carousel"
+              data-testid="button-principle-previous"
+            >
+              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="pb-carousel-control"
+              onClick={() => scrollPrinciples(1)}
+              disabled={scrollState.atEnd}
+              aria-label="Next principle"
+              aria-controls="principles-carousel"
+              data-testid="button-principle-next"
+            >
+              <ChevronRight className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <div
+          id="principles-carousel"
+          ref={principlesTrack}
+          className="pb-principles-track flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3"
+          role="region"
+          aria-labelledby="principles-heading"
+          aria-roledescription="carousel"
+          tabIndex={0}
+          data-testid="principles-carousel"
+          onScroll={updateActivePrinciple}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+              event.preventDefault();
+              scrollPrinciples(event.key === "ArrowLeft" ? -1 : 1);
+            }
+          }}
+        >
           {PRINCIPLES.map((principle, i) => {
             const Icon = principle.icon;
             return (
-              <div
+              <article
                 key={i}
-                className="pb-gradient-block rounded-2xl p-6 sm:p-8 flex flex-col gap-4 transition-transform duration-200 hover:-translate-y-1"
+                className="pb-principle-card pb-gradient-block rounded-2xl p-6 sm:p-8 flex flex-col gap-4 transition-transform duration-200 hover:-translate-y-1 shrink-0 w-[84%] md:w-[calc((100%-1rem)/2)] snap-start"
                 style={{ background: BLOCK_BACKGROUNDS[i], color: "var(--home-foreground)" }}
                 data-testid={`card-principle-${i + 1}`}
+                aria-label={`Principle ${i + 1} of ${PRINCIPLES.length}`}
               >
                 <div className="flex items-center justify-between">
                   <Icon className="w-7 h-7" style={{ color: "var(--home-accent)" }} />
@@ -104,7 +198,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 </div>
                 <h3 className="text-xl sm:text-2xl leading-tight">{principle.title}</h3>
                 <p className="text-sm leading-relaxed" style={{ color: "var(--home-muted)" }}>{principle.description}</p>
-              </div>
+              </article>
             );
           })}
         </div>

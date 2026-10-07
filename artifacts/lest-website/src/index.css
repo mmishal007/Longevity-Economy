@@ -262,6 +262,23 @@
     background: linear-gradient(90deg, rgba(9,17,32,.96), rgba(16,45,89,.78) 46%, rgba(5,27,42,.42)), linear-gradient(0deg, rgba(1,43,27,.3), rgba(151,130,255,.08));
   }
   .dark .pb-skel { background: linear-gradient(90deg, #172740, #263C59, #172740); background-size: 200% 100%; }
+  .pb-principles-track {
+    scroll-behavior: smooth; scroll-padding-inline: .25rem;
+    scrollbar-width: thin; scrollbar-color: var(--horizon) transparent;
+  }
+  .pb-principles-track::-webkit-scrollbar { height: .45rem; }
+  .pb-principles-track::-webkit-scrollbar-track { background: transparent; }
+  .pb-principles-track::-webkit-scrollbar-thumb { background: var(--horizon); border-radius: 999px; }
+  .pb-carousel-control {
+    width: 44px; height: 44px; flex: 0 0 auto; display: inline-flex;
+    align-items: center; justify-content: center; border-radius: 50%;
+    background: var(--surface-control); color: var(--content-link);
+    border: 1px solid var(--control-border);
+    box-shadow: inset 0 1px 0 var(--control-highlight), 0 3px 12px rgba(24,38,63,.06);
+    transition: background-color .18s ease, transform .18s ease, opacity .18s ease;
+  }
+  .pb-carousel-control:hover:not(:disabled) { background: var(--home-block-1); transform: translateY(-1px); }
+  .pb-carousel-control:disabled { opacity: .4; cursor: not-allowed; }
   input[type="search"]::-webkit-search-cancel-button { @apply hidden; }
   .animate-fade-in { animation: rise .45s ease-out both; }
 
