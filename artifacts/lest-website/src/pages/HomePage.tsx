@@ -55,9 +55,14 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       <section className="pb-gradient-hero pb-globe-hero">
         <GlobeBackground />
         <div className="relative z-10 max-w-5xl mx-auto px-4 pt-14 pb-14 sm:pt-20 sm:pb-24 min-h-[65dvh] flex flex-col justify-center gap-8 sm:gap-10">
-          <div className="pb-eyebrow inline-flex items-center gap-2" style={{ color: "var(--bright-green)" }}>
-            <Leaf className="w-4 h-4" />
-            <span>Longevity Economy Shapers Taskforce</span>
+          <div className="flex flex-col items-center text-center sm:items-start sm:text-left gap-3">
+            <div className="pb-eyebrow pb-team-badge" style={{ color: "var(--bright-green)" }}>
+              <span className="pb-team-icon"><Leaf className="w-4 h-4" aria-hidden="true" /></span>
+              <span>Longevity Economy Shapers Taskforce</span>
+            </div>
+            <p className="pb-team-caption text-sm sm:text-base font-serif italic">
+              The team behind the work
+            </p>
           </div>
           <div className="pb-glass-hero-panel max-w-4xl">
             <h1 className="pb-display pb-gradient-title text-4xl sm:text-6xl lg:text-7xl mb-7">
