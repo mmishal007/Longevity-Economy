@@ -166,7 +166,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         <div
           id="principles-carousel"
           ref={principlesTrack}
-          className="pb-principles-track flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3"
+          className="pb-principles-track flex gap-4 overflow-x-auto snap-x snap-mandatory pt-2 pb-3"
           role="region"
           aria-labelledby="principles-heading"
           aria-roledescription="carousel"

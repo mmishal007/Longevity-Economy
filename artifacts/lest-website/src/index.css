@@ -264,11 +264,9 @@
   .dark .pb-skel { background: linear-gradient(90deg, #172740, #263C59, #172740); background-size: 200% 100%; }
   .pb-principles-track {
     scroll-behavior: smooth; scroll-padding-inline: .25rem;
-    scrollbar-width: thin; scrollbar-color: var(--horizon) transparent;
+    scrollbar-width: none; -ms-overflow-style: none;
   }
-  .pb-principles-track::-webkit-scrollbar { height: .45rem; }
-  .pb-principles-track::-webkit-scrollbar-track { background: transparent; }
-  .pb-principles-track::-webkit-scrollbar-thumb { background: var(--horizon); border-radius: 999px; }
+  .pb-principles-track::-webkit-scrollbar { display: none; width: 0; height: 0; }
   .pb-carousel-control {
     width: 44px; height: 44px; flex: 0 0 auto; display: inline-flex;
     align-items: center; justify-content: center; border-radius: 50%;
