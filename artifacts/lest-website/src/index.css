@@ -176,6 +176,23 @@
      box-shadow: 0 24px 64px rgba(0,15,40,.2), inset 0 1px 0 rgba(255,255,255,.2), inset 0 -1px 0 rgba(179,215,234,.08);
    }
    @media (min-width: 640px) { .pb-glass-hero-panel { padding: 2.5rem; } }
+   .pb-population-grid {
+     display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .4rem .5rem;
+     padding: 1rem; border-radius: 1rem;
+     background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(179,215,234,.025));
+     border: 1px solid rgba(179,215,234,.16);
+     box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+   }
+   .pb-population-person {
+     width: 100%; max-width: 20px; height: 28px; justify-self: center;
+     color: var(--horizon); opacity: .15; transform: scale(.8);
+     transition: opacity .22s ease, transform .22s ease, color .22s ease;
+   }
+   .pb-population-person.is-visible {
+     color: var(--bright-green); opacity: 1; transform: scale(1);
+     filter: drop-shadow(0 0 4px rgba(79,200,121,.2));
+   }
+   @media (min-width: 640px) { .pb-population-grid { grid-template-columns: repeat(14, minmax(0, 1fr)); } }
   .pb-globe-hero::before { display: none; }
   .pb-globe-background { position: absolute; inset: 0; pointer-events: none; }
   .pb-globe-background video { width: 100%; height: 100%; object-fit: cover; object-position: center; }

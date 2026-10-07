@@ -1,6 +1,7 @@
 import { ArrowRight, Leaf, MapPin, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
 import GlobeBackground from "@/components/GlobeBackground";
 import PublicationFeature from "@/components/PublicationFeature";
+import PopulationInfographic from "@/components/PopulationInfographic";
 
 interface HomePageProps {
   onNavigate: (tab: string) => void;
@@ -62,14 +63,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <h1 className="pb-display pb-gradient-title text-4xl sm:text-6xl lg:text-7xl mb-7">
               Do you look forward to<br className="hidden sm:block" /> living 100 years?
             </h1>
-            <div className="flex flex-col sm:flex-row sm:items-end gap-1 sm:gap-4 mb-6">
-              <span className="pb-display text-5xl sm:text-7xl leading-none" style={{ color: "var(--bright-green)" }}>
-                2.1 billion
-              </span>
-              <span className="pb-eyebrow pb-1" style={{ color: "var(--horizon)" }}>
-                people aged 60+ by 2050
-              </span>
-            </div>
+            <PopulationInfographic />
             <p className="font-serif italic text-lg sm:text-2xl max-w-3xl mb-8 leading-relaxed" style={{ color: "var(--linen)" }}>
               Longer lives are a shared reality, but not yet a shared opportunity.
             </p>
