@@ -10,10 +10,6 @@ const SUB_TAB_IDS = [
   { id: "shapers", label: "Shapers Directory" },
 ];
 
-interface PeoplePageProps {
-  initialMode?: "standard" | "regions";
-}
-
 function matchesType(type: string, subTab: string): boolean {
   const t = (type || "").toLowerCase().trim();
   if (subTab === "steering") return t.includes("steering");
@@ -21,8 +17,8 @@ function matchesType(type: string, subTab: string): boolean {
   return true;
 }
 
-export default function PeoplePage({ initialMode = "standard" }: PeoplePageProps) {
-  const [activeSubTab, setActiveSubTab] = useState(initialMode === "regions" ? "shapers" : "steering");
+export default function PeoplePage() {
+  const [activeSubTab, setActiveSubTab] = useState("steering");
   const [search, setSearch] = useState("");
   const { data, loading, error } = useGoogleSheetData(PEOPLE_GID);
 
@@ -80,11 +76,11 @@ export default function PeoplePage({ initialMode = "standard" }: PeoplePageProps
           ))}
         </div>
         <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--wef-blue)" }} />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--content-link)" }} />
           <input
             type="search"
-            placeholder={initialMode === "regions" ? "Search by name, organization or country..." : "Search people..."}
-            aria-label={initialMode === "regions" ? "Search shapers by name, organization or country" : "Search people"}
+            placeholder="Search people..."
+            aria-label="Search people"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             data-testid="input-search-people"
@@ -99,7 +95,7 @@ export default function PeoplePage({ initialMode = "standard" }: PeoplePageProps
       {!loading && !error && (
         filtered.length === 0 ? (
           <div className="pb-card text-center py-14 px-6">
-            <Search className="w-8 h-8 mx-auto mb-3" style={{ color: "var(--wef-blue)" }} />
+            <Search className="w-8 h-8 mx-auto mb-3" style={{ color: "var(--content-link)" }} />
             <p className="text-base font-extrabold">
               {search
                 ? "No results found for your search."

@@ -84,12 +84,12 @@ const COMBINATIONS = [
   {
     principles: "Principle 1 + Principle 6",
     description: "Building financial resilience specifically tailored for marginalized or vulnerable groups.",
-    color: "var(--wef-blue)",
+    color: "var(--content-link)",
   },
   {
     principles: "Principle 3 + Principle 5",
     description: "Promoting healthy aging driven by intentional social connection and community building.",
-    color: "var(--forest)",
+    color: "var(--content-accent)",
   },
 ];
 
@@ -147,7 +147,7 @@ const ISHAPE_ROWS = [
 function SectionHead({ eyebrow, title, sub, icon }: { eyebrow: string; title: string; sub?: string; icon?: React.ReactNode }) {
   return (
     <div className="mb-6 sm:mb-8">
-      <p className="pb-eyebrow mb-2 inline-flex items-center gap-2" style={{ color: "var(--forest)" }}>{icon}{eyebrow}</p>
+      <p className="pb-eyebrow mb-2 inline-flex items-center gap-2" style={{ color: "var(--content-accent)" }}>{icon}{eyebrow}</p>
       <h3 className="pb-display text-3xl sm:text-5xl">{title}</h3>
       {sub && <p className="text-sm sm:text-base mt-3 max-w-2xl" style={{ color: "var(--grey)" }}>{sub}</p>}
     </div>
@@ -162,12 +162,12 @@ export default function AboutPage() {
 
   return (
     <div className="space-y-14 sm:space-y-20 pb-4">
-      <div className="pb-gradient-block rounded-3xl p-6 sm:p-12" style={{ background: "var(--gradient-horizon)" }}>
-        <p className="pb-eyebrow mb-3" style={{ color: "var(--wef-blue)" }}>Definition</p>
-        <h2 className="pb-display text-3xl sm:text-5xl mb-5" style={{ color: "var(--navy)" }}>
+      <div className="pb-gradient-block rounded-3xl p-6 sm:p-12" style={{ background: "var(--definition-background)" }}>
+        <p className="pb-eyebrow mb-3" style={{ color: "var(--content-link)" }}>Definition</p>
+        <h2 className="pb-display text-3xl sm:text-5xl mb-5" style={{ color: "var(--definition-text)" }}>
           What counts as a Longevity Economy project?
         </h2>
-        <p className="text-base sm:text-lg leading-relaxed max-w-3xl" style={{ color: "var(--navy)" }}>
+        <p className="text-base sm:text-lg leading-relaxed max-w-3xl" style={{ color: "var(--definition-text)" }}>
           A Longevity Economy (LE) project is not restricted to serving older populations — it is designed to
           empower <strong>all generations</strong>. Whether helping gig-economy
           workers build long-term savings or designing urban spaces that foster community connection, the defining
@@ -227,8 +227,8 @@ export default function AboutPage() {
               aria-pressed={activeSlide === i}
               className="flex-shrink-0 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
               style={{
-                background: activeSlide === i ? "var(--wef-blue)" : "#fff",
-                color: activeSlide === i ? "#fff" : "var(--navy)",
+                background: activeSlide === i ? "var(--wef-blue)" : "var(--surface-control)",
+                color: activeSlide === i ? "#fff" : "var(--content-strong)",
                 border: "1.5px solid " + (activeSlide === i ? "var(--wef-blue)" : "hsl(24 18% 72%)"),
               }}
             >
@@ -238,22 +238,22 @@ export default function AboutPage() {
         </div>
 
         <div className="pb-card p-5 sm:p-8" aria-live="polite">
-          <p className="pb-eyebrow mb-1" style={{ color: "var(--forest)" }}>Principle {principle.number}</p>
+          <p className="pb-eyebrow mb-1" style={{ color: "var(--content-accent)" }}>Principle {principle.number}</p>
           <h4 className="text-xl sm:text-2xl mb-6">{principle.title}</h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-xl p-5 flex flex-col gap-2" style={{ background: "#FBE9E7", border: "2px solid #9B2C2C" }}>
+            <div className="rounded-xl p-5 flex flex-col gap-2" style={{ background: "var(--red-surface)", border: "2px solid var(--error-color)" }}>
               <div className="flex items-center gap-2">
-                <XCircle className="w-5 h-5" style={{ color: "#9B2C2C" }} />
-                <span className="text-sm font-extrabold" style={{ color: "#7A1F1F" }}>Red Light</span>
+                <XCircle className="w-5 h-5" style={{ color: "var(--error-color)" }} />
+                <span className="text-sm font-extrabold" style={{ color: "var(--red-text)" }}>Red Light</span>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--navy)" }}>{principle.red}</p>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--content-strong)" }}>{principle.red}</p>
             </div>
-            <div className="rounded-xl p-5 flex flex-col gap-2" style={{ background: "#DDF3E8", border: "2px solid var(--forest)" }}>
+            <div className="rounded-xl p-5 flex flex-col gap-2" style={{ background: "var(--green-surface)", border: "2px solid var(--green-text)" }}>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5" style={{ color: "var(--forest)" }} />
-                <span className="text-sm font-extrabold" style={{ color: "var(--forest)" }}>Green Light</span>
+                <CheckCircle2 className="w-5 h-5" style={{ color: "var(--green-text)" }} />
+                <span className="text-sm font-extrabold" style={{ color: "var(--green-text)" }}>Green Light</span>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--navy)" }}>{principle.green}</p>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--content-strong)" }}>{principle.green}</p>
             </div>
           </div>
 
@@ -306,10 +306,10 @@ export default function AboutPage() {
             <div
               key={row.principle}
               className="grid grid-cols-[1.3fr_1fr_1fr] gap-3 px-3 sm:px-5 py-4 border-t items-start"
-              style={{ background: i % 2 === 0 ? "#fff" : "hsl(24 62% 97%)" }}
+              style={{ background: i % 2 === 0 ? "var(--table-row)" : "var(--table-row-alt)" }}
             >
               <div className="min-w-0">
-                <p className="text-sm font-extrabold" style={{ color: "var(--wef-blue)" }}>{row.principle}</p>
+                <p className="text-sm font-extrabold" style={{ color: "var(--content-link)" }}>{row.principle}</p>
                 <p className="text-xs leading-snug mt-0.5 break-words" style={{ color: "var(--grey)" }}>{row.subtitle}</p>
               </div>
               <div className="min-w-0">

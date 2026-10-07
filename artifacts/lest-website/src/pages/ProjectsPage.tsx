@@ -9,7 +9,7 @@ function EmptySheet() {
   return (
     <div className="pb-card flex flex-col items-center justify-center py-16 px-6 gap-4 text-center">
       <div className="rounded-xl p-4" style={{ background: "var(--horizon)" }}>
-        <FolderOpen className="w-8 h-8" style={{ color: "var(--wef-blue)" }} />
+        <FolderOpen className="w-8 h-8" style={{ color: "var(--content-link)" }} />
       </div>
       <div className="max-w-sm">
         <p className="font-extrabold text-xl mb-2">Projects coming soon</p>
@@ -90,7 +90,7 @@ export default function ProjectsPage() {
           </div>
         ) : <span />}
         <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--wef-blue)" }} />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--content-link)" }} />
           <input
             type="search"
             placeholder="Search projects..."
@@ -109,7 +109,7 @@ export default function ProjectsPage() {
       {!loading && !error && available && (
         filtered.length === 0 ? (
           <div className="pb-card text-center py-14 px-6">
-            <Search className="w-8 h-8 mx-auto mb-3" style={{ color: "var(--wef-blue)" }} />
+            <Search className="w-8 h-8 mx-auto mb-3" style={{ color: "var(--content-link)" }} />
             <p className="text-base font-extrabold">
               {search ? "No projects match your search." : "No projects found."}
             </p>

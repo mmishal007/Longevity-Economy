@@ -1,4 +1,4 @@
-import { ArrowRight, Leaf, MapPin, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
+import { ArrowRight, Leaf, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
 import GlobeBackground from "@/components/GlobeBackground";
 import PublicationFeature from "@/components/PublicationFeature";
 import PopulationInfographic from "@/components/PopulationInfographic";
@@ -70,13 +70,14 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               Longer lives are a shared reality, but not yet a shared opportunity.
             </p>
             <div className="flex flex-col sm:flex-row justify-center sm:justify-start gap-3">
-              <button onClick={() => onNavigate("regions")} data-testid="button-hero-explore-region" className="group pb-btn pb-btn-green">
-                <MapPin className="w-4 h-4" aria-hidden="true" />
-                Explore your region
+              <button onClick={() => onNavigate("people")} data-testid="button-hero-meet-shapers" className="group pb-btn pb-btn-green">
+                <Users className="w-4 h-4" aria-hidden="true" />
+                Meet the Shapers
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </button>
-              <button onClick={() => onNavigate("about")} data-testid="button-hero-start-project" className="pb-btn pb-btn-ghost-light">
-                Start a project
+              <button onClick={() => onNavigate("projects")} data-testid="button-hero-explore-projects" className="pb-btn pb-btn-ghost-light">
+                <FolderOpen className="w-4 h-4" aria-hidden="true" />
+                Explore Projects
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
@@ -87,7 +88,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       <PublicationFeature />
 
       <section className="max-w-5xl mx-auto px-4 py-14 sm:py-24">
-        <p className="pb-eyebrow mb-3" style={{ color: "var(--forest)" }}>Six principles</p>
+        <p className="pb-eyebrow mb-3" style={{ color: "var(--content-accent)" }}>Six principles</p>
         <h2 className="pb-display text-4xl sm:text-6xl mb-4">Longevity Economy Principles</h2>
         <p className="text-base sm:text-lg max-w-xl mb-10" style={{ color: "var(--grey)" }}>
           The six core principles guiding our work to build sustainable, equitable longevity economies worldwide.

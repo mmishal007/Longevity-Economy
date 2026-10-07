@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Home, Users, FolderOpen, Leaf, Info } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 import HomePage from "@/pages/HomePage";
 import PeoplePage from "@/pages/PeoplePage";
 import ProjectsPage from "@/pages/ProjectsPage";
@@ -17,29 +18,37 @@ const TABS = [
 
 function App() {
   const [activeTab, setActiveTab] = useState("home");
-  const [peopleStartMode, setPeopleStartMode] = useState<"standard" | "regions">("standard");
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => document.documentElement.classList.contains("dark"),
+  );
   const isInnerPage = activeTab !== "home";
-  const go = (t: string) => {
-    if (t === "regions") {
-      setActiveTab("people");
-      setPeopleStartMode("regions");
-    } else {
-      setActiveTab(t);
-      setPeopleStartMode("standard");
+  const go = (t: string) => { setActiveTab(t); window.scrollTo({ top: 0 }); };
+  const toggleTheme = () => setIsDarkMode((dark) => !dark);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("dark", isDarkMode);
+    root.style.colorScheme = isDarkMode ? "dark" : "light";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDarkMode ? "#0B1425" : "#F9EFE8");
+    try {
+      localStorage.setItem("lest-color-mode", isDarkMode ? "dark" : "light");
+    } catch {
+      // Theme switching still works when browser storage is unavailable.
     }
-    window.scrollTo({ top: 0 });
-  };
+  }, [isDarkMode]);
   const TITLES: Record<string, [string, string]> = {
     people: ["People", "Meet the steering committee and shapers driving the longevity economy."],
     projects: ["Projects", "Explore the projects shaping the future of longevity."],
     about: ["About", "What counts as a Longevity Economy project, and how to build one."],
   };
-  const peopleTitle: [string, string] = peopleStartMode === "regions"
-    ? ["Explore Your Region", "Browse the Shapers Directory and search by country to find people shaping longevity economies in your region."]
-    : TITLES.people;
-
   return (
     <QueryClientProvider client={queryClient}>
+      <div
+        className="sm:hidden fixed z-[110]"
+        style={{ top: "max(.5rem, env(safe-area-inset-top))", right: "max(.75rem, env(safe-area-inset-right))" }}
+      >
+        <ThemeToggle isDark={isDarkMode} onToggle={toggleTheme} testId="button-theme-toggle-mobile" />
+      </div>
       <div className="relative min-h-[100dvh] flex flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[200] focus:p-3 focus:bg-white">Skip to content</a>
         <header className="pb-gradient-nav hidden sm:block sticky top-0 z-50 w-full">
@@ -48,7 +57,7 @@ function App() {
               <span className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "var(--vitality)" }}>
                 <Leaf className="w-4 h-4" style={{ color: "var(--deep-green)" }} />
               </span>
-              <span className="text-base font-extrabold" style={{ color: "var(--linen)", letterSpacing: "-0.02em" }}>Longevity Economy</span>
+              <span className="hidden md:inline text-base font-extrabold" style={{ color: "var(--linen)", letterSpacing: "-0.02em" }}>Longevity Economy</span>
             </button>
             <div className="flex items-center gap-1">
               {TABS.map((tab) => {
@@ -68,6 +77,7 @@ function App() {
                   </button>
                 );
               })}
+              <ThemeToggle isDark={isDarkMode} onToggle={toggleTheme} testId="button-theme-toggle-desktop" />
             </div>
           </nav>
         </header>
@@ -79,17 +89,12 @@ function App() {
               <div className="pb-gradient-hero">
                 <div className="max-w-5xl mx-auto px-4 pt-10 pb-12 sm:pt-16 sm:pb-16">
                   <p className="pb-eyebrow mb-3" style={{ color: "var(--bright-green)" }}>Longevity Economy Playbook</p>
-                  <h2 className="pb-display text-5xl sm:text-7xl mb-4" style={{ color: "var(--linen)" }}>{activeTab === "people" ? peopleTitle[0] : TITLES[activeTab][0]}</h2>
-                  <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--horizon)" }}>{activeTab === "people" ? peopleTitle[1] : TITLES[activeTab][1]}</p>
+                  <h2 className="pb-display text-5xl sm:text-7xl mb-4" style={{ color: "var(--linen)" }}>{TITLES[activeTab][0]}</h2>
+                  <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--horizon)" }}>{TITLES[activeTab][1]}</p>
                 </div>
               </div>
               <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12">
-                {activeTab === "people" && (
-                  <PeoplePage
-                    key={peopleStartMode}
-                    initialMode={peopleStartMode}
-                  />
-                )}
+                {activeTab === "people" && <PeoplePage />}
                 {activeTab === "projects" && <ProjectsPage />}
                 {activeTab === "about" && <AboutPage />}
               </div>

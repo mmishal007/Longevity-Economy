@@ -48,13 +48,13 @@ export default function ProjectCard({ title, description, status, lead, category
         <div className="flex flex-col gap-1.5 pt-1">
           {lead && (
             <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "var(--grey)" }}>
-              <User className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "var(--forest)" }} />
+              <User className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "var(--content-accent)" }} />
               <span className="truncate">{lead}</span>
             </div>
           )}
           {category && (
             <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "var(--grey)" }}>
-              <Tag className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "var(--forest)" }} />
+              <Tag className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "var(--content-accent)" }} />
               <span className="truncate">{category}</span>
             </div>
           )}
