@@ -81,5 +81,5 @@ export function useGoogleSheetData(gid?: string) {
   return { data, loading, error, available };
 }
 
-export const PEOPLE_GID = undefined;
+export const PEOPLE_GID = "0";
 export const PROJECTS_GID = "1827174545";
