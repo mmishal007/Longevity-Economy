@@ -80,7 +80,7 @@ export default function PopulationInfographic() {
         Each figure represents 30 million people.
       </span>
       <div aria-hidden="true">
-        <div className="flex flex-col sm:flex-row sm:items-end gap-1 sm:gap-4 mb-4">
+        <div className="flex flex-col items-center sm:items-end sm:flex-row gap-1 sm:gap-4 mb-4">
           <span
             className="pb-display text-5xl sm:text-7xl leading-none tabular-nums"
             style={{ color: "var(--bright-green)" }}
@@ -110,7 +110,7 @@ export default function PopulationInfographic() {
             </svg>
           ))}
         </div>
-        <p className="text-xs mt-2" style={{ color: "var(--horizon)" }}>
+        <p className="text-xs text-center sm:text-left mt-2" style={{ color: "var(--horizon)" }}>
           Each figure represents 30 million people
         </p>
       </div>

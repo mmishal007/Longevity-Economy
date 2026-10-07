@@ -60,11 +60,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               <span className="pb-team-icon"><Leaf className="w-4 h-4" aria-hidden="true" /></span>
               <span>Longevity Economy Shapers Taskforce</span>
             </div>
-            <p className="pb-team-caption text-sm sm:text-base font-serif italic">
-              The team behind the work
-            </p>
           </div>
-          <div className="pb-glass-hero-panel max-w-4xl">
+          <div className="pb-glass-hero-panel max-w-4xl text-center sm:text-left">
             <h1 className="pb-display pb-gradient-title text-4xl sm:text-6xl lg:text-7xl mb-7">
               Do you look forward to<br className="hidden sm:block" /> living 100 years?
             </h1>
@@ -72,7 +69,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <p className="font-serif italic text-lg sm:text-2xl max-w-3xl mb-8 leading-relaxed" style={{ color: "var(--linen)" }}>
               Longer lives are a shared reality, but not yet a shared opportunity.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row justify-center sm:justify-start gap-3">
               <button onClick={() => onNavigate("regions")} data-testid="button-hero-explore-region" className="group pb-btn pb-btn-green">
                 <MapPin className="w-4 h-4" aria-hidden="true" />
                 Explore your region
