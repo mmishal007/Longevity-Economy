@@ -159,9 +159,19 @@
 .poster-field__label { color: var(--poster-ink); font-size: .73rem; font-weight: 750; }
 .poster-fields-panel .poster-panel__heading h2 { white-space: nowrap; }
 .poster-quote-input { position: relative; min-width: 0; }
+.poster-account-save {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  margin: 0 0 1rem; padding: .75rem 1rem; border: 1px solid var(--poster-line);
+  border-radius: .85rem; background: var(--poster-surface);
+  color: var(--poster-muted); font-size: .75rem; line-height: 1.5;
+}
+.poster-account-save[data-state="saved"] { color: #a2dbb6; }
+.poster-account-save[data-state="error"] { color: #ffb4a8; }
+.poster-field input:disabled, .poster-field textarea:disabled, .poster-caption-input:disabled { opacity: .6; cursor: wait; }
 .poster-quote-input textarea { display: block; }
 .poster-inspire-button { justify-self: start; min-height: 44px; margin-top: .15rem; }
 @media (max-width: 640px) {
+  .poster-account-save { justify-content: center; flex-wrap: wrap; text-align: center; }
   .poster-inspire-button { justify-self: center; }
 }
 .poster-quote-help { margin: 0; color: var(--poster-muted); font-size: .68rem; line-height: 1.4; }

@@ -17,12 +17,19 @@ import {
 } from "@/lib/poster/types";
 import "./poster-studio.css";
 import { nextPlaybookQuote } from "@/lib/poster/quotes";
+import { POSTER_CAPTION_MAX_LENGTH } from "@/lib/poster/draft";
 
 function InitialAvatar({ initials }: { initials: string }) {
   return <span className="poster-avatar-fallback" aria-hidden="true">{initials || "LE"}</span>;
 }
 
 export default function PosterStudioView({
+  draftReady = true,
+  draftStatus = "ready",
+  draftError,
+  onRetrySave,
+  draftConflict = false,
+  onUseSavedVersion,
   identity,
   fields,
   onFieldChange,
@@ -79,6 +86,18 @@ export default function PosterStudioView({
           </span>
         </div>
       </header>
+
+      <div className="poster-account-save" role="status" aria-live="polite" data-testid="poster-autosave" data-state={draftStatus}>
+        <span>
+          {draftStatus === "loading" ? "Loading your saved details…"
+            : draftStatus === "saving" ? "Saving to your account…"
+            : draftStatus === "saved" ? "Saved to your account"
+            : draftStatus === "error" ? draftError
+            : "Your text and chosen design save automatically to your account."}
+        </span>
+        {draftStatus === "error" && onRetrySave && <button type="button" className="poster-button poster-button--quiet" onClick={onRetrySave}>{draftConflict ? "Save this version" : "Retry"}</button>}
+        {draftConflict && onUseSavedVersion && <button type="button" className="poster-button poster-button--quiet" onClick={onUseSavedVersion}>Use account version</button>}
+      </div>
 
       <div className="poster-studio__layout">
         <div className="poster-studio__controls">
@@ -146,6 +165,7 @@ export default function PosterStudioView({
                   type="text"
                   value={fields.title}
                   maxLength={POSTER_FIELD_MAX_LENGTH.title}
+                  disabled={!draftReady}
                   onChange={(event) => onFieldChange("title", event.currentTarget.value)}
                   placeholder="Your role or title"
                   aria-label="Poster title"
@@ -158,6 +178,7 @@ export default function PosterStudioView({
                   type="text"
                   value={fields.country}
                   maxLength={POSTER_FIELD_MAX_LENGTH.country}
+                  disabled={!draftReady}
                   onChange={(event) => onFieldChange("country", event.currentTarget.value)}
                   placeholder="Where you call home (eg. Madrid, Spain)"
                   aria-label="City &amp; Country"
@@ -171,6 +192,7 @@ export default function PosterStudioView({
                     id="poster-longevity-quote"
                     value={fields.quote}
                     maxLength={POSTER_FIELD_MAX_LENGTH.quote}
+                    disabled={!draftReady}
                     onChange={(event) => onFieldChange("quote", event.currentTarget.value)}
                     placeholder="A thought you want others to carry with them"
                     rows={3}
@@ -182,6 +204,7 @@ export default function PosterStudioView({
                   type="button"
                   className="poster-button poster-button--quiet poster-inspire-button"
                   data-testid="button-inspire-quote"
+                  disabled={!draftReady}
                   onClick={() => onFieldChange("quote", nextPlaybookQuote(fields.quote))}
                 >
                   <Sparkles size={16} aria-hidden="true" /> Inspire me
@@ -208,6 +231,7 @@ export default function PosterStudioView({
                   data-testid={`button-poster-design-${design.id}`}
                   aria-pressed={selectedDesign === design.id}
                   onClick={() => onDesignChange(design.id)}
+                  disabled={!draftReady}
                 >
                   <span className="poster-design-art" aria-hidden="true">
                     <span className="poster-design-art__portrait" />
@@ -293,12 +317,16 @@ export default function PosterStudioView({
             <label className="poster-sr-only" htmlFor="poster-caption">Share caption</label>
             <textarea
               id="poster-caption"
+              aria-describedby="poster-caption-length"
               className="poster-caption-input"
+              maxLength={POSTER_CAPTION_MAX_LENGTH}
+              disabled={!draftReady}
               value={caption}
               onChange={(event) => onCaptionChange(event.currentTarget.value)}
               rows={4}
             />
-            <button className="poster-button poster-button--copy" type="button" onClick={onCopyCaption} disabled={!!action || !caption.trim()}>
+            <p id="poster-caption-length" className="poster-quote-help">{caption.length}/{POSTER_CAPTION_MAX_LENGTH} characters</p>
+            <button className="poster-button poster-button--copy" type="button" onClick={onCopyCaption} disabled={!draftReady || !!action || !caption.trim()}>
               {action === "copy" ? <LoaderCircle size={15} className="poster-spin" aria-hidden="true" /> : <Clipboard size={15} aria-hidden="true" />}
               <span>{action === "copy" ? "Copying…" : "Copy caption"}</span>
             </button>

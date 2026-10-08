@@ -214,7 +214,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           <div className="flex flex-col sm:flex-row gap-3">
             <button onClick={() => onNavigate("people")} data-testid="button-cta-people" className="pb-btn pb-btn-green">
               <Users className="w-4 h-4" />
-              View People
+              Connect with the Taskforce
             </button>
             <button onClick={() => onNavigate("projects")} data-testid="button-cta-projects" className="pb-btn pb-btn-ghost-light">
               <FolderOpen className="w-4 h-4" />

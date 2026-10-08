@@ -2,4 +2,5 @@
 - [Taskforce terminology](taskforce-terminology.md) — “Taskforce” is one word; core collaborators come first in the Shapers directory.
 - [Embedded authentication](embedded-authentication.md) — use standalone browser redirects for social sign-in; session tests alone do not verify the provider handoff.
 - [Poster privacy](poster-privacy.md) — personalized My Space posters reuse account identity; replacement photos and generated posters stay on-device.
+- [Account poster drafts](account-poster-drafts.md) — poster text and design autosave across devices; temporary recovery is account-scoped and excludes photos and PNGs.
 - [Component test fidelity](component-test-fidelity.md) — passing helper tests and production builds do not prove the actual controls are covered by the standalone test runner.

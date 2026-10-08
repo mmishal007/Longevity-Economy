@@ -92,7 +92,7 @@ export default function MySpacePage() {
         <LogOut className="w-4 h-4" /> Sign out
       </button>
       </section>
-      {identity && <PosterStudio identity={identity} />}
+      {identity && <PosterStudio key={user.id} identity={identity} />}
     </div>
   );
 }

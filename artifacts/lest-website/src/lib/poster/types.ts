@@ -40,6 +40,12 @@ export interface PosterIdentity {
 }
 
 export interface PosterStudioViewProps {
+  draftReady?: boolean;
+  draftStatus?: "loading" | "ready" | "saving" | "saved" | "error";
+  draftError?: string | null;
+  onRetrySave?: () => void;
+  draftConflict?: boolean;
+  onUseSavedVersion?: () => void;
   identity: PosterIdentity;
   fields: PosterFields;
   onFieldChange: (field: keyof PosterFields, value: string) => void;

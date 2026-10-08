@@ -30,6 +30,18 @@ const props: PosterStudioViewProps = {
 };
 
 describe("poster studio quote controls", () => {
+  it("prevents editing until the account draft is loaded", () => {
+    const markup = renderToStaticMarkup(createElement(PosterStudioView, { ...props, draftReady: false, draftStatus: "loading" }));
+    expect(markup).toContain("Loading your saved details…");
+    expect(markup).toMatch(/<textarea[^>]*id="poster-longevity-quote"[^>]*disabled=""/);
+  });
+
+  it("shows save confirmation and a retry action when saving fails", () => {
+    expect(renderToStaticMarkup(createElement(PosterStudioView, { ...props, draftStatus: "saved" }))).toContain("Saved to your account");
+    const failed = renderToStaticMarkup(createElement(PosterStudioView, { ...props, draftStatus: "error", draftError: "Try again", onRetrySave: () => {} }));
+    expect(failed).toContain("Try again");
+    expect(failed).toContain(">Retry</button>");
+  });
   it("shows one editable quote field and the Inspire me action, not a preview of quote choices", () => {
     const markup = renderToStaticMarkup(createElement(PosterStudioView, props));
     const quoteField = markup.indexOf('<textarea id="poster-longevity-quote"');

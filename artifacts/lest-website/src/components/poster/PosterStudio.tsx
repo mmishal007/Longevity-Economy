@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import PosterStudioView from "./PosterStudioView";
-import { DEFAULT_POSTER_QUOTE, POSTER_FIELD_MAX_LENGTH, type PosterAction, type PosterDesignId, type PosterFields, type PosterIdentity, type PosterStatus } from "@/lib/poster/types";
+import { DEFAULT_POSTER_QUOTE, POSTER_FIELD_MAX_LENGTH, type PosterAction, type PosterFields, type PosterIdentity, type PosterStatus } from "@/lib/poster/types";
 import { validateReplacementPhoto } from "@/lib/poster/model";
 import { loadCanvasImage, resolveProfilePhoto } from "@/lib/poster/images";
 import { renderPosterPng } from "@/lib/poster/render";
 import { downloadPoster, isPosterReady, sharePoster } from "@/lib/poster/actions";
+import { useAccountPosterDraft } from "@/hooks/useAccountPosterDraft";
+import { POSTER_CAPTION_MAX_LENGTH } from "@/lib/poster/draft";
 
 function suggestedCaption(identity: PosterIdentity, fields: PosterFields) {
   const context = [fields.title.trim(), fields.country.trim()].filter(Boolean).join(" · ");
@@ -13,8 +15,9 @@ function suggestedCaption(identity: PosterIdentity, fields: PosterFields) {
 }
 
 export default function PosterStudio({ identity }: { identity: PosterIdentity }) {
-  const [fields, setFields] = useState<PosterFields>({ title: "", country: "", quote: DEFAULT_POSTER_QUOTE });
-  const [selectedDesign, setSelectedDesign] = useState<PosterDesignId>("orbit");
+  const { draft, updateDraft, ready: draftReady, status: draftStatus, error: draftError, retry: retrySave, conflict: draftConflict, useSavedVersion } = useAccountPosterDraft();
+  const fields = draft.fields;
+  const selectedDesign = draft.design;
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
   const [photoMode, setPhotoMode] = useState<"profile" | "replacement" | "initials">("initials");
   const [photoBusy, setPhotoBusy] = useState(true);
@@ -22,14 +25,13 @@ export default function PosterStudio({ identity }: { identity: PosterIdentity })
   const [status, setStatus] = useState<PosterStatus>("loading");
   const [statusMessage, setStatusMessage] = useState("Preparing your personal poster…");
   const [output, setOutput] = useState<{ blob: Blob; url: string } | null>(null);
-  const [caption, setCaption] = useState(() => suggestedCaption(identity, fields));
+  const caption = draft.caption ?? suggestedCaption(identity, fields);
   const [action, setAction] = useState<PosterAction>(null);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const generation = useRef(0);
   const photoRequest = useRef(0);
   const replacementUrl = useRef<string | null>(null);
   const previewUrl = useRef<string | null>(null);
-  const captionEdited = useRef(false);
 
   const invalidate = useCallback(() => {
     generation.current += 1;
@@ -59,11 +61,7 @@ export default function PosterStudio({ identity }: { identity: PosterIdentity })
   }, [restoreProfilePhoto]);
 
   useEffect(() => {
-    if (!captionEdited.current) setCaption(suggestedCaption(identity, fields));
-  }, [identity.fullName, fields]);
-
-  useEffect(() => {
-    if (photoBusy) return;
+    if (photoBusy || !draftReady) return;
     const request = ++generation.current;
     setStatus("loading");
     setStatusMessage("Rendering your 1080 × 1350 PNG…");
@@ -94,7 +92,7 @@ export default function PosterStudio({ identity }: { identity: PosterIdentity })
       clearTimeout(timer);
       generation.current += 1;
     };
-  }, [identity.fullName, identity.initials, identity.nameUsesFallback, fields, selectedDesign, photo, photoBusy]);
+  }, [identity.fullName, identity.initials, identity.nameUsesFallback, fields, selectedDesign, photo, photoBusy, draftReady]);
 
   useEffect(() => () => {
     photoRequest.current += 1;
@@ -136,7 +134,7 @@ export default function PosterStudio({ identity }: { identity: PosterIdentity })
   }
 
   const currentOutput = { status, blob: output?.blob ?? null, url: output?.url ?? null };
-  const canExport = isPosterReady(currentOutput) && !photoBusy && !action;
+  const canExport = draftReady && isPosterReady(currentOutput) && !photoBusy && !action;
 
   function handleDownload() {
     if (!canExport) return;
@@ -181,22 +179,23 @@ export default function PosterStudio({ identity }: { identity: PosterIdentity })
   return (
     <PosterStudioView
       identity={identity} fields={fields} selectedDesign={selectedDesign}
+      draftReady={draftReady} draftStatus={draftStatus} draftError={draftError} onRetrySave={retrySave}
+      draftConflict={draftConflict} onUseSavedVersion={useSavedVersion}
       onFieldChange={(field, value) => {
         invalidate();
-        setFields((previous) => ({ ...previous, [field]: value.slice(0, POSTER_FIELD_MAX_LENGTH[field]) }));
+        updateDraft(previous => ({ ...previous, fields: { ...previous.fields, [field]: value.slice(0, POSTER_FIELD_MAX_LENGTH[field]) } }));
       }}
       onDesignChange={(design) => {
         if (design === selectedDesign) return;
         invalidate();
-        setSelectedDesign(design);
+        updateDraft(previous => ({ ...previous, design }));
       }}
       previewUrl={output?.url ?? null} canExport={canExport} status={status} statusMessage={statusMessage}
       photoMode={photoMode} photoPreviewUrl={photo?.src ?? null} photoBusy={photoBusy} photoMessage={photoMessage}
       onSelectPhoto={(file) => { void selectPhoto(file); }}
       onRestorePhoto={() => { void restoreProfilePhoto(); }}
       caption={caption} onCaptionChange={(value) => {
-        captionEdited.current = true;
-        setCaption(value);
+        updateDraft(previous => ({ ...previous, caption: value.slice(0, POSTER_CAPTION_MAX_LENGTH) }));
         setActionMessage(null);
       }}
       action={action} actionMessage={actionMessage}
