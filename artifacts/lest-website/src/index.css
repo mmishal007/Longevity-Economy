@@ -1,7 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..100,500..900&display=swap');
+@layer theme, base, clerk, components, utilities;
 @import "tailwindcss";
+@import "@clerk/themes/shadcn.css";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
+
+.cl-formFieldInput::placeholder { color: var(--grey); opacity: 1; }
+.cl-socialButtonsBlockButton:hover { background: var(--surface-control); filter: brightness(1.08); }
 
 @custom-variant dark (&:is(.dark *));
 
@@ -287,9 +292,36 @@
   }
   .pb-people-page-header .max-w-5xl > p.max-w-xl { margin-inline: auto; }
   .pb-people-page > :first-child { justify-content: center; }
-  .pb-people-page .pb-seg { align-self: center; justify-content: center; max-width: 100%; }
+  .pb-people-page .pb-seg {
+    align-self: center; justify-content: center; max-width: 100%;
+    width: 100%; flex-wrap: nowrap; border-radius: 999px;
+  }
+  .pb-people-page .pb-seg button {
+    min-width: 0; flex: 1 1 50%; justify-content: center;
+    gap: .35rem; padding: .65rem .4rem; border-radius: 999px;
+    font-size: clamp(.62rem, 2.9vw, .8rem);
+  }
+  .pb-people-page .pb-count { flex-shrink: 0; }
   .pb-people-page > :first-child > .relative { margin-inline: auto; }
   .pb-people-page .pb-input { text-align: center; }
+  .pb-person-avatar { width: 80px; height: 80px; box-shadow: 0 4px 18px rgba(0,30,65,.15); }
+  .pb-person-card h3 { overflow-wrap: anywhere; }
+  @media (min-width: 640px) {
+    .pb-people-page .pb-seg { width: auto; }
+    .pb-people-page .pb-seg button { padding-inline: .9rem; }
+  }
+  @media (max-width: 639px) {
+    .pb-people-page-header .max-w-5xl { padding-top: 3.75rem; padding-bottom: 2rem; gap: .65rem; }
+    .pb-people-page-header .pb-eyebrow { font-size: .64rem; margin-bottom: 0; }
+    .pb-people-page-header h2 { font-size: clamp(3rem, 15vw, 4rem); margin-bottom: 0; }
+    .pb-people-page-header .max-w-xl { max-width: 20rem; font-size: .94rem; line-height: 1.55; }
+    .pb-person-card { padding: 1.25rem 1rem; gap: .65rem; border-radius: 1.15rem; }
+    .pb-person-avatar { width: 68px; height: 68px; }
+  }
+  .pb-about-disclosure > summary { cursor: pointer; list-style: none; }
+  .pb-about-disclosure > summary::-webkit-details-marker { display: none; }
+  .pb-about-disclosure[open] > summary .pb-disclosure-chevron { transform: rotate(180deg); }
+  .pb-about-disclosure > summary:focus-visible { outline: 2px solid var(--content-link); outline-offset: 5px; border-radius: .3rem; }
   .pb-gradient-hero {
     position: relative; isolation: isolate; overflow: hidden;
     background: radial-gradient(ellipse at 95% 15%, rgba(151,130,255,.48), transparent 48%), radial-gradient(ellipse at 85% 95%, rgba(0,158,95,.48), transparent 50%), var(--gradient-blue);

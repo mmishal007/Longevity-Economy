@@ -1,8 +1,10 @@
 import { useState } from "react";
 import {
   Clock, Zap, CheckCircle2, LifeBuoy, Users2,
-  ChevronLeft, ChevronRight, CircleDot, Layers, XCircle
+  ChevronLeft, ChevronRight, ChevronDown, XCircle, BookOpen, ArrowUpRight
 } from "lucide-react";
+
+const PLAYBOOK_URL = "https://reports.weforum.org/docs/WEF_The_Longevity_Economy_Playbook_Designing_the_Future_for_an_Ageing_World_2026.pdf";
 
 const CORE_CRITERIA = [
   {
@@ -10,21 +12,21 @@ const CORE_CRITERIA = [
     number: "01",
     title: "10-Year Horizon",
     question: "Does the project consider impact over a decade or more?",
-    description: "Rather than just solving today's immediate needs, true LE projects plan for long-term systemic change.",
+    description: "Plan for lasting resilience, not only today's immediate needs.",
   },
   {
     icon: Zap,
     number: "02",
     title: "Capacity vs. Relief",
     question: "Does it build long-term skills and systems?",
-    description: "Instead of providing one-time aid, LE projects create lasting infrastructure and capability.",
+    description: "Build skills, tools and systems that remain useful beyond one-time support.",
   },
   {
     icon: CheckCircle2,
     number: "03",
     title: "Principle Alignment",
     question: "Does it address one or more Longevity Economy Principles?",
-    description: "Every LE project must connect directly to at least one of the Six Longevity Economy Principles.",
+    description: "Connect local action to at least one of the six principles.",
   },
 ];
 
@@ -32,12 +34,12 @@ const FLEXIBLE_CRITERIA = [
   {
     icon: LifeBuoy,
     title: "Life-Stage Transitions",
-    description: "Does it support people navigating specific life events — entering the workforce, caregiving, or retirement?",
+    description: "Support transitions such as starting work, caregiving or retirement.",
   },
   {
     icon: Users2,
     title: "Multigenerational Integration",
-    description: "Does it intentionally connect different age groups or design for a multigenerational society?",
+    description: "Bring generations together to learn, work and support each other.",
   },
 ];
 
@@ -45,52 +47,53 @@ const PRINCIPLES = [
   {
     number: 1,
     title: "Ensure financial resilience across key life events",
-    red: "A civic engagement campaign advocating for local businesses to offer extended maternity leave so mothers have more time to bond with their newborns and manage immediate expenses during the first few months.",
-    green: "A civic engagement campaign advocating for local businesses and policymakers to implement shared parental leave and caregiver pension credits, ensuring that taking a career break to have children does not disproportionately impact a parent's lifelong financial resilience and retirement savings.",
+    summary: "Help people stay financially secure through changing careers, health needs, caregiving and retirement.",
+    red: "Offer one-time help with immediate expenses.",
+    green: "Protect lifelong savings through shared parental leave and caregiver pension credits.",
   },
   {
     number: 2,
     title: "Provide universal access to impartial financial education",
-    red: "A series of workshops to young people in their last year of school teaching them digital financial literacy — how to use digital banking apps.",
-    green: "A lifelong financial literacy curriculum implemented in local schools that teaches youth digital financial literacy and how to invest and plan for a 100-year life.",
+    summary: "Make trusted financial guidance available throughout life, so people can plan for longer, less predictable futures.",
+    red: "Teach people to use a banking app in a single workshop.",
+    green: "Build a continuing financial education programme covering digital tools, saving and long-term planning.",
   },
   {
     number: 3,
-    title: "Prioritize healthy ageing as foundational for the LE",
-    red: "An initiative training local volunteers to provide short-term mental health and well-being support to hospital patients recovering from acute health crises.",
-    green: "An initiative training local volunteers to provide continuous, preventive mental health and well-being support to isolated older adults aging in their own homes.",
+    title: "Prioritize healthy ageing",
+    summary: "Support physical and mental well-being across life, with prevention and fair access to care.",
+    red: "Provide support only after an acute health crisis.",
+    green: "Train volunteers to offer ongoing, preventive well-being support to isolated older adults.",
   },
   {
     number: 4,
     title: "Evolve jobs and lifelong skill-building",
-    red: "Resume-writing and interview-prep workshops for recent university graduates.",
-    green: "Resume-writing and interview-prep workshops for recent university graduates that incorporate an intergenerational mentorship program, pairing youth with mid-career or retired professionals — while graduates offer reverse-mentoring on digital tools, fostering lifelong skill-building across a multigenerational workforce.",
+    summary: "Help people keep learning and contributing through multiple career transitions in a multigenerational workforce.",
+    red: "Run a one-off CV workshop for recent graduates.",
+    green: "Pair graduates and experienced professionals for ongoing mentorship and shared learning.",
   },
   {
     number: 5,
-    title: "Design systems and environments for social connection",
-    red: "Building a playground for children.",
-    green: "Creating a recurring \"community salon\" that intentionally connects youth with older adults to combat the loneliness epidemic.",
+    title: "Design systems and environments for social connection and purpose",
+    summary: "Create places and relationships that help people belong, contribute and stay connected at every age.",
+    red: "Build a space for only one age group.",
+    green: "Create recurring gatherings that connect younger and older neighbours.",
   },
   {
     number: 6,
     title: "Intentionally address longevity inequalities",
-    red: "A legal and social support clinic that helps newly arrived migrants navigate basic housing arrangements to address their immediate settlement needs.",
-    green: "A legal and social support clinic that helps newly arrived migrants navigate administrative paperwork, while simultaneously providing information on how to navigate the local healthcare system for long-term preventive medicine.",
+    summary: "Address the barriers that shape who can live longer with health, security and dignity, including gender, race and class.",
+    red: "Help newcomers with immediate housing paperwork only.",
+    green: "Combine settlement support with access to preventive healthcare and long-term financial guidance.",
   },
 ];
 
-const COMBINATIONS = [
-  {
-    principles: "Principle 1 + Principle 6",
-    description: "Building financial resilience specifically tailored for marginalized or vulnerable groups.",
-    color: "var(--content-link)",
-  },
-  {
-    principles: "Principle 3 + Principle 5",
-    description: "Promoting healthy aging driven by intentional social connection and community building.",
-    color: "var(--content-accent)",
-  },
+const PROJECT_STAGES = [
+  { title: "Awareness & exploration", description: "Listen to your community and join existing work before designing something new.", question: "What already exists that we could join instead of duplicating?" },
+  { title: "Pilot", description: "Test a small programme, gather feedback and focus on the long-term need behind the immediate problem.", question: "Are we treating a symptom or testing a lasting solution?" },
+  { title: "Project", description: "Run a project for six months or more, ideally with partners and an intergenerational focus.", question: "What lasting change would remain six months after the project ended?" },
+  { title: "Model project", description: "Make your approach adaptable so other teams and hubs can build their own versions.", question: "Can another community adapt this without starting from scratch?" },
+  { title: "Systemic change", description: "Use evidence and partnerships to bring successful approaches into policy, funding or existing systems.", question: "Do we have evidence that can convince decision-makers?" },
 ];
 
 const ISHAPE_ROWS = [
@@ -156,49 +159,60 @@ function SectionHead({ eyebrow, title, sub, icon }: { eyebrow: string; title: st
 
 export default function AboutPage() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [activeStage, setActiveStage] = useState(0);
   const prev = () => setActiveSlide((i) => (i === 0 ? PRINCIPLES.length - 1 : i - 1));
   const next = () => setActiveSlide((i) => (i === PRINCIPLES.length - 1 ? 0 : i + 1));
   const principle = PRINCIPLES[activeSlide];
 
   return (
-    <div className="space-y-14 sm:space-y-20 pb-4">
-      <div className="pb-gradient-block rounded-3xl p-6 sm:p-12" style={{ background: "var(--definition-background)" }}>
-        <p className="pb-eyebrow mb-3" style={{ color: "var(--content-link)" }}>Definition</p>
+    <div className="space-y-8 sm:space-y-12 pb-4" data-testid="about-page">
+      <div className="pb-gradient-block rounded-3xl p-5 sm:p-8" style={{ background: "var(--definition-background)" }}>
+        <p className="pb-eyebrow mb-3" style={{ color: "var(--content-link)" }}>Longer lives, better systems</p>
         <h2 className="pb-display text-3xl sm:text-5xl mb-5" style={{ color: "var(--definition-text)" }}>
-          What counts as a Longevity Economy project?
+          What is the longevity economy?
         </h2>
         <p className="text-base sm:text-lg leading-relaxed max-w-3xl" style={{ color: "var(--definition-text)" }}>
-          A Longevity Economy (LE) project is not restricted to serving older populations — it is designed to
-          empower <strong>all generations</strong>. Whether helping gig-economy
-          workers build long-term savings or designing urban spaces that foster community connection, the defining
-          factor is that the project creates{" "}
-          <strong>capacity-building for longer lives</strong>.
+          It is about living better, not just longer: building the systems, skills and support that help
+          <strong> all generations</strong> live with resilience, well-being, dignity and purpose.
         </p>
+        <p className="text-sm leading-relaxed mt-4" style={{ color: "var(--definition-text)" }}>
+          Created by the Longevity Economy Global Shapers Taskforce, the playbook connects the World Economic
+          Forum’s Longevity Economy Initiative with the Global Shapers Community to turn global principles into local action.
+        </p>
+        <p className="text-xs leading-relaxed mt-4" style={{ color: "var(--definition-text)" }}>
+          Grounded in insights from more than 67 hubs across 57 countries and a review of 237 community projects.
+        </p>
+        <a href={PLAYBOOK_URL} target="_blank" rel="noopener noreferrer" className="pb-link mt-5" data-testid="link-about-playbook">
+          <BookOpen className="w-4 h-4" /> Read the October 2026 playbook <ArrowUpRight className="w-4 h-4" />
+        </a>
       </div>
 
       <div>
-        <SectionHead eyebrow="Required" title="3 Core Criteria" sub="All three must be met to qualify as a true LE project." />
+        <SectionHead eyebrow="Build for longer lives" title="What makes a longevity project?" sub="Three essentials. Tap each to explore." />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {CORE_CRITERIA.map((c, idx) => {
+          {CORE_CRITERIA.map((c) => {
             const Icon = c.icon;
-            const bg = ["var(--gradient-blue)", "var(--gradient-green)", "linear-gradient(135deg, #18263F, #184093)"][idx];
             return (
-              <div key={c.number} className="pb-gradient-block rounded-2xl p-6 flex flex-col gap-3" style={{ background: bg, color: "var(--linen)" }}>
-                <div className="flex items-center justify-between">
-                  <Icon className="w-6 h-6" style={{ color: "var(--bright-green)" }} />
-                  <span className="text-4xl font-extrabold tabular-nums" style={{ letterSpacing: "-0.04em" }}>{c.number}</span>
-                </div>
-                <h4 className="text-xl">{c.title}</h4>
-                <p className="text-sm font-semibold italic leading-relaxed" style={{ color: "var(--horizon)" }}>"{c.question}"</p>
-                <p className="text-sm leading-relaxed mt-auto" style={{ color: "#E6EEF4" }}>{c.description}</p>
-              </div>
+              <details key={c.number} className="pb-card pb-about-disclosure p-5" data-testid={`disclosure-criterion-${c.number}`}>
+                <summary className="flex items-center gap-3 font-extrabold">
+                  <Icon className="w-5 h-5 shrink-0" style={{ color: "var(--content-accent)" }} />
+                  <span className="flex-1">{c.title}</span>
+                  <ChevronDown className="pb-disclosure-chevron w-4 h-4 shrink-0 transition-transform" />
+                </summary>
+                <p className="text-sm font-semibold leading-relaxed mt-4">{c.question}</p>
+                <p className="text-sm leading-relaxed mt-2" style={{ color: "var(--grey)" }}>{c.description}</p>
+              </details>
             );
           })}
         </div>
       </div>
 
-      <div>
-        <SectionHead eyebrow="Recommended" title="Flexible Criteria" sub="Strong LE projects incorporate at least one of these." />
+      <details className="pb-card pb-about-disclosure p-5">
+        <summary className="flex items-center justify-between gap-3 font-extrabold">
+          Make it stronger: connect life stages and generations
+          <ChevronDown className="pb-disclosure-chevron w-4 h-4 shrink-0 transition-transform" />
+        </summary>
+        <p className="text-sm mt-3 mb-4" style={{ color: "var(--grey)" }}>The playbook recommends including at least one of these.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {FLEXIBLE_CRITERIA.map((c) => {
             const Icon = c.icon;
@@ -215,16 +229,18 @@ export default function AboutPage() {
             );
           })}
         </div>
-      </div>
+      </details>
 
       <div>
-        <SectionHead eyebrow="Examples" title="Green Light vs. Red Light" sub="How community projects differ from true Longevity Economy projects." />
-        <div className="flex gap-2 overflow-x-auto pb-2 flex-nowrap sm:flex-wrap mb-5" role="group" aria-label="Select principle">
+        <SectionHead eyebrow="Shared principles, local action" title="Explore the six principles" sub="Select a principle to see what it means in practice." />
+        <div className="pb-principles-track flex gap-2 overflow-x-auto pb-2 flex-nowrap sm:flex-wrap mb-5" role="group" aria-label="Select principle">
           {PRINCIPLES.map((p, i) => (
             <button
               key={p.number}
               onClick={() => setActiveSlide(i)}
               aria-pressed={activeSlide === i}
+              aria-label={`Principle ${p.number}: ${p.title}`}
+              data-testid={`button-about-principle-${p.number}`}
               className="flex-shrink-0 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
               style={{
                 background: activeSlide === i ? "var(--wef-blue)" : "var(--surface-control)",
@@ -239,24 +255,31 @@ export default function AboutPage() {
 
         <div className="pb-card p-5 sm:p-8" aria-live="polite">
           <p className="pb-eyebrow mb-1" style={{ color: "var(--content-accent)" }}>Principle {principle.number}</p>
-          <h4 className="text-xl sm:text-2xl mb-6">{principle.title}</h4>
+          <h4 className="text-xl sm:text-2xl mb-3">{principle.title}</h4>
+          <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--grey)" }}>{principle.summary}</p>
+          <details key={principle.number} className="pb-about-disclosure mt-5">
+            <summary className="flex items-center justify-between gap-3 text-sm font-bold" style={{ color: "var(--content-link)" }}>
+              Compare project approaches <ChevronDown className="pb-disclosure-chevron w-4 h-4 transition-transform" />
+            </summary>
+            <p className="text-xs mt-3 mb-4" style={{ color: "var(--grey)" }}>Illustrative ideas applying the playbook’s criteria.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="rounded-xl p-5 flex flex-col gap-2" style={{ background: "var(--red-surface)", border: "2px solid var(--error-color)" }}>
               <div className="flex items-center gap-2">
                 <XCircle className="w-5 h-5" style={{ color: "var(--error-color)" }} />
-                <span className="text-sm font-extrabold" style={{ color: "var(--red-text)" }}>Red Light</span>
+                <span className="text-sm font-extrabold" style={{ color: "var(--red-text)" }}>Immediate support</span>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: "var(--content-strong)" }}>{principle.red}</p>
             </div>
             <div className="rounded-xl p-5 flex flex-col gap-2" style={{ background: "var(--green-surface)", border: "2px solid var(--green-text)" }}>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5" style={{ color: "var(--green-text)" }} />
-                <span className="text-sm font-extrabold" style={{ color: "var(--green-text)" }}>Green Light</span>
+                <span className="text-sm font-extrabold" style={{ color: "var(--green-text)" }}>Lasting resilience</span>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: "var(--content-strong)" }}>{principle.green}</p>
             </div>
           </div>
 
+          </details>
           <div className="flex items-center justify-between mt-6">
             <button onClick={prev} className="pb-btn pb-btn-ghost" style={{ padding: ".5rem .9rem" }}>
               <ChevronLeft className="w-4 h-4" /> Prev
@@ -279,23 +302,32 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div>
-        <SectionHead eyebrow="Multiply your impact" icon={<Layers className="w-4 h-4" />} title="Combining Principles" sub="Strong projects often hit multiple principles simultaneously — maximizing systemic impact." />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {COMBINATIONS.map((c) => (
-            <div key={c.principles} className="pb-card p-5 sm:p-6 flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <CircleDot className="w-4 h-4 flex-shrink-0" style={{ color: c.color }} />
-                <span className="text-sm font-extrabold" style={{ color: c.color }}>{c.principles}</span>
-              </div>
-              <p className="text-base leading-relaxed">{c.description}</p>
-            </div>
+      <section>
+        <SectionHead eyebrow="Your next step" title="From an idea to lasting change" sub="Explore the playbook’s five-stage project-building model." />
+        <div className="grid grid-cols-5 gap-2 mb-4" role="group" aria-label="Project-building stages">
+          {PROJECT_STAGES.map((stage, index) => (
+            <button key={stage.title} onClick={() => setActiveStage(index)} aria-pressed={activeStage === index}
+              aria-label={`Stage ${index + 1}: ${stage.title}`} data-testid={`button-about-stage-${index + 1}`}
+              className="pb-btn justify-center rounded-xl min-h-11"
+              style={{ background: activeStage === index ? "var(--gradient-blue)" : "var(--surface-control)", color: activeStage === index ? "#fff" : "var(--content-strong)", border: "1px solid var(--control-border)", padding: ".6rem" }}>
+              {index + 1}
+            </button>
           ))}
         </div>
-      </div>
+        <div className="pb-card p-5 sm:p-6" aria-live="polite">
+          <p className="pb-eyebrow mb-2" style={{ color: "var(--content-accent)" }}>Stage {activeStage + 1} of 5</p>
+          <h4 className="text-xl font-extrabold">{PROJECT_STAGES[activeStage].title}</h4>
+          <p className="text-sm leading-relaxed mt-3" style={{ color: "var(--grey)" }}>{PROJECT_STAGES[activeStage].description}</p>
+          <p className="text-sm font-semibold italic leading-relaxed mt-4">{PROJECT_STAGES[activeStage].question}</p>
+        </div>
+      </section>
 
-      <div>
-        <SectionHead eyebrow="Framework" title="Mapping to I-SHAPE" sub="LE Projects fulfill both the LE Principles and GSC's project criteria within I-SHAPE Impact Areas (Inclusion, Skills, Health, Aid, Planet, Engagement)." />
+      <details className="pb-card pb-about-disclosure p-5">
+        <summary className="flex items-center justify-between gap-3 font-extrabold">
+          Community framework: mapping to I-SHAPE
+          <ChevronDown className="pb-disclosure-chevron w-4 h-4 shrink-0 transition-transform" />
+        </summary>
+        <p className="text-sm mt-3 mb-4" style={{ color: "var(--grey)" }}>Connect your project to the Global Shapers impact areas: Inclusion, Skills, Health, Aid, Planet and Engagement.</p>
         <div className="pb-card overflow-hidden">
           <div className="grid grid-cols-[1.3fr_1fr_1fr] gap-3 pb-eyebrow px-3 sm:px-5 py-3" style={{ background: "var(--navy)", color: "var(--linen)" }}>
             <span>Longevity Principle</span>
@@ -323,7 +355,10 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
-      </div>
+      </details>
+      <p className="text-xs leading-relaxed" style={{ color: "var(--grey)" }}>
+        Adapted from <a href={PLAYBOOK_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">The Longevity Economy Playbook: Designing the Future for an Ageing World</a>, October 2026, pages 4, 6–7 and 20–23. Local project comparisons are illustrative; the I-SHAPE mapping is the community framework.
+      </p>
     </div>
   );
 }

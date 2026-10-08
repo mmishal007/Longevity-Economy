@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Longevity Economy">
+  <rect width="64" height="64" rx="18" fill="#184093"/>
+  <path d="M47 15c2 15-1 31-15 32-10 1-16-6-14-15 2-10 15-12 29-17Z" fill="none" stroke="#73D6A3" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M16 49c5-13 12-19 23-26" fill="none" stroke="#73D6A3" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -37,11 +37,13 @@ export default function ProjectsPage() {
       return title.trim().length > 0;
     })
     .map((row) => ({
+      id: row["project id"] || "",
       title: row["project name"] || row["title"] || row["project"] || row["name"] || "",
-      description: row["description"] || row["summary"] || row["details"] || "",
+      description: row["what it does"] || row["description"] || row["summary"] || row["details"] || "",
+      impact: row["headline impact"] || row["impact"] || row["results"] || "",
       status: row["status"] || row["stage"] || "",
-      lead: row["shaper hub"] || row["lead"] || row["lead person"] || row["owner"] || row["contact"] || "",
-      category: row["category"] || row["type"] || row["theme"] || "",
+      lead: row["hub location"] || row["shaper hub"] || row["lead"] || row["lead person"] || row["owner"] || row["contact"] || "",
+      category: row["principles"] || row["category"] || row["type"] || row["theme"] || "",
       link: row["link"] || row["url"] || row["website"] || "",
     }));
 
@@ -63,6 +65,7 @@ export default function ProjectsPage() {
       return (
         project.title.toLowerCase().includes(q) ||
         project.description.toLowerCase().includes(q) ||
+        project.impact.toLowerCase().includes(q) ||
         project.status.toLowerCase().includes(q) ||
         project.lead.toLowerCase().includes(q) ||
         project.category.toLowerCase().includes(q)
@@ -76,6 +79,9 @@ export default function ProjectsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         {!loading && statusTabs.length > 1 ? (
           <div className="pb-seg" data-testid="tabs-projects-status">
+            <button onClick={() => { setActiveStatus("all"); setSearch(""); }} aria-pressed={activeStatus === "all"} data-testid="button-status-all">
+              All <span className="pb-count">{allProjects.length}</span>
+            </button>
             {statusTabs.map((tab) => (
               <button
                 key={tab.id}
@@ -88,7 +94,7 @@ export default function ProjectsPage() {
               </button>
             ))}
           </div>
-        ) : <span />}
+        ) : <span className="text-sm font-bold" style={{ color: "var(--grey)" }} data-testid="text-project-count">{!loading && !error ? `${allProjects.length} projects` : ""}</span>}
         <div className="relative w-full sm:w-72">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--content-link)" }} />
           <input
@@ -122,7 +128,7 @@ export default function ProjectsPage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((project, i) => (
-              <ProjectCard key={`${project.title}-${i}`} {...project} />
+              <ProjectCard key={project.id || `${project.title}-${i}`} {...project} />
             ))}
           </div>
         )

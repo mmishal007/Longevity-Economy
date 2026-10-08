@@ -1,0 +1,1887 @@
+
+
+=== PAGE 1 ===
+The Longevity Economy 
+Playbook: Designing the 
+Future for an Ageing World
+C O M M U N I T Y P A P E R
+O C T O B E R 2 0 2 6
+
+
+=== PAGE 2 ===
+Images: Pexels, Getty Images
+Disclaimer 
+This document is published by the World Economic Forum as a 
+contribution to a project, insight area or interaction. The findings, 
+interpretations and conclusions expressed herein are a result of 
+a collaborative process facilitated and endorsed by the World 
+Economic Forum but whose results do not necessarily represent 
+the views of the World Economic Forum, nor the entirety of its 
+Members, Partners or other stakeholders.
+Generative AI tools were used to support aspects of insight 
+synthesis and visualization after analysis was completed. All outputs 
+were independently reviewed, verified and approved by the authors.
+© 2026 World Economic Forum. All rights reserved. No part of 
+this publication may be reproduced or transmitted in any form or 
+by any means, including photocopying and recording, or by any 
+information storage and retrieval system.
+Contents
+Foreword
+Executive summary
+Introduction: Framing the longevity economy for community action
+1 Regional insights from young leaders
+2 A foresight lens on longevity
+2.1 Imagining tomorrow requires questioning today
+2.2 Designing for the biggest upcoming shift 
+2.3 What is foresight, and why is it a useful tool for the 	
+ 	
+      longevity economy?
+2.4 The tensions shaping the longevity economy
+2.5 Clues from the future
+2.6 Key takeaways
+3 Creating longevity economy projects
+3.1 What is a longevity economy project?
+3.2 Inspiration: Global Shapers longevity economy projects 	 	
+      across regions 
+3.3 Longevity Economy Project Building Model
+Conclusion
+Contributors
+Endnotes
+3
+4
+5
+8
+12
+12
+12
+13
+13
+15
+19
+20
+20
+20
+23
+24
+25
+27
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+2
+
+
+=== PAGE 3 ===
+Foreword
+Longevity is not simply about ageing. It is about 
+what it means to live a longer life. For young people 
+today, the implications are profound: they will be 
+among the first generations to grow older in a world 
+not yet designed for lives that may span 80, 90 or 
+even 100 years. This raises an important question 
+for young leaders around the world: How can we 
+prepare today for generations that may live 
+longer than any before them? 
+While the challenges and opportunities of longevity 
+vary across contexts, the shift towards longer lives 
+is increasingly global, with most regions undergoing 
+significant demographic change. Longer lives 
+will fundamentally reshape how people learn, 
+work, save, care for one another and contribute 
+to their communities across the course of their 
+lives. Building longevity literacy is therefore no 
+longer a niche concern, but an essential capability, 
+enabling young people to make informed decisions, 
+contribute to resilient communities and help shape 
+policies and institutions fit for the future. 
+The Longevity Economy Global Shapers Taskforce, 
+an initiative of the World Economic Forum, was 
+established to better understand how demographic 
+change is reshaping economies and societies 
+and how solutions can emerge from communities 
+themselves. By placing young people at the centre 
+of designing and delivering these solutions, the 
+taskforce recognizes that those who will experience 
+the greatest long-term impacts of today’s decisions 
+should also have a meaningful role in shaping them. 
+This playbook is designed to turn that ambition 
+into action. Combining key longevity principles 
+with practical foresight methodologies and tools, it 
+equips young leaders with the skills to understand 
+how longer lives are shaping their communities, 
+anticipate future needs and develop locally relevant 
+responses. By supporting young people to lead 
+change in their communities today, we can 
+help ensure that longer lives become not only a 
+demographic reality, but a shared opportunity for 
+people of every age and every generation.
+Haleh Nazeri 
+Lead, Longevity Economy, 
+World Economic Forum
+Natalie Pierce 
+Head, Global 	
+	
+Shapers Community, 		
+World Economic Forum
+The Longevity Economy Playbook: 	
+Designing the Future for an Ageing World
+October 2026
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+3
+
+
+=== PAGE 4 ===
+Executive summary
+By 2050, the number of people aged 60 and above 
+is projected to exceed 2.1 billion, more than double 
+the 2020 figure.1,2 This shift is reshaping health 
+systems, labour markets, pension models, family 
+structures, financial security and social connections, 
+especially in emerging economies where institutional 
+infrastructure remains limited.
+This playbook translates the World Economic 
+Forum’s longevity economy principles3 into a 
+practical resource for Global Shapers hubs and 
+young change-makers. It frames the longevity 
+economy not only as an ageing or retirement 
+agenda but as a question of how people, 
+communities and systems build resilience across 
+longer lives through financial security, lifelong 
+skills, healthy ageing, caregiving support, trusted 
+guidance, social connection and action on 
+inequalities. Created by the Longevity Economy 
+Global Shapers Taskforce, a collaboration between 
+the Forum’s Longevity Economy Initiative and the 
+Global Shapers Community, the taskforce aims 
+to help hubs understand the longevity economy, 
+identify where it affects their own communities and 
+design practical projects that turn global principles 
+into locally relevant action.
+The paper draws on survey insights from more 
+than 67 hubs across 57 countries, two regional 
+focus groups and 237 projects across the Global 
+Shapers Community. Financial insecurity, job loss, 
+weak pension protection, caregiving responsibilities, 
+limited access to healthcare, digital exclusion, social 
+isolation and difficulty navigating existing systems 
+emerged as major barriers. Participants also 
+stressed that family remains the primary safety net 
+in many regions, but migration, urbanization, smaller 
+households, ageing populations and changing work 
+patterns are making this model less reliable.
+The central insight is that longevity is not primarily 
+a retirement challenge. Across regions, participants 
+framed it as a workforce resilience, caregiving, 
+financial education, social connection and systems 
+navigation issue. Informal and gig workers, rural 
+communities, women, homemakers, caregivers, 
+older adults and young people facing uncertain 
+careers were repeatedly identified as groups that 
+current systems fail to support.
+The playbook defines a longevity economy project 
+as an initiative that builds long-term resilience 
+across longer lives. Such projects should consider 
+the impact over a 10-year horizon, build capacity 
+rather than provide short-term relief and align with 
+one or more of the six longevity economy principles. 
+Examples such as InterGen, Shred the Debt, 
+Golden Grit and Stem Up (see Section 3) show how 
+Global Shapers hubs are already addressing these 
+priorities. The playbook closes with a five-stage 
+model that helps hubs move from awareness to 
+systemic change, giving young leaders a practical 
+pathway to turn the longevity economy from an 
+abstract policy agenda into community action.
+The world is entering a period in which 
+longer lives are becoming a shared reality 
+but not yet a shared opportunity.
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+4
+
+
+=== PAGE 5 ===
+Introduction: Framing 
+the longevity economy 
+for community action
+The shift has already started
+Young change-makers have a critical 
+role to play in reshaping the longer 
+lives they will be living.
+Globally, lifespans are increasing, bringing with 
+them both challenges and opportunities. Yet the 
+ability to benefit from these longer lives remains 
+uneven, shaped by differences in health, income, 
+education, employment, access to care and the 
+social and economic conditions that accumulate 
+across the life course. This shift is reshaping health 
+systems, labour markets, pension models, family 
+structures, financial security and social connections, 
+especially in emerging economies, where 
+population ageing is advancing rapidly and health 
+and social welfare systems often have more limited 
+infrastructure and capacity.4 
+At the same time, young people are navigating 
+increasingly precarious and rapidly changing 
+career pathways, rising living and housing costs, 
+rapid digital and AI-driven transformation and 
+greater uncertainty about their long-term financial 
+security.5,6 These shifts are changing what it means 
+to prepare for the future, not only for older adults 
+but for people at every stage of life.
+Against this backdrop, the World Economic Forum 
+has identified longevity as one of the defining 
+economic and social challenges facing societies 
+today.7 Longer lives are reshaping how societies 
+think about work, health, care, financial security, 
+learning, social connection and intergenerational 
+responsibility. This shift is no longer concentrated 
+in high-income countries; many emerging 
+economies are now experiencing some of the most 
+rapid demographic changes, often without the 
+institutional infrastructure needed to absorb it.
+The central challenge is therefore not ageing itself. 
+The question is whether systems, communities 
+and the conditions surrounding individual lives are 
+prepared to support people in living not only longer 
+but better. A longer life can become a source of 
+resilience, contribution and opportunity, yet without 
+adequate financial protection, access to health, 
+skills, social support and inclusive infrastructure, it 
+can also deepen insecurity and exclusion.
+The Longevity Economy Playbook: Designing 
+the Future for an Ageing World is the Global 
+Shapers Community’s contribution to answering 
+that challenge from the ground up. It translates 
+the World Economic Forum’s longevity economy 
+principles into a practical guide for young change-
+makers, local communities and hubs seeking to act 
+before policy frameworks fully catch up.
+Across the Global Shapers Community, early signs 
+of this shift are already visible. In Harare, Zimbabwe, 
+older women entrepreneurs are building digital 
+skills through intergenerational learning. In Beirut, 
+Lebanon, a youth-led financial literacy initiative 
+helped students build habits around budgeting and 
+goal-setting before the war forced the project to 
+pause. In Paramaribo, Suriname, intergenerational 
+connections are being strengthened through 
+conversations between young volunteers and older 
+adults in care homes. In Goa, India, older adults 
+are learning to use online banking and medical 
+teleconsultations as younger family members 
+migrate for work.
+These examples signal a larger transition: the 
+longevity economy is already taking shape in 
+communities, often before it is named as such.
+By 2050, the number 
+of people aged 60 and 
+above is projected to 
+exceed 
+2.1billion,
+more than double the 
+2020 figure.8
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+5
+
+
+=== PAGE 6 ===
+Six principles
+The World Economic Forum’s longevity economy 
+principles9 provide the conceptual foundation for this 
+playbook. They focus on six core areas: financial 
+resilience, financial education, healthy ageing, 
+lifelong skills and evolving work, social connection 
+and purpose, and action on longevity inequalities. 
+The research conducted for this playbook showed 
+how closely these principles align with the realities 
+and challenges experienced across regions. 
+Participants described challenges related to financial 
+insecurity, weak pension protection, digital exclusion, 
+healthcare access, social isolation, rural vulnerability, 
+informal care and the need to prepare younger 
+generations for longer, less predictable life courses.
+The value of the principles lies in the shared 
+language they create. They help connect local 
+action to a broader global agenda while still allowing 
+each community to interpret longevity through 
+its own demographic, economic, cultural and 
+institutional realities.
+What Shapers are saying
+To ground this playbook in lived reality, the taskforce 
+collected insights and stories through a global 
+survey and a set of regional focus groups identifying 
+the challenges and opportunities of longer lives. 
+The results revealed how the longevity economy 
+appears differently across regions while still pointing 
+to common systemic pressures.
+The outcomes also challenged a common 
+misconception that the longevity economy is a 
+problem for the future. Communities are already 
+responding to its impact, even if they do not use the 
+terminology. What many lack is not motivation but 
+a shared framework, practical tools and a way to 
+connect local action to a wider agenda.
+At the same time, the findings show that not all 
+communities start from the same baseline. One 
+Global Shaper from the Abuja Hub expressed this 
+clearly: “Within Northern Nigeria, the longevity 
+economy is not something that has been prioritized 
+… We, unfortunately, have not had our shift 
+towards thinking about the longevity economy 
+because we are still struggling to survive.”
+This is an important consideration. A serious 
+longevity economy agenda cannot assume that 
+all communities are already focused on extending 
+later life. In some places, the priority is supporting 
+healthy, purposeful and financially secure ageing; 
+in others, it remains more about survival, accessing 
+basic healthcare and protection from preventable 
+illness. This playbook is designed to hold both 
+realities at once: the need to prepare for ageing 
+societies and the need to address the health and 
+social conditions that determine whether people 
+can reach older age with dignity in the first place.
+ Within Northern 
+Nigeria, the 
+longevity economy 
+is not something 
+that has been 
+prioritized … 	
+We, unfortunately, 
+have not had 
+our shift towards 
+thinking about the 
+longevity economy 
+because we are 
+still struggling 		
+to survive.
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+6
+
+
+=== PAGE 7 ===
+About this playbook
+The playbook is a practical resource for Global 
+Shapers hubs and young change-makers seeking 
+to translate the principles of the longevity economy 
+into local action. It draws on multiple connected 
+sources of evidence: survey data from more than 
+67 hubs across 57 countries; regional focus groups 
+that added local context and practical insight; 
+project examples from a structured scan of 237 
+projects from the Global Shapers Community 
+platform, showing what is already being built 
+and could be adapted elsewhere; a workshop 
+for community leaders joining from across the 
+globe; and existing research, including the World 
+Economic Forum’s longevity economy principles, 
+which provide the conceptual anchor for the guide.
+It has been designed to move from insight to action: 
+from foundational concepts to local implementation, 
+from design thinking to measurement and iteration. 
+It is intentionally adaptable, because approaches 
+that are effective in Edinburgh, Scotland, may not 
+transfer directly to Cotonou, Benin, or Colombo, Sri 
+Lanka. However, the underlying commitments hold 
+across every context: that longer lives require better 
+systems; that young people and community leaders 
+have a critical role in building them; and that local 
+action, connected to a global framework, provides 
+the basis for durable change.
+Defining the longevity economy
+Drawing from the World Economic Forum’s longevity 
+economy principles and grounded in the results of a 
+global survey and regional focus groups across the 
+Global Shapers Community, this playbook proposes 
+and uses a definition that is deliberately inclusive: 
+the longevity economy refers to the systems, 
+policies, behaviours and innovations required to 
+support resilience and well-being across longer life 
+spans: both for individuals at every stage of life and 
+for communities at every level of development.10
+The longevity economy concerns not only older 
+populations but also affects whether a 23-year-old 
+Global Shaper in Beirut can build the financial habits 
+needed to sustain them across a longer career; 
+whether a caregiver in Kuala Lumpur, Indonesia, 
+can remain in the workforce without sacrificing 
+either their income or their mother’s dignity; whether 
+an older woman entrepreneur in Harare can access 
+the skills, capital and community needed to remain 
+economically active and socially connected; and 
+whether a rural community in Nigeria can build 
+the basic financial, health and social infrastructure 
+required before longevity becomes a pressure rather 
+than a possibility. 
+At its core, the longevity economy is not 	
+simply about living longer, it is about living 
+better with security, dignity and purpose across 
+each life stage. That aspiration is both universal 
+and deeply contextual. This playbook seeks to 
+reflect both dimensions.
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+7
+
+
+=== PAGE 8 ===
+Regional insights 
+from young leaders
+1
+The insights gathered for this 
+playbook show that while longevity 
+is global, its impacts are local.
+Through a robust data-collection strategy including 
+a global survey, regional focus groups, a workshop 
+of 80+ young leaders and existing longevity 
+research, the taskforce analysed how younger 
+adults across the globe perceive the challenges and 
+opportunities associated with longevity within their 
+local communities.
+While the results show that regional realities differ, 
+a striking set of common tensions emerged. 
+Participants repeatedly pointed to systems built 
+around outdated realities, including access to stable 
+and formal employment, predictable retirement 
+pathways, readily available family caregivers and 
+support structures designed for more traditional 
+demographic patterns. At the same time, the focus 
+groups highlighted the growing importance of 
+adaptability, trusted guidance, community and new 
+forms of intergenerational and social support.
+Financial insecurity was the most consistently 
+named challenge, cited across every region. 
+The nature of this insecurity, however, varied 
+considerably. In Madrid, Spain, respondents flagged 
+a pension system that returns more than it receives 
+in contributions, with a widening gap. In Beirut, one 
+Shaper described how Lebanon’s financial collapse 
+wiped out the life savings of an entire generation 
+almost overnight, quietly eliminating retirement as a 
+life stage.
+Social isolation was the second dominant theme 
+and one of the most emotionally resonant. From 
+Greater China to sub-Saharan Africa and Latin 
+America, respondents described longer lives 
+becoming lonelier lives. As one wrote: “Longer 
+lifespans have been accompanied by lonelier lives, 
+and an increasing number of elderly people are 
+suffering from a profound lack of emotional care and 
+companionship.” This is not a peripheral concern. 
+Social connection is a determinant of health, 
+economic participation and the intergenerational 
+trust on which longevity systems depend.
+Access to healthcare and healthy ageing also 
+emerged as major themes. Limited healthcare 
+access and financial insecurity emerged as 
+among the most common challenges, while rising 
+healthcare pressures were identified as a major 
+future signal. This was visible in places such as 
+Goa, India, where older adults are learning to use 
+teleconsultations as younger family members 
+migrate for work. In South Asia, sub-Saharan Africa 
+and Latin America, rural and isolated populations 
+were repeatedly seen as vulnerable because health 
+services, transport, infrastructure and digital access 
+remain uneven.
+The insights captured do not seek to generalize the 
+realities of different regions but to capture recurring 
+perspectives that emerged from the focus groups, 
+global survey and global workshop, offering a 
+window into how systems must evolve not just 
+to enable longer lives but to foster more resilient, 
+supported and connected lives.
+ Longer lifespans 
+have been 
+accompanied 
+by lonelier lives, 
+and an increasing 
+number of elderly 
+people are 
+suffering from a 
+profound lack of 
+emotional care and 
+companionship.
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+8
+
+
+=== PAGE 9 ===
+Signal cluster
+South 
+Asia
+West 
+Asia
+East 
+Asia
+Sub-    
+Saharan 
+Africa
+Latin 
+America
+Europe
+North 
+America
+Asia- 
+Pacific
+Greater 
+China
+Economic security
+ 
+ 
+ 
+ 
+Care and family
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Access, digital         
+and trust
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Community and 
+participation
+ 
+ 
+ 
+ 
+Equity and inclusion
+ 
+ 
+ 
+ 
+System readiness
+ 
+ 
+ 
+ 
+TA B L E 1
+Emerging signals across regions 
+ 
+Moderately present
+Strongly present
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+9
+
+
+=== PAGE 10 ===
+Region
+Insight
+Implications
+Opportunity for action
+South Asia
+Employability is a longevity asset
+AI-driven reskilling and changing labour 
+markets are connected directly to long-
+term financial resilience
+Building lifelong employability 
+pathways 
+Example: Peer-led reskilling and 
+career navigation initiatives
+West Asia
+Employment can be a bundled 
+security system
+Job loss may simultaneously affect 
+income, residency, benefits and social 
+support in migrant-heavy contexts
+Creating strong pathways for smoother 
+transition and financial stability
+Example: Local support networks 
+connecting people to career 
+opportunities and trusted guidance
+East Asia
+“Chosen family” may become 
+longevity infrastructure
+Demographic change means care 
+systems cannot indefinitely assume 
+children and traditional families will 
+provide support
+Designing and deploying systems that 
+recognize broader care/caregiving 
+networks
+Example: Community networks that 
+strengthen social connection and 
+mutual support
+Sub-Saharan Africa
+Longer working lives must be 
+considered alongside youth 
+employment
+Introduction of an important 
+intergenerational labour-market tension 
+often missing from longevity discussions
+Creating intergenerational economic 
+models
+Example: Intergenerational 
+mentorships and skills exchange 
+programmes
+Latin America and Caribbean
+Longevity risk can transfer to 
+caregivers
+Caring for one generation may 
+undermine the financial resilience         
+of the next
+Treating care infrastructure as 
+economic infrastructure
+Example: Creating and connecting 
+people with local caregiver support 
+networks
+Europe and Eurasia 
+Healthy longevity requires systems 
+that connect health, work, financial 
+security and social participation 
+Healthcare pressures, financial 
+insecurity, age bias and social isolation 
+often reinforce one another 
+Connecting health, work and social 
+participation 
+Example: Programmes combining 
+preventive health, age-inclusive 
+employment and community support 
+North America 
+Health risks can become financial 
+risks 
+Limited healthcare access, medical 
+debt, inequality and digital exclusion 
+can weaken long-term resilience 
+Linking health equity with financial 
+resilience 
+Example: Health literacy, medical-
+debt relief and preventive health 
+initiatives 
+Asia-Pacific and Oceania 
+Preparation must begin before 
+ageing accelerates 
+Migration, digital exclusion and 
+caregiving gaps may emerge even in 
+younger countries 
+Building anticipatory and 
+intergenerational systems 
+Example: Digital access and support 
+for families separated by migration 
+Greater China and North Asia 
+Prevention and participation 
+support healthy ageing 
+Social isolation, rural access, digital 
+exclusion and care needs require 
+coordinated responses 
+Combining prevention with social 
+participation 
+Example: Intergenerational exchange, 
+digital support and community 
+initiatives 
+Cross-regional implications, 
+with regional variations
+The unit of longevity policy may 
+need to shift from the individual to 
+the support ecosystem
+Employment, family, friends, caregivers 
+and community repeatedly interact, 
+so individual-level solutions alone may  
+miss how people actually navigate 
+longer lives
+Shifting from individual preparedness 
+to ecosystem resilience
+Example: Map local gaps across 
+work, financial well-being or 
+healthcare with local partners
+TA B L E 2
+Six signals: One systemic story
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+10
+
+
+=== PAGE 11 ===
+The regional signals identified provide a starting 
+point rather than a complete diagnosis. It is 
+notable that two distinct attitudes emerged from 
+these conversations: some are excited by the 
+opportunities that come with living longer lives while 
+others are substantially more uncertain whether 
+this will translate to better living. Despite these 
+different starting points, participants across regions 
+aligned around two shared goals: no one should 
+retire into poverty, and prevention should play a 
+leading role in enabling longer and healthier lives. 
+The discussions also showed that intergenerational 
+solidarity remained strong, even when supporting 
+another generation could conflict with participants’ 
+immediate self-interest.
+When the discussion moved to specific use cases, 
+regions often converged on desired outcomes but 
+diverged on how solutions should be implemented. 
+This distinction is important: although the goals of 
+the longevity economy may be widely shared, the 
+policies, institutions and community models needed 
+to achieve them will depend on local realities.
+While these insights reflect the realities emerging 
+today, their convergence also points to deeper 
+changes that could reshape the longevity economy 
+in the years ahead. The following foresight section 
+looks beyond current challenges to explore how 
+these signals may evolve, interact and create new 
+risks and opportunities for longer, more resilient lives.
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+11
+
+
+=== PAGE 12 ===
+A foresight lens 
+on longevity
+2
+With a clear understanding of the 
+regional context now established, this 
+section looks forward into the future.
+The following questions are offered as a starting 
+point for reflection. While some can be answered 
+with a simple yes or no, others invite deeper 
+contemplation.
+The application of foresight methodology questions 
+issues and solutions beyond a single lifetime, and 
+considers the legacy of today’s decisions both for 
+those already working in the longevity economy and 
+those encountering these ideas for the first time.
+2.1	 Imagining tomorrow requires questioning today
+Six questions to open your mind 
+F I G U R E 1
+Source: Longevity Economy Global Shapers Taskforce (World Economic Forum)
+Although medical and technological advancements 
+have made longer lives healthier and more 
+productive, perceptions of demographic ageing 
+remain outdated – often seen as a growing burden 
+on healthcare and pension systems and a shift to 
+manage rather than an opportunity to leverage. 
+Systems have also failed to adapt to the new reality. 
+Education systems still assume a linear life path, 
+and retirement models were designed for a world in 
+which people lived far fewer years. 
+But what if leaders collectively decided to change 
+this mindset, redesigning entirely new ways of living, 
+working and caring?
+2.2	 Designing for the biggest upcoming shift
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+12
+1
+Do you look forward to living 
+100 years?
+2
+Do you expect to retire one day?
+3
+Do you believe the way we age 
+today will be the same way we 
+age in 2040?
+4
+Do you think the institutions 
+around you are prepared for 
+a world where people will live 
+into their 90s and beyond?
+5
+Do you see ageing as a challenge, 
+an opportunity or both?
+6
+If you could redesign one rule 
+or assumption about ageing today, 
+what would it be?
+
+
+=== PAGE 13 ===
+While data is available for the present, the future is not 
+predetermined; this is where creative thinking needs 
+to be brought in. Foresight is not about predicting 
+what will happen, but is a discipline for exploring 
+plausible futures. It helps question assumptions, 
+examine the forces shaping change and expand the 
+collective understanding of what is possible. 
+Foresight methodology enables exploration of 
+the signals, forces, uncertainties and emerging 
+possibilities that may shape the future of ageing and 
+the longevity economy. It allows for consideration 
+of what it means to age in the decades ahead. 
+Rather than searching for an answer, the framework 
+proposed in this playbook helps to illustrate the 
+tensions shaping what comes next.
+2.3	 What is foresight, and why is it a useful tool 
+for the longevity economy?
+The future of the longevity economy will not 
+become clear from a single breakthrough or 
+trend. It will emerge from the tension between 
+the systems that have been inherited, the forces 
+currently reshaping the world and the futures being 
+intentionally worked towards.
+The Futures Triangle11 is one of the most widely 
+used frameworks in strategic foresight and can be 
+effectively employed to explore these dynamics.
+2.4	 The tensions shaping the longevity economy
+A Futures Triangle of the longevity economy 
+F I G U R E 2
+Source: Inayatullah, S. (2023, December). The Futures Triangle: Origins and iterations.
+Future of 
+the longevity 
+economy 
+Weight of the past 
+This is a reminder that every society inherits 
+assumptions, structures, narratives and policies 
+designed for another time; these structures 
+provide stability but can also slow down change.
+Push of the present 
+This captures the trends, data, disruptions and 
+innovations currently unfolding; whether or not 
+societies are ready, these forces are already 
+reshaping how they live, work, age and care.
+Pull of the future 
+This represents the visions, aspirations 
+and experiments pulling society towards 
+different possibilities. 
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+13
+
+
+=== PAGE 14 ===
+The tensions within the longevity economy 
+F I G U R E 3
+Source: Longevity Economy Global Shapers Taskforce (World Economic Forum)
+Weight of the past 
+What is holding societies back
+Retirement is treated as an end, 
+and life itself as one straight line
+Education, work and identity are built 
+around a single arc, with little room for 
+reinvention, second careers or care 
+phases along the way.12
+What is already in motion
+The world is ageing at a pace 
+it has never seen, and unevenly
+The global 60+ population will double 
+by 2050. Japan, South Korea and Italy 
+will see more than one in three people 
+being 60+, while China’s 65+ share has 
+doubled in less than three decades.18, 19
+Science is stretching 
+how long people live healthily
+Preventive medicine and biotech 
+are starting to close the gap between 
+lifespan and healthspan.20
+People risk outliving 
+their own wealth
+Savings can fall short by between 
+eight and 20 years, and most informal 
+workers have no pension at all. 
+An estimated 60% of workers globally 
+are in the gig economy with little-to-no 
+pension access, a share growing 
+fastest across the Global South.21
+AI adoption is outpacing trust 
+and governance in ageing societies
+AI use among older adults is rising 
+quickly, but AI-enabled scams are 
+increasing just as fast. Meanwhile, 
+AI and automation are reshaping 
+care delivery.22
+The silver economy is now 
+a recognized market force
+People over 50 already account 
+for around half of global consumer 
+spending, a share projected to 
+reach 60% by 2050. This growing 
+demographic represents a key market 
+for medical and wellness tourism, 
+an industry projected to be valued 
+at over $1 trillion by 2028.23, 24
+New health risks are stacking 
+on top of old ones
+Loneliness, climate extremes and 
+disability are converging on the same 
+older population simultaneously.25, 26
+Where people live and work 
+is being rewritten
+Ageing economies are drawing 
+labour from across borders to ﬁll 
+workforce gaps, while rising housing 
+costs and social isolation are driving 
+a shift towards co-living models that 
+blend generations.27, 28
+Push of the present 
+What is being built
+Retirement systems are 
+being engineered to share risk
+These include innovative collective 
+pension models, lifelong annuity 
+pooling and inﬂation-linked income 
+bonds that guarantee income for 
+life without falling back on old-style 
+ﬁxed pensions.
+Systems built for formal careers are 
+redesigned to include everyone else
+Micro-pensions for informal 
+workers, multi-account ﬂexibility 
+for gig workers and pension credits 
+for unpaid caregivers can extend 
+ﬁnancial protection.
+Intergenerational reciprocity 
+is already working in some cities
+Blue zones,29 such as Okinawa in 
+Japan, Sardinia in Italy, and Nicoya 
+in Costa Rica, show what long, healthy, 
+connected lives can look like when 
+living environments make the right 
+choice the easy choice.
+Learning, work and retirement 
+are becoming ﬂuid life stages
+Traditional linear life models are 
+giving way to cyclical pathways that 
+enable reskilling, second careers and 
+continuous participation.
+Cities and systems are 
+beginning to design for longevity
+Urban innovation focuses on 
+accessibility, intergenerational living 
+and environments that support 
+independence and dignity throughout 
+longer lives.
+Younger generations are 
+imagining ageing as a “status”
+Young people see older adults as 
+mentors, entrepreneurs and innovators 
+embedded in community life, rather 
+than dependents to be managed. 
+Pull of the future 
+Ageing carries a cultural stigma 
+that shapes products and policy
+The World Health Organization ﬁnds 
+one in two people hold ageist attitudes 
+globally. These show up in health 
+and social care, work and media, 
+all of which favour a younger consumer 
+while framing older populations 
+as a burden.13
+Health systems are built to treat 
+acute illness, not for ageing well
+Most formal health systems were 
+designed around acute and 
+catastrophic care. They are not 
+structured to focus on preventing 
+functional decline or long-term care 
+for older adults.14
+Wealth and expertise are 
+skewed towards older generations
+Across OECD countries, net wealth 
+has risen consistently with age, 
+becoming increasingly concentrated 
+among older generations.15
+Cities are not built with older 
+or disabled people in mind
+Many cities lack age-inclusive policies 
+and have retroﬁtted their infrastructure 
+only after signiﬁcant demographic shifts 
+have occurred.16
+Communities are aware of the 
+need, but face barriers to action
+The capacity to act is frequently 
+constrained by funding gaps, 
+limited long-term collaboration, 
+competing priorities, conﬂict or 
+economic instability.17
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+14
+
+
+=== PAGE 15 ===
+In addition to a sense of the tensions pushing and 
+pulling on the longevity economy, it is critical to 
+help individuals imagine their futures rather than 
+just reading about them. Future artefacts are an 
+effective tool to this end. 
+Future artefacts are everyday objects, services, 
+policies and products imagined from a plausible 
+future. Rather than describing the future, they allow 
+people to interact with it. They make abstract trends 
+tangible, challenge assumptions and help explore 
+what everyday life could look like if today’s signals 
+continue to evolve.
+The following artefacts were developed by the 
+Longevity Economy Global Shapers Taskforce 
+to provide younger generations with tools to 
+address longevity’s challenges and opportunities. 
+The artefacts are not predictions but speculative 
+snapshots of a possible future, created by 
+responding to the tensions explored in the 
+Futures Triangle. Some reimagine the systems 
+holding society back today, while others build on 
+innovations and ideas that are already emerging 
+around the world. 
+As these artefacts are explored, useful questions to 
+consider include:
+	–
+What assumptions about ageing does this 
+artefact challenge?
+	–
+What had to change for this object to exist?
+	–
+Which signals from today can already be seen 
+within it?
+	–
+What would it mean if this existed in our city, 
+neighbourhood or life?
+	–
+If this is a future worth building, what role could 
+we play in making it possible?
+2.5	 Clues from the future
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+15
+
+
+=== PAGE 16 ===
+Artefact 1
+The Longevity Readiness Index
+Introduced in 2036, the Longevity Readiness Index became a standard metric used by cities worldwide to evaluate how 
+well neighbourhoods help people live longer, healthier and more meaningful lives. Much like LEED (Leadership in Energy 
+and Environmental Design)30 transformed the building industry by certifying structures for sustainability, energy efficiency 
+and health, the index shifted attention from measuring longevity through healthcare outcomes alone to assessing the 
+social, financial and environmental conditions that make longer lives worth living.
+Trigger question:
+What if cities competed not to attract investment but 
+to become the best places in the world to grow old?
+Overall Score
+Dimension Scores
+18/20
+Healthy life years
+Are people living longer and in better health?
+16/20
+Financial preparedness
+Are people financially prepared to live
+to 90+ years?
+17/20
+Purpose and civic participation
+Do people have opportunities to contribute
+beyond traditional employment?
+20/20
+Intergenerational connections
+How often do generations meaningfully
+interact?
+17/20
+Lifelong learning
+Can residents easily re-enter education
+throughout life?
+19/20
+Accessible and inclusive environment
+Can people remain independent regardless
+of age or ability
+87
+/100
+Gold Certified
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+16
+
+
+=== PAGE 17 ===
+Artefact 2
+MÖBLER Furniture Catalogue 2055
+The average home has changed more in the past 20 years than in the previous 100. Families are more diverse. 
+Careers are longer. Care is shared. Technology supports everyday life. More generations are living together — not 
+because they have to, but because they choose to.
+The HEMMA100 collection is built for longer, more dynamic lives, with spaces that adapt as families grow across 
+generations, careers evolve, care becomes reciprocal and learning never stops.
+Whether you’re welcoming your first child, supporting an ageing parent, starting your fourth career or hosting neighbours 
+for dinner, your home should evolve with you, not the other way around.
+Four generations. One home. Designed for your whole life.
+Trigger question:
+How do we want to live in 2055? 
+NÄRA
+A care wall designed to support 
+independence, strengthen community 
+and alert family members only when 
+they’re truly needed
+Family moments
+Community 
+dinner tonight 
+6:30 
+p.m
+8000 
+steps
+Grandma 
+walked
+3:00 
+p.m
+Medication 
+Medication 
+complete
+26°
+partly cloudy
+Rafaela’s home
+VÄXA
+A bed that adjusts in height, accessibility 
+and function as your needs change
+SAMTAL
+An expandable dining table 
+designed for multigenerational 
+meals and neighbourhood dinners
+When research showed that loneliness was one of the 
+greatest risks to healthy ageing, cities stopped treating meals 
+as private moments; homes responded by making room for 
+longer tables, shared dinners and unexpected conversations
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+17
+
+
+=== PAGE 18 ===
+On track until age 97
+Based on your current contributions and life 
+expectancy model
+FINANCIAL SECURITY
+Available: 2 years
+Eligible for a Career Reinvention Fellowship 
+beginning in 2052
+LEARNING CREDITS
+142 hours earned
+Redeemable as paid leave while caring 
+for a parent, partner, child or yourself
+CARE CREDITS
+326 hours
+Your mentoring and сommunity contributions 
+earned additional pension benefits this year
+COMMUNITY CONTRIBUTIONS
+Keep building the life you’ll want to live
+Estimated healthy years: 
++4 since last assessment
+HEALTHSPAN
+MYLIFE  WALLET  2048
+Congratulations! 
+You’ve completed another chapter.
+Here’s how your lifetime portfolio is evolving.
+Hello Rafaela,
+Artefact 3
+Longevity wallet
+For decades, people planned for retirement as a single milestone, but longer lives transformed retirement into just one 
+of many life transitions. MyLife Wallet became the first integrated platform to help citizens navigate longer lives. Created 
+by the Global Longevity Finance Alliance, it enables individuals to prepare for a century-long life. As careers became less 
+linear and people increasingly moved between paid work, caregiving, learning, entrepreneurship and community 
+leadership, traditional pension statements were no longer enough. The platform provides a holistic view of a person’s 
+long-term well-being, combining financial security, learning opportunities, care credits, healthspan and community 
+contributions into a single lifelong dashboard.
+MYLIFE  Wallet
+Notification
+MYLIFE  Wallet
+Congrats! You’ve completed another chapter.
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+18
+
+
+=== PAGE 19 ===
+Strategic foresight methods offer new lenses for 
+thinking about longevity, including: 
+	–
+New questions to spark conversations within a 
+hub, community or organization
+	–
+A deeper understanding of the forces already 
+reshaping the future of ageing
+	–
+A practical framework to make sense of 
+signals and long-term change
+	–
+New ways of thinking to challenge 
+conventional assumptions about growing older
+As the World Economic Forum argues in its recent 
+handbook on intergenerational foresight,31 better 
+long-term governance requires expanding who 
+participates in imagining and designing the future. 
+Perhaps many of the assumptions inherited about 
+ageing are ready to be redesigned by a new 
+generation of change-makers, equipped with a 
+renewed sense of agency and inspiration.
+2.6	 Key takeaways
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+19
+
+
+=== PAGE 20 ===
+Creating longevity 
+economy projects
+3
+A longevity economy project is not restricted 
+to serving older populations, but is an action 
+designed to empower all generations.
+The previous sections outlined the longevity 
+economy’s challenges and opportunities across 
+regions and introduced a foresight-based framework 
+for thinking about longer lives. This section moves 
+from insight to action: designing, adapting and 
+implementing a longevity economy project.
+Whether it’s helping gig-economy workers build 
+long-term savings or designing urban spaces that 
+foster intergenerational connection, the defining 
+factor stays the same: a longevity economy project 
+builds lasting resilience for longer lives.
+Longevity economy projects must meet 	
+	
+three core criteria:
+3.1	 What is a longevity economy project?
+A 10-year horizon
+Does the project consider impact over 
+a decade or more, rather than meeting 
+only immediate needs – for example, 
+shifting mindsets, building economic 
+empowerment or reducing loneliness?
+1
+Principle alignment
+Does the project directly address one 
+or more of the six longevity economy 
+principles?
+Capacity vs. relief
+Does the project build long-term skills 
+and systems instead of providing one-
+time aid?
+2
+3
+Strong longevity economy projects are also 
+encouraged to incorporate at least one of these 
+flexible criteria:
+	–
+Life-stage transitions: Does the project 
+support people navigating specific life events – 
+for example, entering the workforce, caregiving 
+or retirement?
+	–
+Multigenerational integration: Does the 
+project intentionally connect different age groups 
+or design for a multigenerational society?
+Longevity-aligned projects focus on building the 
+tools, skills and knowledge for navigating longer 
+lives. They answer questions such as: What skills 
+are needed for a life with multiple career transitions? 
+How do we ensure caregiving does not negatively 
+impact retirement savings? How can public spaces 
+be designed so they are equally accessible to 
+children and older adults, fostering intergenerational 
+community? What nutritional habits will allow 
+teenagers to age in good health?
+The Global Shapers Community is already creating 
+impact in the longevity economy. A review of 237 
+completed and in-progress projects from 2024 
+to 2026 identified more than 30 existing longevity 
+economy projects, spanning financial education, 
+intergenerational mentorship and support for older 
+adults. The following projects illustrate what these 
+can look like in practice.
+3.2	 Inspiration: Global Shapers longevity 
+economy projects across regions
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+20
+
+
+=== PAGE 21 ===
+InterGen
+Beijing II Hub – China
+InterGen connects older adults living in care homes 
+with international students for language and cultural 
+exchange, tackling loneliness and stigma.
+Project impact:
+This project aligns with:
+How this is achieved:
+By building long-term connections, intentionally 
+integrating multiple generations and providing 
+language and cultural exchange that keeps the mind 
+active and engaged. 
+Prioritize healthy ageing as foundational 
+for the longevity economy
+Principle 3
+Design systems and environments 
+for social connection and purpose
+Principle 5
+older adults 
+engaged
+169
+events 
+facilitated
+9
+care homes 
+involved
+5
+students 
+engaged
+106
+Shred the Debt
+Multiple hubs (Sacramento, Chicago, Oakland, Austin, 
+San Francisco, Nashville, Las Vegas, Pittsburgh, 
+Phoenix, New Haven, Cleveland) – United States
+Shred the Debt is a partnership with Undue Medical 
+Debt that abolishes medical debt, relieving ﬁnancial 
+strain and enabling timely access to care. After winning 
+the Global Shapers Community Innovation Prize, the 
+project expanded into an ongoing nationwide campaign 
+spanning 30+ Global Shapers hubs, working towards 
+eliminating $10 million in medical debt across the US, 
+with every $1 raised erasing at least $100.
+Project impact:
+This project aligns with:
+How this is achieved:
+By removing the ﬁnancial burden that often follows an 
+unexpected health crisis. Debt forgiveness builds long-
+term resilience by freeing individuals from a cycle of 
+debt, allowing them to reclaim ﬁnancial stability, redirect 
+funds towards long-term savings and protect their well-
+being across their lifespan.
+Ensure ﬁnancial resilience across 
+key life events
+Principle 1
+in US medical debt erased
+to date 32
+in medical debt erased
+in Chicago alone
+$1,736,517
+Global Shapers hubs
+in the national campaign 
+30+
+$2.2 million+
+individuals supported
+in Chicago alone
+1,317 
+fundraising events
+in the Chicago campaign
+5+
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+21
+
+
+=== PAGE 22 ===
+STEM Up
+Buenos Aires Hub – Argentina
+STEM Up is a training programme that provides 
+leadership workshops, intergenerational mentorship 
+and job shadowing for women from vulnerable 
+socioeconomic backgrounds. It empowers them to 
+overcome intersectional barriers, secure quality 
+employment and reach leadership positions within 
+science, technology, engineering and mathematics-
+relevant industries.
+Project impact:
+This project aligns with:
+How this is achieved:
+By addressing the gender and class-based barriers 
+women face in the workplace and equipping women 
+from marginalized backgrounds with leadership and 
+networking skills. Through intergenerational mentorship, 
+it builds long-term capacity for career advancement and 
+economic independence across their lives.
+Evolve jobs and lifelong skill-building 
+for a multigenerational workforce
+Principle 4
+Intentionally address longevity inequalities, 
+including across gender, race and class
+Principle 6
+women 
+trained
+320+
+average increase 
+in self-reported 
+leadership skills
+30%+
+networking 
+events hosted
+3
+members joined the 
+online community 
+for continuous 
+networking and 
+support
+600+
+mentorship 
+relationships 
+created
+140+
+company visits 
+hosted
+3
+Golden Grit
+Harare Hub – Zimbabwe
+Golden Grit is an empowerment model combining 
+youth-led support, micro-entrepreneurship and skills 
+training for economically marginalized older adults (aged 
+55–80). By providing start-up capital and assigning 
+youth volunteers as business companions, the project 
+enables older adults to launch small businesses.
+Project impact:
+This project aligns with:
+How this is achieved:
+By equipping older adults with the skills to launch 
+sustainable micro-enterprises as they age and 
+through its intentionally multigenerational design.
+Ensure ﬁnancial resilience across 
+key life events
+Principle 1
+Evolve jobs and lifelong skill-building 
+for a multigenerational workforce
+Principle 4
+Design systems and environments for 
+social connection and purpose
+Principle 5
+older entrepreneurs 
+selected and 
+supported
+100 
+micro-enterprises 
+launched 
+or revitalized
+30
+youth volunteers 
+engaged
+200+
+of participants 
+reporting improved 
+emotional well-being
+80%+
+training sessions 
+conducted
+10 
+increase in 
+monthly income 
+per participant
+20%+ 
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+22
+
+
+=== PAGE 23 ===
+Section 2 introduced tools for imagining how longer 
+lives could reshape the years ahead. This section 
+turns that thinking into action, beginning with space 
+to reflect and identify where a team’s own longevity 
+focus lies.
+All projects start somewhere. This model traces 
+how an idea can grow from a first spark into 
+something built for lasting change and shows 
+exactly where the line sits between a good initiative 
+and a true longevity economy project.
+Longevity is a complex, multifaceted topic. For 
+teams just getting started, creating space to reflect, 
+discuss and identify a shared interest or problem 
+worth targeting is key. The “Life in 2050: A Longevity 
+Economy Futures Simulation Game” builds on that 
+same future-oriented thinking, offering a structured 
+starting point for this process. Instructions and 
+materials are available via the QR code.
+Once longevity interests have been discussed 
+and a shared focus identified, teams can begin 
+transforming that first spark into a project targeting 
+the longevity economy principles. The Longevity 
+Economy Project Building Model below shows how 
+to make it happen.
+Every project in this model starts the same way: 
+a shared interest tested with a small group. What 
+begins as one team’s idea can grow into a collective 
+endeavour that reaches other teams, cities and 
+the systems that shape how a society adapts to 
+longevity. Wherever a project stands today, the next 
+stage is already within reach.
+3.3	 Longevity Economy Project Building Model
+Scan to access 
+“Life in 2050: 
+A Longevity 
+Economy Futures 
+Simulation Game”.
+The Longevity Economy Project Building Model
+F I G U R E 4
+Awareness and 
+exploration
+Pilot
+Project
+Model project
+Systemic change
+— Run a long-term project 
+(six or more months) 
+focused on creating 
+lasting resilience on the 
+selected topic, ideally 
+with a partner and an 
+intergenerational focus
+— Prioritize sustained, long-
+term impact and integrate 
+capacity-building
+— Ask what lasting change 
+     remains, imagining the 
+     project ended six months 
+     ago 
+— Run a short programme 
+with a small group or  
+internal team 
+— Prioritize the long-term 
+need behind it over the 
+urgency in front of you
+— Ask whether the pilot 
+     provides a downstream 
+     ﬁx or potential for 
+     system change
+— One or more team 
+members identify a 
+shared interest in a topic 
+within the longevity 
+economy; join an
+existing organization’s 
+activity to learn more 
+about the problem and 
+target group
+— Prioritize joining and 
+listening over designing 
+and pitching
+— Ask what already exists 
+that could be joined 
+instead of duplicating
+Example: 
+A team identiﬁes a ﬁnancial 
+literacy gap among older adults 
+and joins activities at a senior 
+centre to understand the 
+community and its needs
+Example: 
+The team creates an 
+educational session on 
+ﬁnancial digital literacy, gathers 
+feedback from community 
+members, allowing them to
+reﬁne before wider rollout
+Example: 
+Building on insights from the 
+pilot, the team designs a 
+project that helps recent 
+retirees plan for a retirement 
+that could last 30+ years, 
+partnering with young mentors 
+for ﬁnancial digital literacy
+Example: 
+Partnering with other 
+organizations, the team 
+packages its curriculum so it 
+can be adapted across local 
+contexts and supports each 
+team based on their experience
+Example: 
+The team contributes early 
+policy input on retirement 
+security and ﬁnancial literacy 
+to the relevant public ofﬁcials
+— Turn a successful project 
+into a model for other 
+teams, organizations and 
+hubs to replicate or build 
+on its momentum without 
+starting from scratch, 
+while maintaining clear 
+local impact
+— Prioritize helping the next 
+team build their own 
+version rather than 
+handing them a closed 
+project
+— Ask whether the project
+is translatable to other 
+contexts with ease 
+— As an ideal outcome, 
+teams bring the project 
+learnings and impact to 
+policy-makers or the 
+private sector to 
+incorporate them into 
+existing structures
+— Prioritize showcasing 
+results and impact to the 
+right people
+— Ask whether there is 
+enough evidence here to 
+convince decision-makers 
+this deserves a lasting 
+place in policy or funding
+Stage 1
+Stage 2
+Stage 3
+Stage 4
+Stage 5
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+23
+
+
+=== PAGE 24 ===
+Conclusion
+Longevity is one of society’s defining shifts, yet 
+young people often remain excluded from the 
+decisions shaping this future. People are living 
+longer, and by 2050 the number of people aged 
+60 and above worldwide will more than double. 
+Although this shared reality brings challenges, if 
+approached systemically, it can be translated into 	
+a cross-generational opportunity.
+Young leaders are well placed to transform longevity 
+into an advantage. The regional conversations, 
+foresight tools and existing projects across the 
+Global Shapers Community show how this 
+generation is already building the systems the future 
+needs. Everyone has a role to play. 
+This playbook is a starting point for young change-
+makers to take action. To make the most of the 
+possibilities offered by longer lives, solutions must 
+address the inequalities that determine who is able to 
+live longer with health, security, dignity and purpose. 
+Today’s younger generations will live through more 
+of these changes than any generation before, and 
+for longer. That is precisely why their voices must be 
+included, their leadership supported and their ideas 
+translated into action. The next step is to turn these 
+principles into locally relevant action across hubs 
+and communities, building a world in which living 
+to 100 is something people can prepare for with 
+confidence, purpose and hope.
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+24
+
+
+=== PAGE 25 ===
+Contributors
+Acknowledgements
+Global Shapers Community
+Ananya Agarwal
+Jaipur Hub
+Chiugo Aghaji
+Oslo Hub, Norway
+Diogo Alves
+Community Champion Iberia, Portugal
+Gideon Asmah
+Cape Coast Hub
+James Balzer
+Sydney Hub
+Hari Chandana
+Hyderabad Hub
+Roxana Chirițoiu
+Bucharest Hub, Romania
+Tia Clay
+Chicago Hub, United States
+Yulia Demchyk
+Kyiv Hub, Ukraine
+Soraya Avn Dijk
+Paramaribo Hub
+Viviana Garrido
+Manaus Hub
+Bianca Goebel
+Melbourne Hub
+Rosario Sánchez Granel
+Buenos Aires Hub, Argentina
+Khadeeja Hamid
+Dubai Hub, United Arab Emirates
+Wole Hammond
+Abuja Hub
+Siddhi Jadav
+Nagpur Hub
+Arjun Mehrotra
+Bengaluru II Hub
+Longevity Economy Global 
+Shapers Taskforce leads 
+Sampson Kofi Adotey
+Accra Hub, Ghana
+Clementina Colombo
+Core Collaborator
+Penelope Gregoriou
+Johannesburg Hub, South Africa
+Limtiya Izzath
+Colombo Hub, Sri Lanka
+Yujing (Carol) Jin
+Tianjin Hub, China
+Immaculata King
+Accra Hub, Ghana
+Mohammed Mishal
+Dubai Hub, United Arab Emirates
+David Ebube Nwachukwu
+Core Collaborator
+Samiya Sheikh
+Muscat Hub, Oman
+Adam Skali
+Core Collaborator
+Aishwarya Srinivasan
+Core Collaborator
+Rafaela Valencia-Dongo
+Core Collaborator
+Krystle Reid Wijesuriya
+Colombo Hub, Sri Lanka
+World Economic Forum
+Isabela Bartczak
+Specialist, Longevity Economy
+Tobias Lindström Battle
+Specialist, Impact and Initiatives
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+25
+
+
+=== PAGE 26 ===
+Mohammed Mishal
+Dubai Hub
+Natalie Montecino
+Denver Hub, United States
+Imogen Parsley
+Beijing II Hub, China
+Panashe Pemhiwa
+Harare Hub, Zimbabwe
+Andres Felipe Vera Ramirez
+Medellín Hub
+Ayano Sasaki
+Fukuoka Hub Japan 
+Pranidhi Sawhney
+New Delhi Hub, India
+Shuaib Sani Shuaib
+Kano Hub
+Thaon Simms
+Kingston Hub, Jamaica
+Karimah Sujawal
+Dubai Hub
+David Alexandru Timis
+Community Champion France and Benelux, Belgium
+Moreblessing Wine
+Mutare Hub, Zimbabwe
+Mahad Zafar
+Dubai Hub, United Arab Emirates
+Additional thanks
+Haleh Nazeri
+Lead, Longevity Economy, World Economic Forum
+Natalie Pierce
+Head, Global Shapers Community, 	 	
+World Economic Forum
+Lin Shi
+Founder, Money Health Collective
+Production
+Bianca Gay-Fulconis
+Designer, 1-Pact Edition
+Tanya Korniichuk
+Illustrator, 1-Pact Edition
+Alison Moore
+Editor, Astra Content
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+26
+
+
+=== PAGE 27 ===
+Endnotes
+1.	
+World Health Organization. (2020). UN decade of healthy ageing: Plan of action 2021–2030. https://cdn.who.int/media/
+docs/default-source/decade-of-healthy-ageing/decade-proposal-final-apr2020-en.pdf
+2.	
+World Economic Forum. (2024, January 15). Longevity economy principles: The foundation for a financially resilient future. 
+https://www3.weforum.org/docs/WEF_Longevity_Economy_Principles_2024.pdf 
+3.	
+Ibid.
+4.	
+World Health Organization. (2020). UN decade of healthy ageing: Plan of action 2021–2030. https://cdn.who.int/media/
+docs/default-source/decade-of-healthy-ageing/decade-proposal-final-apr2020-en.pdf
+5.	
+World Economic Forum. (2026). Youth pulse 2026: Insights from the next generation for a changing world. 	 	
+https://www.weforum.org/publications/youth-pulse-2026/ 
+6.	
+OECD. (2024). Risks that matter for young people: Concerns, perceived vulnerabilities and policy preferences. OECD 
+Publishing, Paris. https://www.oecd.org/en/publications/risks-that-matter-for-young-people_62b44423-en.html
+7.	
+World Economic Forum. (2024, January 15). The Longevity economy principles: Igniting 35 organizations to build the 
+foundations for a financially secure future. https://www.weforum.org/impact/how-the-longevity-principles-have-ignited-
+xx-organizations-to-commit-to-support-older-workers/
+8.	
+World Economic Forum. (2024). Longevity economy principles: The foundation for a financially resilient future. 	
+https://www3.weforum.org/docs/WEF_Longevity_Economy_Principles_2024.pdf 
+9.	
+Ibid. 
+10.	
+Ibid. 
+11.	
+Inayatullah, S. (2023, December). The Futures Triangle: Origins and iterations. World Futures Review, 15(2–4), 112–121. 
+https://journals.sagepub.com/doi/abs/10.1177/19467567231203162 
+12.	
+World Economic Forum. (2025, July 4). Why society must adapt to our longer lives. https://www.weforum.org/stories/
+financial-and-monetary-systems/why-society-must-adapt-to-our-longer-lives/
+13.	
+World Health Organization. (2021). Global report on ageism. https://www.who.int/teams/social-determinants-of-health/
+demographic-change-and-healthy-ageing/combatting-ageism/global-report-on-ageism
+14.	
+World Medical Association. (2025, October 11). WMA statement on ageing. https://www.wma.net/policies-post/wma-
+statement-on-ageing/
+15.	
+André, C., Gal, P., & Schief, M. (2024). Enhancing productivity and growth in an ageing society: Key mechanisms 
+and policy options (OECD Economics Department Working Papers No. 1807). OECD Publishing. https://doi.
+org/10.1787/605b0787-en 
+16.	
+Organisation for Economic Co-operation and Development. (2025). Cities for all ages. OECD Publishing. https://doi.
+org/10.1787/f0c8fefa-en 
+17.	
+World Health Organization. (2023). Progress report on the United Nations Decade of Healthy Ageing, 2021–2023. 	
+https://www.who.int/publications/i/item/9789240079694
+18.	
+World Health Organization. (2025, October 1). Ageing and health. https://www.who.int/news-room/fact-sheets/detail/
+ageing-and-health
+19.	
+United Nations Department of Economic and Social Affairs. (2024). World population prospects 2024. https://population.
+un.org/wpp/ 
+20.	
+Hevolution Foundation. (2025). The global healthspan report (2nd ed.). https://hevolution.com/c/document_library/get_
+file?groupId=20121&uuid=6dbf6570-4412-06c1-1837-775fa34c9800
+21.	
+World Economic Forum. (2024). Longevity economy principles: The foundation for a financially resilient future. 	
+https://www3.weforum.org/docs/WEF_Longevity_Economy_Principles_2024.pdf
+22.	
+Kakulla, B. (2026, July 20). Tech use and adoption keeps surging among older adults. AARP Research. https://doi.
+org/10.26419/res.01020.001 
+23.	
+Mencarini, L., Aassve, A., & Del Frari, E. (2025). Live long and prosper: Part I – The silver economy. Institute for European 
+Policymaking at Bocconi University. https://iep.unibocconi.eu/live-long-and-prosper-part-i-silver-economy
+24.	
+Johnston, K., Yeung, O., Callender, T., & Hopkins, J. (2024). Global wellness economy monitor 2024. Global Wellness 
+Institute. https://globalwellnessinstitute.org/wp-content/uploads/2024/11/WellnessEconMonitor2024PDF.pdf
+25.	
+World Health Organization. (2025). From loneliness to social connection: Charting a path to healthier societies, Report of 
+the WHO Commission on Social Connection. https://www.who.int/publications/i/item/978240112360
+26.	
+Mahadzir, D. (2026, April 14). Why climate action matters for healthy longevity. World Economic Forum. 	
+	
+https://www.weforum.org/stories/health-and-healthcare-systems/why-climate-action-matters-for-healthy-longevity/
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+27
+
+
+=== PAGE 28 ===
+27.	
+Organisation for Economic Co-operation and Development. (2025). OECD employment outlook 2025: Can we get 
+through the demographic crunch? OECD Publishing. https://doi.org/10.1787/194a947b-en
+28.	
+World Economic Forum. (2026). The longevity dividend: The business case for linking health and wealth. https://reports.
+weforum.org/docs/WEF_The_Longevity_Dividend_2026.pdf
+29.	
+Blue Zones. (n.d.). Live better, longer with blue zones. Retrieved August 4, 2026, from https://www.bluezones.com/ 
+30.	
+U.S. Green Building Council. (n.d.). LEED rating system. Retrieved August 4, 2026, from https://www.usgbc.org/leed 
+31.	
+World Economic Forum. (2026). Intergenerational foresight: An approach for long-term responsibility in governance. 
+https://www.weforum.org/publications/intergenerational-foresight-an-approach-for-long-term-responsibility-in-
+governance/
+32.	
+Undue Medical Debt. (n.d.). Erase medical debt for pennies on the dollar. Retrieved August 4, 2026, from 	 	
+https://unduemedicaldebt.org/ 
+The Longevity Economy Playbook: Designing the Future for an Ageing World
+28
+
+
+=== PAGE 29 ===
+World Economic Forum
+91–93 route de la Capite
+CH-1223 Cologny/Geneva
+Switzerland 
+Tel.: 	+41 (0) 22 869 1212
+Fax: +41 (0) 22 786 2744
+contact@weforum.org
+www.weforum.org
+The World Economic Forum, 
+committed to improving  
+the state of the world, is the 
+International Organization for 
+Public-Private Cooperation.
+ 
+The Forum engages the 
+foremost political, business  
+and other leaders of society  
+to shape global, regional 
+and industry agendas.

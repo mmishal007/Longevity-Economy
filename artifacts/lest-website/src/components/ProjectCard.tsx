@@ -1,8 +1,10 @@
-import { FolderOpen, ExternalLink, User, Tag } from "lucide-react";
+import { FolderOpen, ExternalLink, MapPin, Tag } from "lucide-react";
 
 interface ProjectCardProps {
+  id: string;
   title: string;
   description: string;
+  impact: string;
   status: string;
   lead: string;
   category: string;
@@ -23,7 +25,7 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-export default function ProjectCard({ title, description, status, lead, category, link }: ProjectCardProps) {
+export default function ProjectCard({ id, title, description, impact, status, lead, category, link }: ProjectCardProps) {
   return (
     <div
       className="pb-card pb-card-hover overflow-hidden flex flex-col"
@@ -36,6 +38,7 @@ export default function ProjectCard({ title, description, status, lead, category
             <FolderOpen className="w-4 h-4" style={{ color: "var(--wef-blue)" }} />
           </div>
           <div className="min-w-0 flex-1">
+            {id && <p className="pb-eyebrow mb-1" style={{ color: "var(--content-accent)" }}>{id}</p>}
             <h3 className="font-extrabold text-base leading-snug" data-testid={`text-title-${title.replace(/\s+/g, "-").toLowerCase()}`}>
               {title}
             </h3>
@@ -43,19 +46,25 @@ export default function ProjectCard({ title, description, status, lead, category
           </div>
         </div>
         {description && (
-          <p className="text-sm leading-relaxed line-clamp-4 flex-1" style={{ color: "var(--grey)" }}>{description}</p>
+          <p className="text-sm leading-relaxed" style={{ color: "var(--grey)" }}>{description}</p>
+        )}
+        {impact && (
+          <div className="rounded-xl p-3.5" style={{ background: "var(--green-surface)", color: "var(--green-text)" }} data-testid={`text-impact-${id || title.replace(/\s+/g, "-").toLowerCase()}`}>
+            <p className="pb-eyebrow mb-2">Headline impact</p>
+            <p className="text-sm leading-relaxed">{impact}</p>
+          </div>
         )}
         <div className="flex flex-col gap-1.5 pt-1">
           {lead && (
-            <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "var(--grey)" }}>
-              <User className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "var(--content-accent)" }} />
-              <span className="truncate">{lead}</span>
+            <div className="flex items-start gap-1.5 text-xs font-semibold leading-relaxed" style={{ color: "var(--grey)" }}>
+              <MapPin className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" style={{ color: "var(--content-accent)" }} />
+              <span className="min-w-0 break-words">{lead}</span>
             </div>
           )}
           {category && (
-            <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "var(--grey)" }}>
-              <Tag className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "var(--content-accent)" }} />
-              <span className="truncate">{category}</span>
+            <div className="flex items-start gap-1.5 text-xs font-semibold leading-relaxed" style={{ color: "var(--grey)" }}>
+              <Tag className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" style={{ color: "var(--content-accent)" }} />
+              <span className="min-w-0 break-words">{category}</span>
             </div>
           )}
         </div>

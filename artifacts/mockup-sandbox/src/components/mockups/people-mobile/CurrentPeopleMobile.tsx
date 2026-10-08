@@ -80,7 +80,7 @@ export function CurrentPeopleMobile() {
         <div className="mx-auto max-w-5xl px-4 pb-12 pt-10">
           <p className="pb-eyebrow mb-3 text-[var(--bright-green)]">Longevity Economy Playbook</p>
           <h1 className="pb-display mb-4 text-5xl text-[var(--linen)]">People</h1>
-          <p className="max-w-xl text-base text-[var(--horizon)]">Meet the steering committee and shapers driving the longevity economy.</p>
+          <p className="max-w-xl text-base text-[var(--horizon)]">Meet the global team shaping a more inclusive longevity economy.</p>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-8">
@@ -91,7 +91,7 @@ export function CurrentPeopleMobile() {
                 Steering Committee <span className="pb-count">3</span>
               </button>
               <button type="button" role="tab" aria-pressed={activeSubTab === "shapers"} onClick={() => setActiveSubTab("shapers")}>
-                Shapers Directory <span className="pb-count">25</span>
+                Shapers Taskforce <span className="pb-count">25</span>
               </button>
             </div>
             <div className="relative w-full sm:w-72">

@@ -6,8 +6,8 @@ import LoadingState from "@/components/LoadingState";
 import ErrorState from "@/components/ErrorState";
 
 const SUB_TAB_IDS = [
+  { id: "shapers", label: "Shapers Taskforce" },
   { id: "steering", label: "Steering Committee" },
-  { id: "shapers", label: "Shapers Directory" },
 ] as const;
 
 function matchesType(type: string, subTab: string): boolean {
@@ -17,7 +17,7 @@ function matchesType(type: string, subTab: string): boolean {
   return true;
 }
 
-export default function PeoplePage({ initialTab = "steering" }: { initialTab?: "steering" | "shapers" }) {
+export default function PeoplePage({ initialTab = "shapers" }: { initialTab?: "steering" | "shapers" }) {
   const [activeSubTab, setActiveSubTab] = useState(initialTab);
   const [search, setSearch] = useState("");
   const { data, loading, error } = useGoogleSheetData(PEOPLE_GID);
@@ -99,7 +99,7 @@ export default function PeoplePage({ initialTab = "steering" }: { initialTab?: "
             <p className="text-base font-extrabold">
               {search
                 ? "No results found for your search."
-                : `No ${activeSubTab === "steering" ? "Steering Committee" : "Shapers Directory"} members found.`}
+                : `No ${activeSubTab === "steering" ? "Steering Committee" : "Shapers Taskforce"} members found.`}
             </p>
             {search && (
               <button onClick={() => setSearch("")} className="pb-link mt-3" data-testid="button-clear-search">

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { User, Linkedin } from "lucide-react";
 
 interface PersonCardProps {
@@ -11,25 +12,27 @@ interface PersonCardProps {
 }
 
 export default function PersonCard({ name, country, linkedin, image }: PersonCardProps) {
+  const [failedImage, setFailedImage] = useState<string | null>(null);
   const initials = name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
 
   return (
     <div
-      className="pb-card pb-card-hover overflow-hidden flex flex-col items-center py-7 px-5 gap-3"
+      className="pb-card pb-card-hover pb-person-card overflow-hidden flex flex-col items-center py-7 px-5 gap-3"
       data-testid={`card-person-${name.replace(/\s+/g, "-").toLowerCase()}`}
     >
-      {image ? (
+      {image && failedImage !== image ? (
         <img
           src={image}
           alt={name}
-          className="rounded-full object-cover flex-shrink-0"
-          style={{ width: 80, height: 80, border: "3px solid var(--horizon)" }}
-          onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+          className="pb-person-avatar rounded-full object-cover flex-shrink-0"
+          style={{ border: "3px solid var(--horizon)" }}
+          onError={() => setFailedImage(image)}
         />
       ) : (
         <div
-          className="rounded-full flex items-center justify-center flex-shrink-0 font-extrabold text-xl"
-          style={{ width: 80, height: 80, background: "var(--gradient-blue)", color: "var(--linen)" }}
+          className="pb-person-avatar rounded-full flex items-center justify-center flex-shrink-0 font-extrabold text-xl"
+          style={{ background: "var(--gradient-blue)", color: "var(--linen)" }}
+          data-testid={`avatar-initials-${name.replace(/\s+/g, "-").toLowerCase()}`}
         >
           {initials || <User className="w-6 h-6" />}
         </div>
