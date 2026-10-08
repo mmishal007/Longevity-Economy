@@ -14,6 +14,20 @@ export type PosterFields = {
 export const POSTER_FIELD_MAX_LENGTH = { title: 120, country: 100, quote: 280 } as const;
 export const DEFAULT_POSTER_QUOTE =
   "Longer lives are a shared reality, but not yet a shared opportunity.";
+export const POSTER_REPORT_QUOTES = [
+  {
+    text: "Longer lives are becoming a shared reality but not yet a shared opportunity.",
+    source: "2026 Playbook · p. 4",
+  },
+  {
+    text: "Longevity is not simply about ageing. It is about what it means to live a longer life.",
+    source: "2026 Playbook · p. 3",
+  },
+  {
+    text: "The longevity economy is already taking shape in communities, often before it is named as such.",
+    source: "2026 Playbook · p. 5",
+  },
+] as const;
 
 export type PosterStatus = "loading" | "ready" | "error";
 export type PosterAction = "share" | "copy" | null;

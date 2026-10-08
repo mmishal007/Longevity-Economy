@@ -78,14 +78,14 @@ export function wrapPosterText(ctx: Pick<Context, "measureText">, text: string, 
 }
 
 function text(ctx: Context, value: string, x: number, y: number, width: number, height: number,
-  size: number, color: string, weight = 700, align: CanvasTextAlign = "left", minSize = 14) {
+  size: number, color: string, weight = 700, align: CanvasTextAlign = "left", minSize = 14, preferredLines = Infinity) {
   ctx.save();
   let currentSize = size;
   let lines: string[] = [];
   while (currentSize >= minSize) {
     ctx.font = `${weight} ${currentSize}px Archivo, Arial, sans-serif`;
     lines = wrapPosterText(ctx, value, width);
-    if (lines.length * currentSize * 1.2 <= height) break;
+    if (lines.length * currentSize * 1.2 <= height && lines.length <= preferredLines) break;
     currentSize -= 1;
   }
   ctx.font = `${weight} ${Math.max(currentSize, minSize)}px Archivo, Arial, sans-serif`;
@@ -107,6 +107,7 @@ function text(ctx: Context, value: string, x: number, y: number, width: number, 
     align === "center" ? x + width / 2 : align === "right" ? x + width : x,
     y + index * lineHeight));
   ctx.restore();
+  return Math.min(height, lines.length * lineHeight);
 }
 
 function rounded(ctx: Context, x: number, y: number, w: number, h: number, radius: number, color: string) {
@@ -141,9 +142,23 @@ function brand(ctx: Context, data: Content, x: number, y: number, ink: string, w
   text(ctx, "LONGEVITY ECONOMY\nSHAPERS TASKFORCE", x + 78, y + 3, width - 78, 60, 23, ink, 700);
 }
 
-function details(ctx: Context, data: Content, x: number, y: number, w: number, color: string, align: CanvasTextAlign = "left") {
+export function profileDetailsY(nameY: number, renderedNameHeight: number): number {
+  return nameY + renderedNameHeight + 12;
+}
+
+function identityBlock(
+  ctx: Context, data: Content, zones: PosterSafeZones,
+  size: number, nameColor: string, detailColor: string, align: CanvasTextAlign = "left",
+) {
+  const inset = align === "center" ? 20 : 0;
+  const x = zones.name.x + inset;
+  const width = zones.name.width - inset * 2;
+  const nameHeight = text(ctx, data.identity.fullName, x, zones.name.y, width, zones.name.height,
+    size, nameColor, 800, align, 28, 1);
+  const detailY = profileDetailsY(zones.name.y, nameHeight);
+  const detailHeight = Math.min(118, zones.details.y + zones.details.height - detailY);
   const detail = [data.fields.title.trim(), data.fields.country.trim()].filter(Boolean).join("  ·  ");
-  if (detail) text(ctx, detail, x, y, w, 118, 35, color, 500, align);
+  if (detail && detailHeight > 0) text(ctx, detail, x, detailY, width, detailHeight, 35, detailColor, 500, align);
 }
 
 function orbit(ctx: Context, data: Content) {
@@ -157,9 +172,7 @@ function orbit(ctx: Context, data: Content) {
   }
   brand(ctx, data, 64, 58, BRAND.horizon);
   portrait(ctx, data, zones.portrait.x, zones.portrait.y, zones.portrait.width, zones.portrait.height, 190, BRAND.green, BRAND.navy);
-  text(ctx, data.identity.fullName, zones.name.x + 20, zones.name.y, zones.name.width - 40, zones.name.height,
-    66, "#FFFFFF", 800, "center", 28);
-  details(ctx, data, zones.details.x, zones.details.y, zones.details.width, BRAND.horizon, "center");
+  identityBlock(ctx, data, zones, 66, "#FFFFFF", BRAND.horizon, "center");
   rounded(ctx, zones.quote.x, zones.quote.y, zones.quote.width, zones.quote.height, 30, "rgba(255,255,255,.10)");
   text(ctx, data.fields.quote.trim(), zones.quote.x + 42, zones.quote.y + 30, zones.quote.width - 84, zones.quote.height - 60, 39, "#FFFFFF", 500, "center");
 }
@@ -171,9 +184,7 @@ function editorial(ctx: Context, data: Content) {
   brand(ctx, data, 60, 58, BRAND.navy, 670);
   text(ctx, "LONGER LIVES.\nSHARED OPPORTUNITY.", 60, 170, 530, 188, 55, BRAND.blue, 800);
   portrait(ctx, data, zones.portrait.x, zones.portrait.y, zones.portrait.width, zones.portrait.height, 34, BRAND.horizon, BRAND.navy);
-  text(ctx, data.identity.fullName, zones.name.x + 16, zones.name.y, zones.name.width - 32, zones.name.height,
-    60, BRAND.navy, 800, "left", 28);
-  details(ctx, data, zones.details.x, zones.details.y, zones.details.width, BRAND.forest);
+  identityBlock(ctx, data, zones, 60, BRAND.navy, BRAND.forest);
   ctx.fillStyle = BRAND.green; ctx.fillRect(60, 895, 100, 9);
   text(ctx, data.fields.quote.trim(), zones.quote.x, zones.quote.y, zones.quote.width, zones.quote.height, 40, BRAND.navy, 500);
 }
@@ -188,9 +199,7 @@ function ripple(ctx: Context, data: Content) {
   }
   brand(ctx, data, 64, 58, "#FFFFFF");
   portrait(ctx, data, zones.portrait.x, zones.portrait.y, zones.portrait.width, zones.portrait.height, 48, BRAND.linen, BRAND.blue);
-  text(ctx, data.identity.fullName, zones.name.x, zones.name.y, zones.name.width, zones.name.height,
-    58, "#FFFFFF", 800, "left", 28);
-  details(ctx, data, zones.details.x, zones.details.y, zones.details.width, "#FFFFFF");
+  identityBlock(ctx, data, zones, 58, "#FFFFFF", "#FFFFFF");
   rounded(ctx, zones.quote.x, zones.quote.y, zones.quote.width, zones.quote.height, 46, BRAND.linen);
   text(ctx, "A LONGEVITY ECONOMY FOR EVERY GENERATION", zones.quote.x + 42, zones.quote.y + 42, zones.quote.width - 84, 70, 26, BRAND.forest, 800);
   text(ctx, data.fields.quote.trim(), zones.quote.x + 42, zones.quote.y + 145, zones.quote.width - 84, zones.quote.height - 190, 45, BRAND.navy, 500);
@@ -204,9 +213,7 @@ function statement(ctx: Context, data: Content) {
   text(ctx, data.fields.quote.trim() || "Longer lives.\nShared opportunity.", zones.quote.x, zones.quote.y,
     zones.quote.width, zones.quote.height, 78, BRAND.linen, 800);
   portrait(ctx, data, zones.portrait.x, zones.portrait.y, zones.portrait.width, zones.portrait.height, 110, BRAND.horizon, BRAND.navy);
-  text(ctx, data.identity.fullName, zones.name.x, zones.name.y, zones.name.width, zones.name.height,
-    52, BRAND.navy, 800, "left", 28);
-  details(ctx, data, zones.details.x, zones.details.y, zones.details.width, BRAND.navy);
+  identityBlock(ctx, data, zones, 52, BRAND.navy, BRAND.navy);
 }
 
 export async function renderPosterPng(options: {

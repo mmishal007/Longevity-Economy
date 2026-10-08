@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getPosterIdentity, initialsForName, MAX_REPLACEMENT_PHOTO_BYTES, validateReplacementPhoto } from "./model";
 import { resolveProfilePhoto } from "./images";
 import { downloadPoster, isPosterReady, posterFilename, sharePoster } from "./actions";
-import { POSTER_HEIGHT, POSTER_WIDTH, wrapPosterText } from "./render";
+import { POSTER_HEIGHT, POSTER_WIDTH, POSTER_SAFE_ZONES, posterSafeZonesAreSeparated, profileDetailsY, wrapPosterText } from "./render";
+import { POSTER_FIELD_MAX_LENGTH, POSTER_REPORT_QUOTES } from "./types";
 
 const pngSignature = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const png = new Blob([pngSignature], { type: "image/png" });
@@ -45,6 +46,16 @@ describe("eligibility and account identity", () => {
   });
 });
 
+describe("playbook quote suggestions", () => {
+  it("offers three concise report excerpts with source pages, within the poster limit", () => {
+    expect(POSTER_REPORT_QUOTES).toHaveLength(3);
+    for (const { text, source } of POSTER_REPORT_QUOTES) {
+      expect(text.length).toBeLessThanOrEqual(POSTER_FIELD_MAX_LENGTH.quote);
+      expect(source).toMatch(/2026 Playbook · p\. [345]/);
+    }
+  });
+});
+
 describe("local photo validation", () => {
   it.each([
     ["image/png", pngSignature],
@@ -68,6 +79,16 @@ describe("local photo validation", () => {
 });
 
 describe("poster output and text fitting", () => {
+  it.each(Object.entries(POSTER_SAFE_ZONES))("keeps %s portraits and every text region separated and within the PNG", (_design, zones) => {
+    expect(posterSafeZonesAreSeparated(zones)).toBe(true);
+  });
+  it.each(Object.entries(POSTER_SAFE_ZONES))("puts %s title and country directly after the actual name height", (_design, zones) => {
+    for (const nameHeight of [33.6, 62.4, zones.name.height]) {
+      const detailsTop = profileDetailsY(zones.name.y, nameHeight);
+      expect(detailsTop - (zones.name.y + nameHeight)).toBeCloseTo(12);
+      expect(detailsTop + 118).toBeLessThanOrEqual(zones.details.y + zones.details.height);
+    }
+  });
   it("uses the requested PNG dimensions", () => {
     expect([POSTER_WIDTH, POSTER_HEIGHT]).toEqual([1080, 1350]);
   });

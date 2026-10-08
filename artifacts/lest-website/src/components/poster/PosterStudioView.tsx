@@ -13,6 +13,7 @@ import {
 import {
   POSTER_DESIGNS,
   POSTER_FIELD_MAX_LENGTH,
+  POSTER_REPORT_QUOTES,
   type PosterStudioViewProps,
 } from "@/lib/poster/types";
 import "./poster-studio.css";
@@ -163,18 +164,34 @@ export default function PosterStudioView({
                 />
                 <span className="poster-field__count">{fields.country.length}/{POSTER_FIELD_MAX_LENGTH.country}</span>
               </label>
-              <label className="poster-field poster-field--quote">
-                <span className="poster-field__label">Longevity quote</span>
+              <div className="poster-field poster-field--quote">
+                <label className="poster-field__label" htmlFor="poster-longevity-quote">What's your longevity quote?</label>
+                <div className="poster-quote-options" role="group" aria-label="Choose a quote from the playbook">
+                  {POSTER_REPORT_QUOTES.map((option) => (
+                    <button
+                      key={option.text}
+                      type="button"
+                      className={`poster-quote-option${fields.quote === option.text ? " poster-quote-option--selected" : ""}`}
+                      aria-pressed={fields.quote === option.text}
+                      onClick={() => onFieldChange("quote", option.text)}
+                    >
+                      <span className="poster-quote-option__text">{option.text}</span>
+                      <span className="poster-quote-option__source">{option.source}</span>
+                    </button>
+                  ))}
+                </div>
+                <p className="poster-quote-help" id="poster-quote-help">Choose a playbook line or write your own.</p>
                 <textarea
+                  id="poster-longevity-quote"
                   value={fields.quote}
                   maxLength={POSTER_FIELD_MAX_LENGTH.quote}
                   onChange={(event) => onFieldChange("quote", event.currentTarget.value)}
                   placeholder="A thought you want others to carry with them"
                   rows={3}
-                  aria-label="Longevity quote"
+                  aria-describedby="poster-quote-help"
                 />
                 <span className="poster-field__count">{fields.quote.length}/{POSTER_FIELD_MAX_LENGTH.quote}</span>
-              </label>
+              </div>
             </div>
           </section>
 

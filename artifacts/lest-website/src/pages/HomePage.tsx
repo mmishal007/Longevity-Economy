@@ -90,9 +90,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
   };
 
   return (
-    <div className="pb-home animate-fade-in">
+    <div className="pb-home">
+      <GlobeBackground />
       <section className="pb-gradient-hero pb-globe-hero">
-        <GlobeBackground />
         <div className="relative z-10 max-w-5xl mx-auto px-4 pt-14 pb-14 sm:pt-20 sm:pb-24 min-h-[65dvh] flex flex-col justify-center gap-8 sm:gap-10">
           <div className="flex flex-col items-center text-center sm:items-start sm:text-left gap-3">
             <div className="pb-eyebrow pb-team-badge" style={{ color: "var(--home-accent)" }}>

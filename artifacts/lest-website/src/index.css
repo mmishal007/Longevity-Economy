@@ -311,6 +311,15 @@
     .pb-people-page .pb-seg button { padding-inline: .9rem; }
   }
   @media (max-width: 639px) {
+    .pb-my-space-hero-content { text-align: center; padding-top: 3.75rem; }
+    .pb-my-space-hero-content > p { margin-inline: auto; }
+    .pb-my-space-hero-content .pb-eyebrow { font-size: .64rem; }
+    .animate-fade-in > .pb-gradient-hero > .max-w-5xl {
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: .65rem;
+    }
+    .animate-fade-in > .pb-gradient-hero > .max-w-5xl > p { margin-inline: auto; }
+    .animate-fade-in > .pb-gradient-hero > .max-w-5xl > .pb-eyebrow,
+    .animate-fade-in > .pb-gradient-hero > .max-w-5xl > h2 { margin-bottom: 0; }
     .pb-people-page-header .max-w-5xl { padding-top: 3.75rem; padding-bottom: 2rem; gap: .65rem; }
     .pb-people-page-header .pb-eyebrow { font-size: .64rem; margin-bottom: 0; }
     .pb-people-page-header h2 { font-size: clamp(3rem, 15vw, 4rem); margin-bottom: 0; }
@@ -386,6 +395,9 @@
    }
    @media (min-width: 640px) { .pb-population-grid { grid-template-columns: repeat(14, minmax(0, 1fr)); } }
   .pb-globe-hero::before { display: none; }
+  .pb-home { position: relative; isolation: isolate; }
+  .pb-home .pb-globe-hero { background: transparent; }
+  .pb-home > .pb-globe-background { position: fixed; z-index: -1; inset: 0; height: 100dvh; }
   .pb-globe-background { position: absolute; inset: 0; pointer-events: none; }
   .pb-globe-background video { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .pb-globe-overlay {
@@ -437,6 +449,7 @@
   :root:not(.dark) .pb-home .pb-gradient-hero {
     background: radial-gradient(ellipse at 95% 15%, rgba(151,130,255,.12), transparent 50%), linear-gradient(135deg, #E3F1F8, #E7F2ED 65%, #EEEAF8);
   }
+  :root:not(.dark) .pb-home .pb-globe-hero { background: transparent; }
   :root:not(.dark) .pb-home .pb-globe-overlay {
     background: linear-gradient(100deg, rgba(232,246,250,.84), rgba(222,241,248,.66) 50%, rgba(230,240,251,.42)), linear-gradient(0deg, rgba(221,244,234,.24), rgba(239,234,252,.13));
   }
