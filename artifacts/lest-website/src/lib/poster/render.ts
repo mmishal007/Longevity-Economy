@@ -110,6 +110,22 @@ function text(ctx: Context, value: string, x: number, y: number, width: number, 
   return Math.min(height, lines.length * lineHeight);
 }
 
+/** Draws an Archivo opening quotation mark by its measured ink bounds; returns its box. */
+function quoteMark(ctx: Context, x: number, y: number, size: number, color: string, anchor: "left" | "right" | "center" = "left") {
+  ctx.save();
+  ctx.font = `800 ${size}px Archivo, Arial, sans-serif`;
+  const m = ctx.measureText("\u201C");
+  const left = m.actualBoundingBoxLeft || 0;
+  const ink = (m.actualBoundingBoxRight || m.width) + left;
+  const ascent = m.actualBoundingBoxAscent || size * .72;
+  const height = ascent - (m.actualBoundingBoxDescent || size * .42);
+  const bx = anchor === "right" ? x - ink : anchor === "center" ? x - ink / 2 : x;
+  ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.fillText("\u201C", bx + left, y + ascent);
+  ctx.restore();
+  return { width: ink, height };
+}
+
 function rounded(ctx: Context, x: number, y: number, w: number, h: number, radius: number, color: string) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, radius);
@@ -174,7 +190,10 @@ function orbit(ctx: Context, data: Content) {
   portrait(ctx, data, zones.portrait.x, zones.portrait.y, zones.portrait.width, zones.portrait.height, 190, BRAND.green, BRAND.navy);
   identityBlock(ctx, data, zones, 66, "#FFFFFF", BRAND.horizon, "center");
   rounded(ctx, zones.quote.x, zones.quote.y, zones.quote.width, zones.quote.height, 30, "rgba(255,255,255,.10)");
-  text(ctx, data.fields.quote.trim(), zones.quote.x + 42, zones.quote.y + 30, zones.quote.width - 84, zones.quote.height - 60, 39, "#FFFFFF", 500, "center");
+  ctx.beginPath(); ctx.arc(540, zones.quote.y, 36, 0, Math.PI * 2); ctx.fillStyle = BRAND.green; ctx.fill();
+  ctx.lineWidth = 6; ctx.strokeStyle = "#0F2A5E"; ctx.stroke();
+  quoteMark(ctx, 540, zones.quote.y - 12, 86, BRAND.navy, "center");
+  text(ctx, data.fields.quote.trim(), zones.quote.x + 42, zones.quote.y + 52, zones.quote.width - 84, zones.quote.height - 76, 39, "#FFFFFF", 500, "center");
 }
 
 function editorial(ctx: Context, data: Content) {
@@ -186,7 +205,8 @@ function editorial(ctx: Context, data: Content) {
   portrait(ctx, data, zones.portrait.x, zones.portrait.y, zones.portrait.width, zones.portrait.height, 34, BRAND.horizon, BRAND.navy);
   identityBlock(ctx, data, zones, 60, BRAND.navy, BRAND.forest);
   ctx.fillStyle = BRAND.green; ctx.fillRect(60, 895, 100, 9);
-  text(ctx, data.fields.quote.trim(), zones.quote.x, zones.quote.y, zones.quote.width, zones.quote.height, 40, BRAND.navy, 500);
+  quoteMark(ctx, zones.quote.x - 4, zones.quote.y + 2, 170, BRAND.green);
+  text(ctx, data.fields.quote.trim(), zones.quote.x, zones.quote.y + 86, zones.quote.width, zones.quote.height - 86, 40, BRAND.navy, 500);
 }
 
 function ripple(ctx: Context, data: Content) {
@@ -201,7 +221,8 @@ function ripple(ctx: Context, data: Content) {
   portrait(ctx, data, zones.portrait.x, zones.portrait.y, zones.portrait.width, zones.portrait.height, 48, BRAND.linen, BRAND.blue);
   identityBlock(ctx, data, zones, 58, "#FFFFFF", "#FFFFFF");
   rounded(ctx, zones.quote.x, zones.quote.y, zones.quote.width, zones.quote.height, 46, BRAND.linen);
-  text(ctx, "A LONGEVITY ECONOMY FOR EVERY GENERATION", zones.quote.x + 42, zones.quote.y + 42, zones.quote.width - 84, 70, 26, BRAND.forest, 800);
+  text(ctx, "A LONGEVITY ECONOMY FOR EVERY GENERATION", zones.quote.x + 42, zones.quote.y + 42, zones.quote.width - 250, 70, 26, BRAND.forest, 800);
+  quoteMark(ctx, zones.quote.x + zones.quote.width - 42, zones.quote.y + 40, 160, BRAND.green, "right");
   text(ctx, data.fields.quote.trim(), zones.quote.x + 42, zones.quote.y + 145, zones.quote.width - 84, zones.quote.height - 190, 45, BRAND.navy, 500);
 }
 
@@ -210,8 +231,9 @@ function statement(ctx: Context, data: Content) {
   ctx.fillStyle = BRAND.green; ctx.fillRect(0, 0, 1080, 1350);
   brand(ctx, data, 64, 58, BRAND.navy);
   ctx.fillStyle = BRAND.navy; ctx.fillRect(0, 182, 1080, 730);
-  text(ctx, data.fields.quote.trim() || "Longer lives.\nShared opportunity.", zones.quote.x, zones.quote.y,
-    zones.quote.width, zones.quote.height, 78, BRAND.linen, 800);
+  quoteMark(ctx, zones.quote.x, 210, 190, BRAND.green);
+  text(ctx, data.fields.quote.trim() || "Longer lives.\nShared opportunity.", zones.quote.x, zones.quote.y + 70,
+    zones.quote.width, zones.quote.height - 70, 78, BRAND.linen, 800);
   portrait(ctx, data, zones.portrait.x, zones.portrait.y, zones.portrait.width, zones.portrait.height, 110, BRAND.horizon, BRAND.navy);
   identityBlock(ctx, data, zones, 52, BRAND.navy, BRAND.navy);
 }

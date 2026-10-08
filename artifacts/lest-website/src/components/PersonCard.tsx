@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { User, Linkedin } from "lucide-react";
+import { peoplePhotoUrl } from "@/lib/people";
 
 interface PersonCardProps {
   name: string;
@@ -15,6 +16,7 @@ interface PersonCardProps {
 
 export default function PersonCard({ name, title, organization, country, bio, hub = "", tag = "", linkedin, image }: PersonCardProps) {
   const [failedImage, setFailedImage] = useState<string | null>(null);
+  const photoUrl = peoplePhotoUrl(image);
   const initials = name.split(/\s+/).filter(Boolean).map((n) => n[0]).join("").slice(0, 2).toUpperCase();
   const slug = name.replace(/\s+/g, "-").toLowerCase();
   const clean = (v: string, ...junk: string[]) => {
@@ -31,8 +33,8 @@ export default function PersonCard({ name, title, organization, country, bio, hu
 
   return (
     <article className="ppl-card" data-testid={`card-person-${slug}`}>
-      {image && failedImage !== image ? (
-        <img src={image} alt={name} className="ppl-avatar" loading="lazy" onError={() => setFailedImage(image)} />
+      {photoUrl && failedImage !== photoUrl ? (
+        <img src={photoUrl} alt={name} className="ppl-avatar" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailedImage(photoUrl)} />
       ) : (
         <div
           className="ppl-avatar"

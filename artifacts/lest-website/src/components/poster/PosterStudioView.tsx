@@ -13,10 +13,10 @@ import {
 import {
   POSTER_DESIGNS,
   POSTER_FIELD_MAX_LENGTH,
-  POSTER_REPORT_QUOTES,
   type PosterStudioViewProps,
 } from "@/lib/poster/types";
 import "./poster-studio.css";
+import { nextPlaybookQuote } from "@/lib/poster/quotes";
 
 function InitialAvatar({ initials }: { initials: string }) {
   return <span className="poster-avatar-fallback" aria-hidden="true">{initials || "LE"}</span>;
@@ -153,44 +153,40 @@ export default function PosterStudioView({
                 <span className="poster-field__count">{fields.title.length}/{POSTER_FIELD_MAX_LENGTH.title}</span>
               </label>
               <label className="poster-field poster-field--country">
-                <span className="poster-field__label">Country</span>
+                <span className="poster-field__label">City &amp; Country</span>
                 <input
                   type="text"
                   value={fields.country}
                   maxLength={POSTER_FIELD_MAX_LENGTH.country}
                   onChange={(event) => onFieldChange("country", event.currentTarget.value)}
-                  placeholder="Where you call home"
-                  aria-label="Country"
+                  placeholder="Where you call home (eg. Madrid, Spain)"
+                  aria-label="City &amp; Country"
                 />
                 <span className="poster-field__count">{fields.country.length}/{POSTER_FIELD_MAX_LENGTH.country}</span>
               </label>
               <div className="poster-field poster-field--quote">
                 <label className="poster-field__label" htmlFor="poster-longevity-quote">What's your longevity quote?</label>
-                <div className="poster-quote-options" role="group" aria-label="Choose a quote from the playbook">
-                  {POSTER_REPORT_QUOTES.map((option) => (
-                    <button
-                      key={option.text}
-                      type="button"
-                      className={`poster-quote-option${fields.quote === option.text ? " poster-quote-option--selected" : ""}`}
-                      aria-pressed={fields.quote === option.text}
-                      onClick={() => onFieldChange("quote", option.text)}
-                    >
-                      <span className="poster-quote-option__text">{option.text}</span>
-                      <span className="poster-quote-option__source">{option.source}</span>
-                    </button>
-                  ))}
+                <div className="poster-quote-input">
+                  <textarea
+                    id="poster-longevity-quote"
+                    value={fields.quote}
+                    maxLength={POSTER_FIELD_MAX_LENGTH.quote}
+                    onChange={(event) => onFieldChange("quote", event.currentTarget.value)}
+                    placeholder="A thought you want others to carry with them"
+                    rows={3}
+                    aria-describedby="poster-quote-help"
+                  />
+                  <span className="poster-field__count">{fields.quote.length}/{POSTER_FIELD_MAX_LENGTH.quote}</span>
                 </div>
-                <p className="poster-quote-help" id="poster-quote-help">Choose a playbook line or write your own.</p>
-                <textarea
-                  id="poster-longevity-quote"
-                  value={fields.quote}
-                  maxLength={POSTER_FIELD_MAX_LENGTH.quote}
-                  onChange={(event) => onFieldChange("quote", event.currentTarget.value)}
-                  placeholder="A thought you want others to carry with them"
-                  rows={3}
-                  aria-describedby="poster-quote-help"
-                />
-                <span className="poster-field__count">{fields.quote.length}/{POSTER_FIELD_MAX_LENGTH.quote}</span>
+                <button
+                  type="button"
+                  className="poster-button poster-button--quiet poster-inspire-button"
+                  data-testid="button-inspire-quote"
+                  onClick={() => onFieldChange("quote", nextPlaybookQuote(fields.quote))}
+                >
+                  <Sparkles size={16} aria-hidden="true" /> Inspire me
+                </button>
+                <p className="poster-quote-help" id="poster-quote-help">Get a quote from the playbook, then edit it—or write your own.</p>
               </div>
             </div>
           </section>

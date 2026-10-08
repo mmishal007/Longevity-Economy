@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareShapers, isCoreCollaborator } from "./people";
+import { compareShapers, isCoreCollaborator, peoplePhotoUrl } from "./people";
 
 describe("Shapers directory priority", () => {
   it("recognises the sheet's core collaborator tag despite case and spacing", () => {
@@ -24,5 +24,18 @@ describe("Shapers directory priority", () => {
   it("uses alphabetical ordering when priority is equal or absent", () => {
     expect(compareShapers({ name: "Aisha" }, { name: "Zara" })).toBeLessThan(0);
     expect(compareShapers({ name: "Zara", tag: "Core Collaborator" }, { name: "Aisha", tag: "Core Collaborator" })).toBeGreaterThan(0);
+  });
+});
+
+describe("People sheet photos", () => {
+  it("keeps public photo URLs intact while removing surrounding whitespace", () => {
+    const url = "https://images.example.test/photo.jpg?size=256&version=2";
+    expect(peoplePhotoUrl(` ${url}\n`)).toBe(url);
+  });
+
+  it("uses initials for missing, placeholder or unsupported photo links", () => {
+    for (const value of ["", "Photo URL", "none", "javascript:alert(1)", "/photo.jpg"]) {
+      expect(peoplePhotoUrl(value)).toBe("");
+    }
   });
 });
