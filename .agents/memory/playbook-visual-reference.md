@@ -27,13 +27,13 @@ Retain a modern glass effect alongside the gradients and globe.
 
 **How to apply:** Use frosted translucent surfaces and subtle reflective borders; do not remove glass styling simply to match the PDF's solid swatches.
 
-Use white page backgrounds and light toolbar styling in light mode, with light-colored home-page blocks rather than dark blocks on a light page.
+Keep the app dark-only; do not add a light-mode toggle.
 
-**Why:** The user explicitly requested light color blocks on the home page, a white light-mode background, and a light-mode toolbar design.
+**Why:** The user later asked to remove light mode and keep the app dark-only, replacing the earlier request for light/dark switching.
 
-**How to apply:** Use pastel versions of the playbook palette for home-page feature panels while preserving the globe and glass effect. Keep deeper navy and green treatments for dark mode.
+**How to apply:** Keep dark colors active across all routes and remove controls that switch to light mode.
 
-Use https://globalshapersdubai.com/dubai-it as a design reference for the People tab where relevant: simple, easy navigation with both light and dark themes.
+Use https://globalshapersdubai.com/dubai-it as a design reference for the People tab where relevant: simple, easy navigation.
 
 **Why:** The user specifically requested this reference for the People tab after asking for a simpler, more modern directory.
 

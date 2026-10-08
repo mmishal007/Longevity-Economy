@@ -1,19 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#0B1425" />
     <script>
-      // Apply the saved choice before the first paint.
+      // Keep all routes in dark mode before first paint.
+      document.documentElement.classList.add("dark");
+      document.documentElement.style.colorScheme = "dark";
       try {
-        const savedMode = localStorage.getItem("lest-color-mode-choice");
-        document.documentElement.classList.toggle("dark", savedMode !== "light");
-      } catch {
-        document.documentElement.classList.add("dark");
-      }
-      document.documentElement.style.colorScheme = document.documentElement.classList.contains("dark") ? "dark" : "light";
-      document.querySelector('meta[name="theme-color"]').content = document.documentElement.classList.contains("dark") ? "#0B1425" : "#FFFFFF";
+        localStorage.removeItem("lest-color-mode-choice");
+      } catch {}
     </script>
     <title>Longevity Economy Shapers Taskforce</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

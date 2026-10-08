@@ -3,7 +3,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Home, Users, FolderOpen, Leaf, Info, CircleUserRound } from "lucide-react";
 import { Route, Switch, useLocation } from "wouter";
 import { useUser } from "@clerk/react";
-import ThemeToggle from "@/components/ThemeToggle";
 import HomePage from "@/pages/HomePage";
 import PeoplePage from "@/pages/PeoplePage";
 import ProjectsPage from "@/pages/ProjectsPage";
@@ -11,8 +10,6 @@ import AboutPage from "@/pages/AboutPage";
 import MySpacePage, { SignInPage, SignUpPage } from "@/pages/MySpacePage";
 
 const queryClient = new QueryClient();
-const THEME_PREFERENCE_KEY = "lest-color-mode-choice";
-
 const TABS = [
   { id: "home", label: "Home", icon: Home },
   { id: "people", label: "People", icon: Users },
@@ -31,9 +28,6 @@ function App() {
     ? "my-space"
     : TABS.find((tab) => location === `/${tab.id}`)?.id || "home";
   const [peopleTab, setPeopleTab] = useState<"steering" | "shapers">("shapers");
-  const [isDarkMode, setIsDarkMode] = useState(
-    () => document.documentElement.classList.contains("dark"),
-  );
   const isInnerPage = activeTab !== "home";
   const go = (t: string) => {
     hasExplicitlyNavigated.current = true;
@@ -49,22 +43,6 @@ function App() {
       setLocation("/my-space", { replace: true });
     }
   }, [isLoaded, isSignedIn, location, setLocation]);
-  const toggleTheme = () => setIsDarkMode((dark) => {
-    const nextMode = !dark;
-    try {
-      localStorage.setItem(THEME_PREFERENCE_KEY, nextMode ? "dark" : "light");
-    } catch {
-      // Theme switching still works when browser storage is unavailable.
-    }
-    return nextMode;
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", isDarkMode);
-    root.style.colorScheme = isDarkMode ? "dark" : "light";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDarkMode ? "#0B1425" : "#FFFFFF");
-  }, [isDarkMode]);
   const TITLES: Record<string, [string, string]> = {
     people: ["People", "Meet the global team shaping a more inclusive longevity economy."],
     projects: ["Projects", "Explore the projects shaping the future of longevity."],
@@ -73,12 +51,6 @@ function App() {
   };
   return (
     <QueryClientProvider client={queryClient}>
-      <div
-        className="sm:hidden fixed z-[110]"
-        style={{ top: "max(.5rem, env(safe-area-inset-top))", right: "max(.75rem, env(safe-area-inset-right))" }}
-      >
-        <ThemeToggle isDark={isDarkMode} onToggle={toggleTheme} testId="button-theme-toggle-mobile" />
-      </div>
       <div className="relative min-h-[100dvh] flex flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[200] focus:p-3 focus:bg-white">Skip to content</a>
         <header className="pb-gradient-nav hidden sm:block sticky top-0 z-50 w-full">
@@ -107,7 +79,6 @@ function App() {
                   </button>
                 );
               })}
-              <ThemeToggle isDark={isDarkMode} onToggle={toggleTheme} testId="button-theme-toggle-desktop" />
             </div>
           </nav>
         </header>
