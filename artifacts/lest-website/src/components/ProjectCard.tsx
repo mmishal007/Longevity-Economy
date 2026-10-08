@@ -1,7 +1,6 @@
 import { FolderOpen, ExternalLink, MapPin, Tag } from "lucide-react";
 
 interface ProjectCardProps {
-  id: string;
   title: string;
   description: string;
   impact: string;
@@ -25,7 +24,7 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-export default function ProjectCard({ id, title, description, impact, status, lead, category, link }: ProjectCardProps) {
+export default function ProjectCard({ title, description, impact, status, lead, category, link }: ProjectCardProps) {
   return (
     <div
       className="pb-card pb-card-hover overflow-hidden flex flex-col"
@@ -38,7 +37,6 @@ export default function ProjectCard({ id, title, description, impact, status, le
             <FolderOpen className="w-4 h-4" style={{ color: "var(--wef-blue)" }} />
           </div>
           <div className="min-w-0 flex-1">
-            {id && <p className="pb-eyebrow mb-1" style={{ color: "var(--content-accent)" }}>{id}</p>}
             <h3 className="font-extrabold text-base leading-snug" data-testid={`text-title-${title.replace(/\s+/g, "-").toLowerCase()}`}>
               {title}
             </h3>
@@ -49,7 +47,7 @@ export default function ProjectCard({ id, title, description, impact, status, le
           <p className="text-sm leading-relaxed" style={{ color: "var(--grey)" }}>{description}</p>
         )}
         {impact && (
-          <div className="rounded-xl p-3.5" style={{ background: "var(--green-surface)", color: "var(--green-text)" }} data-testid={`text-impact-${id || title.replace(/\s+/g, "-").toLowerCase()}`}>
+            <div className="rounded-xl p-3.5" style={{ background: "var(--green-surface)", color: "var(--green-text)" }} data-testid={`text-impact-${title.replace(/\s+/g, "-").toLowerCase()}`}>
             <p className="pb-eyebrow mb-2">Headline impact</p>
             <p className="text-sm leading-relaxed">{impact}</p>
           </div>

@@ -1,22 +1,52 @@
 import { SignIn, SignUp, useClerk, useUser, UserButton } from "@clerk/react";
-import { Link } from "wouter";
+import { type ReactNode } from "react";
+import { Link, useLocation } from "wouter";
 import { ArrowRight, CheckCircle2, LogOut, ShieldCheck } from "lucide-react";
 import LoadingState from "@/components/LoadingState";
+import PosterStudio from "@/components/poster/PosterStudio";
+import { getPosterIdentity } from "@/lib/poster/model";
 import { basePath } from "@/components/AuthProvider";
+
+const isEmbedded = window.self !== window.top;
+
+function AuthScreen({ children, mode }: { children: ReactNode; mode: "sign-in" | "sign-up" }) {
+  const [location] = useLocation();
+  const isCallback = location.includes("/sso-callback");
+  if (isEmbedded && !isCallback) {
+    return (
+      <section className="pb-card max-w-xl mx-auto p-6 sm:p-10 text-center">
+        <ShieldCheck className="w-10 h-10 mx-auto mb-4" style={{ color: "var(--content-accent)" }} />
+        <h3 className="pb-display text-3xl">Continue securely in your browser</h3>
+        <p className="text-sm leading-relaxed mt-4" style={{ color: "var(--grey)" }}>
+          Open this page outside the embedded preview to complete sign-in. You’ll return to My Space once you’re signed in.
+        </p>
+        <a href={`${window.location.origin}${basePath}/${mode}`} target="_blank" rel="noopener noreferrer" className="pb-btn pb-btn-primary justify-center mx-auto mt-6" data-testid="button-open-auth-browser">
+          Continue in browser <ArrowRight className="w-4 h-4" />
+        </a>
+      </section>
+    );
+  }
+  return (
+    <div className="flex flex-col items-center gap-4 py-2">
+      {isCallback && <LoadingState message="Completing sign-in..." />}
+      {children}
+    </div>
+  );
+}
 
 export function SignInPage() {
   return (
-    <div className="flex justify-center py-2">
-      <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} forceRedirectUrl={`${basePath}/my-space`} />
-    </div>
+    <AuthScreen mode="sign-in">
+      <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} forceRedirectUrl={`${basePath}/my-space`} oauthFlow="redirect" />
+    </AuthScreen>
   );
 }
 
 export function SignUpPage() {
   return (
-    <div className="flex justify-center py-2">
-      <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} forceRedirectUrl={`${basePath}/my-space`} />
-    </div>
+    <AuthScreen mode="sign-up">
+      <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} forceRedirectUrl={`${basePath}/my-space`} oauthFlow="redirect" />
+    </AuthScreen>
   );
 }
 
@@ -36,15 +66,20 @@ export default function MySpacePage() {
           Create an account or sign in to join the Longevity Economy community.
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-3 mt-7">
-          <Link href="/sign-up" className="pb-btn pb-btn-primary justify-center" data-testid="button-my-space-sign-up">Create an account <ArrowRight className="w-4 h-4" /></Link>
-          <Link href="/sign-in" className="pb-btn pb-btn-ghost justify-center" data-testid="button-my-space-sign-in">Sign in</Link>
+          <Link href="/sign-up" target={isEmbedded ? "_blank" : undefined} rel={isEmbedded ? "noopener noreferrer" : undefined} className="pb-btn pb-btn-primary justify-center" data-testid="button-my-space-sign-up">Create an account <ArrowRight className="w-4 h-4" /></Link>
+          <Link href="/sign-in" target={isEmbedded ? "_blank" : undefined} rel={isEmbedded ? "noopener noreferrer" : undefined} className="pb-btn pb-btn-ghost justify-center" data-testid="button-my-space-sign-in">Sign in</Link>
         </div>
       </section>
     );
   }
 
+  const identity = getPosterIdentity({
+    isSignedIn: true, fullName: user.fullName, firstName: user.firstName,
+    lastName: user.lastName, hasImage: user.hasImage, imageUrl: user.imageUrl,
+  });
   return (
-    <section className="pb-card max-w-xl mx-auto p-6 sm:p-10 text-center" data-testid="my-space-signed-in">
+    <div className="space-y-8">
+      <section className="pb-card max-w-xl mx-auto p-6 sm:p-10 text-center" data-testid="my-space-signed-in">
       <div className="flex justify-center mb-5"><UserButton /></div>
       <p className="pb-eyebrow mb-3" style={{ color: "var(--content-accent)" }}>Welcome to your space</p>
       <h3 className="pb-display text-3xl sm:text-4xl break-words" data-testid="user-name-display">{user.fullName || user.firstName || "Welcome"}</h3>
@@ -56,6 +91,8 @@ export default function MySpacePage() {
       <button type="button" onClick={() => signOut({ redirectUrl: basePath || "/" })} className="pb-btn pb-btn-ghost mx-auto mt-6" data-testid="button-sign-out">
         <LogOut className="w-4 h-4" /> Sign out
       </button>
-    </section>
+      </section>
+      {identity && <PosterStudio identity={identity} />}
+    </div>
   );
 }

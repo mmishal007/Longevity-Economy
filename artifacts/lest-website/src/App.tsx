@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Home, Users, FolderOpen, Leaf, Info, CircleUserRound } from "lucide-react";
 import { Route, Switch, useLocation } from "wouter";
@@ -24,6 +24,9 @@ const TABS = [
 function App() {
   const [location, setLocation] = useLocation();
   const { isLoaded, isSignedIn } = useUser();
+  const initialLocation = useRef(location);
+  const hasExplicitlyNavigated = useRef(false);
+  const initialHomeRedirectHandled = useRef(false);
   const activeTab = location.startsWith("/sign-in") || location.startsWith("/sign-up")
     ? "my-space"
     : TABS.find((tab) => location === `/${tab.id}`)?.id || "home";
@@ -33,13 +36,18 @@ function App() {
   );
   const isInnerPage = activeTab !== "home";
   const go = (t: string) => {
+    hasExplicitlyNavigated.current = true;
     const tab = t === "shapers" ? "people" : t;
     setLocation(tab === "home" ? "/" : `/${tab}`);
     setPeopleTab(t === "steering" ? "steering" : "shapers");
     window.scrollTo({ top: 0 });
   };
   useEffect(() => {
-    if (isLoaded && isSignedIn && location === "/") setLocation("/my-space", { replace: true });
+    if (!isLoaded || initialHomeRedirectHandled.current) return;
+    initialHomeRedirectHandled.current = true;
+    if (initialLocation.current === "/" && location === "/" && isSignedIn && !hasExplicitlyNavigated.current) {
+      setLocation("/my-space", { replace: true });
+    }
   }, [isLoaded, isSignedIn, location, setLocation]);
   const toggleTheme = () => setIsDarkMode((dark) => {
     const nextMode = !dark;

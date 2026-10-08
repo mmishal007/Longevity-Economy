@@ -1,0 +1,51 @@
+export const POSTER_DESIGNS = [
+  { id: "orbit", name: "Orbit", description: "Midnight blue with concentric rings." },
+  { id: "editorial", name: "Editorial", description: "Warm linen with a portrait panel." },
+  { id: "ripple", name: "Ripple", description: "Overlapping waves in blue and green." },
+  { id: "statement", name: "Statement", description: "A bold green colour-blocked layout." },
+] as const;
+
+export type PosterDesignId = (typeof POSTER_DESIGNS)[number]["id"];
+export type PosterFields = {
+  title: string;
+  country: string;
+  quote: string;
+};
+export const POSTER_FIELD_MAX_LENGTH = { title: 120, country: 100, quote: 280 } as const;
+export const DEFAULT_POSTER_QUOTE =
+  "Longer lives are a shared reality, but not yet a shared opportunity.";
+
+export type PosterStatus = "loading" | "ready" | "error";
+export type PosterAction = "share" | "copy" | null;
+
+export interface PosterIdentity {
+  fullName: string;
+  initials: string;
+  profileImageUrl: string | null;
+  nameUsesFallback: boolean;
+}
+
+export interface PosterStudioViewProps {
+  identity: PosterIdentity;
+  fields: PosterFields;
+  onFieldChange: (field: keyof PosterFields, value: string) => void;
+  selectedDesign: PosterDesignId;
+  onDesignChange: (design: PosterDesignId) => void;
+  previewUrl: string | null;
+  canExport: boolean;
+  status: PosterStatus;
+  statusMessage: string;
+  photoMode: "profile" | "replacement" | "initials";
+  photoPreviewUrl: string | null;
+  photoBusy: boolean;
+  photoMessage: string | null;
+  onSelectPhoto: (file: File) => void;
+  onRestorePhoto: () => void;
+  caption: string;
+  onCaptionChange: (value: string) => void;
+  action: PosterAction;
+  actionMessage: string | null;
+  onDownload: () => void;
+  onShare: () => void;
+  onCopyCaption: () => void;
+}

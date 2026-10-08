@@ -49,7 +49,7 @@ export default function PeoplePage({ initialTab = "shapers" }: { initialTab?: "s
       return true;
     })
     .map((row) => ({
-      name: row["full name"] || row["name"] || row["fullname"] || "",
+      name: (row["full name"] || row["name"] || row["fullname"] || "").trim(),
       title: row["title"] || row["position"] || "",
       organization: row["organization"] || row["org"] || row["company"] || "",
       type: row["type"] || row["category"] || "",
@@ -57,7 +57,13 @@ export default function PeoplePage({ initialTab = "shapers" }: { initialTab?: "s
       bio: row["bio"] || row["description"] || row["about"] || "",
       linkedin: row["linkedin"] || row["linkedin url"] || row["linkedin profile"] || "",
       image: row["photo url"] || row["image"] || row["photo"] || row["picture"] || row["image url"] || "",
-    }));
+    }))
+    .sort((a, b) =>
+      activeSubTab === "shapers"
+        ? a.name.localeCompare(b.name, "en", { sensitivity: "base" }) ||
+          a.name.localeCompare(b.name, "en")
+        : 0
+    );
 
   return (
     <div className="space-y-6 pb-people-page">

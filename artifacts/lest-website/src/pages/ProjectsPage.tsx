@@ -128,7 +128,16 @@ export default function ProjectsPage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((project, i) => (
-              <ProjectCard key={project.id || `${project.title}-${i}`} {...project} />
+              <ProjectCard
+                key={project.id || `${project.title}-${i}`}
+                title={project.title}
+                description={project.description}
+                impact={project.impact}
+                status={project.status}
+                lead={project.lead}
+                category={project.category}
+                link={project.link}
+              />
             ))}
           </div>
         )

@@ -75,7 +75,7 @@ export function RefinedPeopleMobile() {
         <div className="rpm-hero-inner mx-auto flex max-w-5xl flex-col items-center text-center">
           <p className="pb-eyebrow">Longevity Economy Playbook</p>
           <h1 className="pb-display rpm-title">People</h1>
-          <p className="rpm-intro">Meet the people shaping longer-lived societies.</p>
+          <p className="rpm-intro">Meet the global team shaping a more inclusive longevity economy.</p>
         </div>
       </header>
 
@@ -88,7 +88,7 @@ export function RefinedPeopleMobile() {
               aria-pressed={activeSubTab === "shapers"}
               onClick={() => setActiveSubTab("shapers")}
             >
-              Shapers Task Force <span className="pb-count">25</span>
+              Shapers Taskforce <span className="pb-count">25</span>
             </button>
             <button
               type="button"
@@ -113,7 +113,7 @@ export function RefinedPeopleMobile() {
           </div>
 
           <p className="rpm-results-meta" aria-live="polite">
-            {activeSubTab === "shapers" ? "Shapers Task Force" : "Steering Committee"}
+            {activeSubTab === "shapers" ? "Shapers Taskforce" : "Steering Committee"}
           </p>
 
           {visiblePeople.length > 0 ? (

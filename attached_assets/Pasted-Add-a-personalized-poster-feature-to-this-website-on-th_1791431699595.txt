@@ -1,0 +1,30 @@
+Add a personalized poster feature to this website on the My Space tab. First inspect the existing app’s routes, sign-in flow, profile data, dashboard, design system, and any existing image assets. Implement it using the project’s existing patterns and libraries; do not replace unrelated parts of the app.
+
+Place the feature in the signed-in person’s my space tab after the person has signed in. Reuse the app’s actual attendee data rather than asking users to re-enter it. Map these fields where available:
+- Full name
+- Profile photo
+
+Add these fields as free text just above the poster option to allow attendees to fill it up so that it appears on the poster. 
+- Title 
+- Country
+- ⁠Longevity Quote
+
+Poster creation:
+- Let the attendee choose from four distinct poster designs based on this website’s existing brand and supplied assets. Use real assets from the project where available. Do not invent or reuse another logos or branding.
+- Render a live preview as a high-resolution 1080 × 1350 PNG.
+- Include the person’s name, picture and other fields listed above in the layout. Make long names and labels fit gracefully.
+- Use the profile photo by default, cropped neatly into the design. If it is missing or cannot be loaded, show the attendee’s initials instead.
+- Let the attendee choose a replacement JPEG, PNG, or WebP photo (maximum 10 MB), preview it locally, and restore the profile photo. Use the replacement only to create the poster; do not upload it or save it to the user’s profile.
+- Show clear loading, ready, and error states. Do not enable download or share actions until the poster is ready.
+
+Sharing:
+- Provide a PNG download.
+- Provide a native share action where the browser supports sharing files; otherwise download the PNG and explain that it can be shared from the device.
+- Include an editable, suggested caption and a copy-to-clipboard button with a clear success or error message.
+
+Privacy, accessibility, and quality:
+- Keep poster rendering and replacement-photo handling client-side. Do not persist the generated poster or replacement photo unless this project already has an explicitly requested, secure storage flow.
+- Make the interface mobile-friendly and keyboard-accessible, with labeled controls, visible focus states, and announcements for loading and action results.
+- Follow the existing styling, API/data patterns, and analytics conventions. If analytics are already used, track design selection, download, and share method without recording photo data.
+- Add or update tests for eligibility, missing profile photos, photo validation and fallback, poster readiness, downloads, and share fallbacks.
+- Run the relevant typechecks and tests. Summarize what changed and any brand assets or attendee fields that were unavailable.
