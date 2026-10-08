@@ -309,7 +309,7 @@ export default function AboutPage() {
             <button key={stage.title} onClick={() => setActiveStage(index)} aria-pressed={activeStage === index}
               aria-label={`Stage ${index + 1}: ${stage.title}`} data-testid={`button-about-stage-${index + 1}`}
               className="pb-btn justify-center rounded-xl min-h-11"
-              style={{ background: activeStage === index ? "var(--gradient-blue)" : "var(--surface-control)", color: activeStage === index ? "#fff" : "var(--content-strong)", border: "1px solid var(--control-border)", padding: ".6rem" }}>
+              style={{ background: activeStage === index ? "var(--le-wef-navy)" : "var(--surface-control)", color: activeStage === index ? "#fff" : "var(--content-strong)", border: "1px solid var(--control-border)", padding: ".6rem" }}>
               {index + 1}
             </button>
           ))}

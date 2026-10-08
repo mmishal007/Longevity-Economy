@@ -1,46 +1,22 @@
 ---
 name: Playbook visual reference
-description: Visual authority and interpretation of the supplied Longevity Economy Playbook Design System PDF.
+description: Current brand authority and confirmed scope for the Longevity Economy website.
 ---
 
-Use the supplied Longevity Economy Playbook Design System PDF as the visual reference for the entire app, not just the home page.
+Use the supplied Longevity Economy Playbook Design System ZIP as the current visual authority for the site: flat Blue Horizon, white and mist surfaces, WEF Navy and Signal Blue accents, and Inter as the sanctioned substitute font.
 
-**Why:** The user requested that the entire app's look and feel match this PDF's color scheme and design system.
+**Why:** The user supplied the newer system and explicitly selected “Use the flat look sitewide; replace the globe and glass.” This supersedes the earlier dark-only, gradient, glass and globe requests.
 
-**How to apply:** Carry the reference consistently through every page and shared state while retaining the existing content and behavior. The PDF provides colors, shade ranges, and a bold sans-serif visual example rather than a complete component specification.
+**How to apply:** Carry the source palette and flat surfaces through every page and shared control without adding a theme toggle. The source materials are social/email examples rather than ready-made web components; adapt them to responsive, accessible website layouts while preserving content, navigation, live data, sign-in and poster autosave behavior.
 
-Use a modern gradient aesthetic within the playbook palette rather than treating its solid swatches as a ban on gradients.
+Use https://globalshapersdubai.com/dubai-it as a secondary People-tab reference for simple, easy navigation, not as a source of replacement branding.
 
-**Why:** The user explicitly requested a modern gradient aesthetic and gave permission to use gradients.
+**Why:** The user specifically requested that site's simplicity for the People directory.
 
-**How to apply:** Blend the reference colors in backgrounds, feature panels, and controls while preserving readable text contrast.
+**How to apply:** Keep directory layouts restrained and readable within the current Playbook brand system.
 
-Keep the original revolving globe animation within the gradient theme.
+Inspect rendered brand reference pages when interpreting swatches, not raw PDF text alone.
 
-**Why:** After the visual refresh, the user explicitly asked to bring back the revolving globe with the current theme.
+**Why:** Earlier extracted PDF labels overlapped or repeated and could associate colors with the wrong swatches.
 
-**How to apply:** Preserve the animation in future visual updates and blend it with the palette without sacrificing text readability.
-
-Retain a modern glass effect alongside the gradients and globe.
-
-**Why:** The user explicitly said they want the site to still have a nice modern glass effect.
-
-**How to apply:** Use frosted translucent surfaces and subtle reflective borders; do not remove glass styling simply to match the PDF's solid swatches.
-
-Keep the app dark-only; do not add a light-mode toggle.
-
-**Why:** The user later asked to remove light mode and keep the app dark-only, replacing the earlier request for light/dark switching.
-
-**How to apply:** Keep dark colors active across all routes and remove controls that switch to light mode.
-
-Use https://globalshapersdubai.com/dubai-it as a design reference for the People tab where relevant: simple, easy navigation.
-
-**Why:** The user specifically requested this reference for the People tab after asking for a simpler, more modern directory.
-
-**How to apply:** Borrow its restrained surfaces and clear controls for People while retaining the app-wide Playbook branding and real directory data. Do not restyle unrelated pages or import Dubai branding.
-
-Inspect rendered PDF pages when interpreting the reference. Raw text extraction includes overlapping or duplicated hex labels, so it can associate a color with the wrong swatch.
-
-**Why:** The uploaded PDF's text extraction repeated green and blue labels in conflicting positions; the rendered palette clarified the intended colors.
-
-**How to apply:** Use visual swatches and their positioned labels together rather than trusting the extracted text order.
+**How to apply:** Match visually positioned swatches and labels; use explicit tokens from the newer source package when available.

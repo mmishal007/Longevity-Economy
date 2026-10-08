@@ -40,8 +40,6 @@ const PRINCIPLES = [
   },
 ];
 
-const BLOCK_BACKGROUNDS = Array.from({ length: 6 }, (_, i) => `var(--home-block-${i + 1})`);
-
 interface PrinciplesScrollState {
   index: number;
   atStart: boolean;
@@ -205,8 +203,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             return (
               <article
                 key={i}
-                className="pb-principle-card pb-gradient-block rounded-2xl p-6 sm:p-8 flex flex-col gap-4 transition-transform duration-200 hover:-translate-y-1 shrink-0 w-[84%] md:w-[calc((100%-1rem)/2)] snap-start"
-                style={{ background: BLOCK_BACKGROUNDS[i], color: "var(--home-foreground)" }}
+                className="pb-principle-card pb-card rounded-2xl p-6 sm:p-8 flex flex-col gap-4 shrink-0 w-[84%] md:w-[calc((100%-1rem)/2)] snap-start"
+                style={{ color: "var(--home-foreground)" }}
                 data-testid={`card-principle-${i + 1}`}
                 aria-label={`Principle ${i + 1} of ${PRINCIPLES.length}`}
               >

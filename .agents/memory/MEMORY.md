@@ -1,4 +1,4 @@
-- [Playbook visual reference](playbook-visual-reference.md) — the supplied Longevity Economy Playbook PDF is the app-wide style authority; inspect rendered swatches, not raw text alone.
+- [Playbook visual reference](playbook-visual-reference.md) — the newer design-system ZIP is the style authority; user chose flat sitewide surfaces, replacing globe and glass.
 - [Taskforce terminology](taskforce-terminology.md) — “Taskforce” is one word; core collaborators come first in the Shapers directory.
 - [Embedded authentication](embedded-authentication.md) — use standalone browser redirects for social sign-in; session tests alone do not verify the provider handoff.
 - [Poster privacy](poster-privacy.md) — personalized My Space posters reuse account identity; replacement photos and generated posters stay on-device.
