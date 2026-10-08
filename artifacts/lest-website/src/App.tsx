@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Home, Users, FolderOpen, Leaf, Info, CircleUserRound } from "lucide-react";
+import { Home, Users, FolderOpen, Info, CircleUserRound } from "lucide-react";
 import { Route, Switch, useLocation } from "wouter";
 import { useUser } from "@clerk/react";
 import HomePage from "@/pages/HomePage";
@@ -56,10 +56,11 @@ function App() {
         <header className="pb-site-nav hidden sm:block sticky top-0 z-50 w-full">
           <nav className="max-w-5xl mx-auto px-4 flex items-center justify-between h-16" aria-label="Main navigation">
             <button onClick={() => go("home")} data-testid="button-logo" className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "var(--ground-white)" }}>
-                <Leaf className="w-4 h-4" strokeWidth={1.7} style={{ color: "var(--wef-blue)" }} />
-              </span>
-              <span className="hidden md:inline text-base font-extrabold" style={{ color: "var(--nav-text)", letterSpacing: "-0.02em" }}>Longevity Economy</span>
+              <img
+                src={`${import.meta.env.BASE_URL}longevity-economy-lockup.png`}
+                alt="Longevity Economy"
+                className="h-10 w-auto max-w-[11rem] object-contain"
+              />
             </button>
             <div className="flex items-center gap-1">
               {TABS.map((tab) => {
@@ -114,9 +115,13 @@ function App() {
           <div className="max-w-5xl mx-auto px-4 py-10 flex items-end justify-between gap-6">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <Leaf className="w-4 h-4" strokeWidth={1.7} style={{ color: "var(--wef-blue)" }} />
-                <span className="font-bold" style={{ color: "var(--le-ink)" }}>Longevity Economy Shapers Taskforce</span>
+                <img
+                  src={`${import.meta.env.BASE_URL}longevity-economy-lockup.png`}
+                  alt="Longevity Economy"
+                  className="h-10 w-auto max-w-[11rem] object-contain"
+                />
               </div>
+              <p className="text-xs font-semibold" style={{ color: "var(--le-graphite)" }}>Global Shapers Taskforce</p>
               <p className="text-sm">Shaping the future of longevity together</p>
             </div>
             <p className="text-xs">&copy; {new Date().getFullYear()} Longevity Economy Shapers Taskforce</p>

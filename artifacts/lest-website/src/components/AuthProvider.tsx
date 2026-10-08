@@ -25,7 +25,7 @@ function ClerkProviderWithRoutes({ children }: { children: ReactNode }) {
     options: {
       logoPlacement: "inside" as const,
       logoLinkUrl: basePath || "/",
-      logoImageUrl: `${window.location.origin}${basePath}/logo.svg`,
+      logoImageUrl: `${window.location.origin}${basePath}/longevity-economy-lockup.png`,
       socialButtonsVariant: "blockButton" as const,
       socialButtonsPlacement: "top" as const,
     },
@@ -57,7 +57,7 @@ function ClerkProviderWithRoutes({ children }: { children: ReactNode }) {
       formFieldSuccessText: "text-[var(--content-accent)]",
       alertText: "text-[var(--content-strong)]",
       logoBox: "justify-center",
-      logoImage: "w-12 h-12",
+      logoImage: "h-auto max-h-12 w-auto max-w-48 object-contain",
       socialButtonsBlockButton: "border border-[var(--control-border)] bg-[var(--surface-control)]",
       formButtonPrimary: "!bg-[#4A90FF] !text-[#111111] !shadow-none rounded-full",
       formFieldInput: "text-[var(--content-strong)] border-[var(--control-border)]",

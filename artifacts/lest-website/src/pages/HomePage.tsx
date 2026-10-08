@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Leaf, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
 import PublicationFeature from "@/components/PublicationFeature";
 import PopulationInfographic from "@/components/PopulationInfographic";
 
@@ -107,7 +107,13 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         <div className="relative z-10 max-w-5xl mx-auto px-4 pt-14 pb-14 sm:pt-20 sm:pb-24 min-h-[65dvh] flex flex-col justify-center gap-8 sm:gap-10">
           <div className="flex flex-col items-center text-center sm:items-start sm:text-left gap-3">
             <div className="pb-eyebrow pb-team-badge" style={{ color: "var(--home-accent)" }}>
-              <span className="pb-team-icon"><Leaf className="w-4 h-4" aria-hidden="true" /></span>
+              <span className="pb-team-icon">
+                <img
+                  src={`${import.meta.env.BASE_URL}longevity-economy-mark.png`}
+                  alt=""
+                  className="h-3 w-6 object-contain"
+                />
+              </span>
               <span>Longevity Economy Shapers Taskforce</span>
             </div>
           </div>
