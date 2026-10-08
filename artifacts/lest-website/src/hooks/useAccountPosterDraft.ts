@@ -4,7 +4,7 @@ import { assertPosterDraftSaved, clearPendingDraft, emptyPosterDraft, enqueueAcc
 
 export type DraftSaveStatus = "loading" | "ready" | "saving" | "saved" | "error";
 
-export function useAccountPosterDraft() {
+export function useAccountPosterDraft({ accountAutosave = true }: { accountAutosave?: boolean } = {}) {
   const clerk = useClerk();
   const { user } = useUser();
   const accountId = user?.id;
@@ -58,6 +58,19 @@ export function useAccountPosterDraft() {
   flushRef.current = flush;
 
   useEffect(() => {
+    if (!accountAutosave) {
+      const sessionDraft = emptyPosterDraft();
+      readyRef.current = true;
+      autosaveAllowed.current = false;
+      latest.current = sessionDraft;
+      saved.current = JSON.stringify(sessionDraft);
+      setDraft(sessionDraft);
+      setReady(true);
+      setStatus("ready");
+      setError(null);
+      setConflict(false);
+      return () => { readyRef.current = false; };
+    }
     let cancelled = false;
     readyRef.current = false;
     setReady(false);
@@ -90,29 +103,29 @@ export function useAccountPosterDraft() {
       setError("We couldn't load your saved details. Retry before editing to keep them safe.");
     });
     return () => { cancelled = true; };
-  }, [accountId, clerk, reload]);
+  }, [accountId, clerk, reload, accountAutosave]);
 
   const updateDraft = useCallback((update: (previous: PosterDraft) => PosterDraft) => {
     if (!readyRef.current) return;
     setDraft(previous => {
       const next = readPosterDraft(update(previous));
       latest.current = next;
-      if (accountId) keepPendingDraft(accountId, saved.current, next);
+    if (accountId && accountAutosave) keepPendingDraft(accountId, saved.current, next);
       return next;
     });
-  }, [accountId]);
+  }, [accountId, accountAutosave]);
 
   useEffect(() => {
-    if (!ready || !autosaveAllowed.current || JSON.stringify(draft) === saved.current) return;
+    if (!accountAutosave || !ready || !autosaveAllowed.current || JSON.stringify(draft) === saved.current) return;
     setStatus("saving");
     const timer = window.setTimeout(() => { void flush(); }, 700);
     return () => clearTimeout(timer);
-  }, [draft, ready, flush]);
+  }, [accountAutosave, draft, ready, flush]);
 
   useEffect(() => {
     mounted.current = true;
     const beforeUnload = (event: BeforeUnloadEvent) => {
-      if (readyRef.current && JSON.stringify(latest.current) !== saved.current) {
+      if (accountAutosave && readyRef.current && JSON.stringify(latest.current) !== saved.current) {
         event.preventDefault();
         event.returnValue = "";
         void flush();
@@ -125,7 +138,7 @@ export function useAccountPosterDraft() {
       // Navigating between app tabs also saves the latest draft, without waiting for the debounce.
       void flush();
     };
-  }, [flush]);
+  }, [accountAutosave, flush]);
 
   return {
     draft, updateDraft, ready, status, error, conflict,

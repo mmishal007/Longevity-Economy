@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Home, Users, FolderOpen, Info, CircleUserRound } from "lucide-react";
+import { ArrowUpRight, Home, Users, FolderOpen, Info, CircleUserRound, Gamepad2 } from "lucide-react";
 import { Route, Switch, useLocation } from "wouter";
 import { useUser } from "@clerk/react";
 import HomePage from "@/pages/HomePage";
@@ -17,6 +17,7 @@ const TABS = [
   { id: "about", label: "About", icon: Info },
   { id: "my-space", label: "My Space", icon: CircleUserRound },
 ];
+const LONGEVITY_GAME_URL = "https://life-in-2050-longevity-economy-game.vercel.app/";
 
 function App() {
   const [location, setLocation] = useLocation();
@@ -80,6 +81,19 @@ function App() {
                   </button>
                 );
               })}
+              <a
+                href={LONGEVITY_GAME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Game: open Life in 2050 in a new tab"
+                data-testid="link-tab-game"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
+                style={{ color: "var(--nav-muted)" }}
+              >
+                <Gamepad2 className="w-4 h-4" aria-hidden="true" />
+                <span>Game</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             </div>
           </nav>
         </header>
@@ -152,6 +166,18 @@ function App() {
               </button>
             );
           })}
+          <a
+            href={LONGEVITY_GAME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Game: open Life in 2050 in a new tab"
+            data-testid="link-tab-mobile-game"
+            className="flex flex-1 min-w-0 flex-col items-center gap-1 px-1 py-1.5 rounded-xl transition-colors"
+            style={{ color: "var(--nav-muted)" }}
+          >
+            <Gamepad2 className="w-5 h-5" aria-hidden="true" />
+            <span className="text-[.65rem] font-bold">Game</span>
+          </a>
         </div>
       </nav>
     </QueryClientProvider>

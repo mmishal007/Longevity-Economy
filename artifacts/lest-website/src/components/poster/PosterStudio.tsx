@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import PosterStudioView from "./PosterStudioView";
 import { DEFAULT_POSTER_QUOTE, POSTER_FIELD_MAX_LENGTH, type PosterAction, type PosterFields, type PosterIdentity, type PosterStatus } from "@/lib/poster/types";
-import { validateReplacementPhoto } from "@/lib/poster/model";
+import { initialsForName, validateReplacementPhoto } from "@/lib/poster/model";
 import { loadCanvasImage, resolveProfilePhoto } from "@/lib/poster/images";
 import { renderPosterPng } from "@/lib/poster/render";
 import { downloadPoster, isPosterReady, sharePoster } from "@/lib/poster/actions";
@@ -14,13 +14,18 @@ function suggestedCaption(identity: PosterIdentity, fields: PosterFields) {
     "", "#LongevityEconomy"].join("\n");
 }
 
-export default function PosterStudio({ identity }: { identity: PosterIdentity }) {
-  const { draft, updateDraft, ready: draftReady, status: draftStatus, error: draftError, retry: retrySave, conflict: draftConflict, useSavedVersion } = useAccountPosterDraft();
+export default function PosterStudio({ identity, mode = "account" }: { identity: PosterIdentity; mode?: "account" | "manual" }) {
+  const isManual = mode === "manual";
+  const { draft, updateDraft, ready: draftReady, status: draftStatus, error: draftError, retry: retrySave, conflict: draftConflict, useSavedVersion } = useAccountPosterDraft({ accountAutosave: !isManual });
   const fields = draft.fields;
   const selectedDesign = draft.design;
+  const [manualName, setManualName] = useState("");
+  const posterIdentity = isManual
+    ? { ...identity, fullName: manualName.trim(), initials: initialsForName(manualName), nameUsesFallback: !manualName.trim() }
+    : identity;
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
   const [photoMode, setPhotoMode] = useState<"profile" | "replacement" | "initials">("initials");
-  const [photoBusy, setPhotoBusy] = useState(true);
+  const [photoBusy, setPhotoBusy] = useState(!isManual);
   const [photoMessage, setPhotoMessage] = useState<string | null>(null);
   const [status, setStatus] = useState<PosterStatus>("loading");
   const [statusMessage, setStatusMessage] = useState("Preparing your personal poster…");

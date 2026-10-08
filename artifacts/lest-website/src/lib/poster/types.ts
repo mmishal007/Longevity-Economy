@@ -6,12 +6,19 @@ export const POSTER_DESIGNS = [
 ] as const;
 
 export type PosterDesignId = (typeof POSTER_DESIGNS)[number]["id"];
+export const POSTER_COLLABORATION_TYPES = [
+  { value: "taskforce", label: "Longevity Economy Shapers Taskforce" },
+  { value: "ambassador", label: "Longevity Ambassador" },
+] as const;
+export type PosterCollaborationType = (typeof POSTER_COLLABORATION_TYPES)[number]["value"];
 export type PosterFields = {
   title: string;
   country: string;
   quote: string;
+  collaborationType: PosterCollaborationType;
 };
-export const POSTER_FIELD_MAX_LENGTH = { title: 120, country: 100, quote: 280 } as const;
+export const POSTER_NAME_MAX_LENGTH = 80;
+export const POSTER_FIELD_MAX_LENGTH = { title: 120, country: 100, quote: 280, collaborationType: 16 } as const;
 export const DEFAULT_POSTER_QUOTE =
   "Longer lives are a shared reality, but not yet a shared opportunity.";
 export const POSTER_REPORT_QUOTES = [
@@ -46,6 +53,9 @@ export interface PosterStudioViewProps {
   onRetrySave?: () => void;
   draftConflict?: boolean;
   onUseSavedVersion?: () => void;
+  manualName?: boolean;
+  onManualNameChange?: (value: string) => void;
+  draftPersistence?: "account" | "session";
   identity: PosterIdentity;
   fields: PosterFields;
   onFieldChange: (field: keyof PosterFields, value: string) => void;

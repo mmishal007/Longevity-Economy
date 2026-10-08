@@ -6,7 +6,7 @@ import {
 
 const PLAYBOOK_URL = "https://reports.weforum.org/docs/WEF_The_Longevity_Economy_Playbook_Designing_the_Future_for_an_Ageing_World_2026.pdf";
 const PRINCIPLES_REPORT_URL = "https://www3.weforum.org/docs/WEF_Longevity_Economy_Principles_2024.pdf";
-const RELATED_INITIATIVES = [
+const RELATED_RESOURCES = [
   {
     title: "Longevity Economy Taskforce",
     description: "Meet the Global Shapers working on longevity.",
@@ -16,6 +16,12 @@ const RELATED_INITIATIVES = [
     title: "Financial Resilience for Every Generation",
     description: "Explore the World Economic Forum initiative.",
     href: "https://initiatives.weforum.org/financial-resilience-for-every-generation/home",
+  },
+  {
+    title: "Life in 2050",
+    description: "Step into an interactive experience about a future shaped by longer lives.",
+    href: "https://life-in-2050-longevity-economy-game.vercel.app/",
+    testId: "link-about-life-2050-game",
   },
 ];
 
@@ -201,15 +207,16 @@ export default function AboutPage() {
       </div>
 
       <section aria-labelledby="related-initiatives-title">
-        <h3 id="related-initiatives-title" className="pb-eyebrow mb-3">Explore related initiatives</h3>
+        <h3 id="related-initiatives-title" className="pb-eyebrow mb-3">Explore related work</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {RELATED_INITIATIVES.map((initiative) => (
+          {RELATED_RESOURCES.map((initiative) => (
             <a
               key={initiative.href}
               href={initiative.href}
               target="_blank"
               rel="noopener noreferrer"
               className="pb-card p-4 sm:p-5 flex items-start justify-between gap-4 no-underline transition-colors hover:bg-[var(--le-mist)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              data-testid={"testId" in initiative ? initiative.testId : undefined}
             >
               <span className="min-w-0">
                 <span className="block font-bold leading-snug" style={{ color: "var(--content-strong)" }}>{initiative.title}</span>

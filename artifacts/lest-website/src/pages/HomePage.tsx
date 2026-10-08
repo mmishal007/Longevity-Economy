@@ -158,6 +158,17 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--grey)" }}>
               The six core principles guiding our work to build sustainable, equitable longevity economies worldwide.
             </p>
+            <a
+              href="https://www3.weforum.org/docs/WEF_Longevity_Economy_Principles_2024.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pb-link mt-4"
+              data-testid="link-home-principles-report"
+            >
+              <BookOpen className="w-4 h-4" aria-hidden="true" />
+              Read the WEF Longevity Economy Principles report
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
           </div>
           <div className="flex items-center gap-3 self-start sm:self-auto shrink-0">
             <span className="text-sm font-bold tabular-nums whitespace-nowrap" aria-live="polite" aria-atomic="true">

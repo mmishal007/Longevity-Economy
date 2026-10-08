@@ -12,7 +12,12 @@ export interface PosterDraft {
 }
 
 export function emptyPosterDraft(): PosterDraft {
-  return { version: 1, fields: { title: "", country: "", quote: DEFAULT_POSTER_QUOTE }, design: "orbit", caption: null };
+  return {
+    version: 1,
+    fields: { title: "", country: "", quote: DEFAULT_POSTER_QUOTE, collaborationType: "taskforce" },
+    design: "orbit",
+    caption: null,
+  };
 }
 
 export function readPosterDraft(value: unknown): PosterDraft {
@@ -27,13 +32,17 @@ export function readPosterDraft(value: unknown): PosterDraft {
       throw new Error("Saved poster details could not be read.");
     }
   }
+  const collaborationType = draft.fields.collaborationType ?? "taskforce";
+  if (collaborationType !== "taskforce" && collaborationType !== "ambassador") {
+    throw new Error("Saved poster details could not be read.");
+  }
   if (draft.caption !== null && (typeof draft.caption !== "string" || draft.caption.length > POSTER_CAPTION_MAX_LENGTH)) {
     throw new Error("Saved poster details could not be read.");
   }
   // Deliberately select text settings only: never persist identity, photos or PNGs.
   return {
     version: 1,
-    fields: { title: draft.fields.title, country: draft.fields.country, quote: draft.fields.quote },
+    fields: { title: draft.fields.title, country: draft.fields.country, quote: draft.fields.quote, collaborationType },
     design: draft.design as PosterDesignId,
     caption: draft.caption as string | null,
   };
