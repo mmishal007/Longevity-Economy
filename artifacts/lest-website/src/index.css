@@ -322,6 +322,14 @@
      box-shadow: 0 24px 64px rgba(0,15,40,.2), inset 0 1px 0 rgba(255,255,255,.2), inset 0 -1px 0 rgba(179,215,234,.08);
    }
    @media (min-width: 640px) { .pb-glass-hero-panel { padding: 2.5rem; } }
+    @keyframes pb-hero-reveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pb-hero-followup { animation: pb-hero-reveal .6s ease-out both; }
+    @media (prefers-reduced-motion: reduce) {
+      .pb-hero-followup { animation: none; }
+    }
    .pb-team-badge {
      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
      padding: .65rem 1rem; max-width: 100%; border-radius: 999px;

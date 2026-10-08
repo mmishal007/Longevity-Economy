@@ -5,21 +5,35 @@ const DURATION_MS = 4800;
 const FIGURE_COUNT = 70;
 const FIGURES = Array.from({ length: FIGURE_COUNT }, (_, index) => index);
 
-export default function PopulationInfographic() {
+interface PopulationInfographicProps {
+  onComplete?: () => void;
+}
+
+export default function PopulationInfographic({ onComplete }: PopulationInfographicProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
   const [population, setPopulation] = useState(0);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let started = false;
+    let completed = false;
     let observer: IntersectionObserver | undefined;
+
+    const complete = () => {
+      if (completed) return;
+      completed = true;
+      setPopulation(TARGET);
+      onCompleteRef.current?.();
+    };
 
     const finish = () => {
       started = true;
       cancelAnimationFrame(frame);
       observer?.disconnect();
-      setPopulation(TARGET);
+      complete();
     };
 
     const start = () => {
@@ -38,6 +52,7 @@ export default function PopulationInfographic() {
           : 1 - (-2 * progress + 2) ** 3 / 2;
         setPopulation(Math.round(TARGET * eased));
         if (progress < 1) frame = requestAnimationFrame(tick);
+        else complete();
       };
       frame = requestAnimationFrame(tick);
     };
@@ -110,9 +125,6 @@ export default function PopulationInfographic() {
             </svg>
           ))}
         </div>
-        <p className="text-xs text-center sm:text-left mt-2" style={{ color: "var(--home-muted)" }}>
-          Each figure represents 30 million people
-        </p>
       </div>
     </div>
   );

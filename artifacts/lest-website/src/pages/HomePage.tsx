@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, Leaf, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
 import GlobeBackground from "@/components/GlobeBackground";
 import PublicationFeature from "@/components/PublicationFeature";
@@ -51,11 +51,26 @@ interface PrinciplesScrollState {
 
 export default function HomePage({ onNavigate }: HomePageProps) {
   const principlesTrack = useRef<HTMLDivElement>(null);
+  const revealTimer = useRef<number | null>(null);
+  const [heroDetailsVisible, setHeroDetailsVisible] = useState(false);
   const [scrollState, setScrollState] = useState<PrinciplesScrollState>({
     index: 0,
     atStart: true,
     atEnd: false,
   });
+
+  const revealHeroDetails = useCallback(() => {
+    if (revealTimer.current !== null) return;
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450;
+    revealTimer.current = window.setTimeout(() => {
+      revealTimer.current = null;
+      setHeroDetailsVisible(true);
+    }, delay);
+  }, []);
+
+  useEffect(() => () => {
+    if (revealTimer.current !== null) window.clearTimeout(revealTimer.current);
+  }, []);
 
   const scrollPrinciples = (direction: -1 | 1) => {
     const track = principlesTrack.current;
@@ -104,22 +119,29 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <h1 className="pb-display pb-gradient-title text-4xl sm:text-6xl lg:text-7xl mb-7">
               Do you look forward to<br className="hidden sm:block" /> living 100 years?
             </h1>
-            <PopulationInfographic />
-            <p className="font-serif italic text-lg sm:text-2xl max-w-3xl mb-8 leading-relaxed" style={{ color: "var(--home-foreground)" }}>
-              Longer lives are a shared reality, but not yet a shared opportunity.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center sm:justify-start gap-3">
-              <button onClick={() => onNavigate("shapers")} data-testid="button-hero-meet-shapers" className="group pb-btn pb-btn-green">
-                <Users className="w-4 h-4" aria-hidden="true" />
-                Meet the Shapers
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </button>
-              <button onClick={() => onNavigate("projects")} data-testid="button-hero-explore-projects" className="pb-btn pb-btn-ghost-light">
-                <FolderOpen className="w-4 h-4" aria-hidden="true" />
-                Explore Projects
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
+            <PopulationInfographic onComplete={revealHeroDetails} />
+            {heroDetailsVisible && (
+              <div className="pb-hero-followup" data-testid="home-hero-followup">
+                <p className="text-xs text-center sm:text-left mb-4" style={{ color: "var(--home-muted)" }}>
+                  Each figure represents 30 million people
+                </p>
+                <p className="font-serif italic text-lg sm:text-2xl max-w-3xl mb-8 leading-relaxed" style={{ color: "var(--home-foreground)" }}>
+                  Longer lives are a shared reality, but not yet a shared opportunity.
+                </p>
+                <div className="flex flex-col sm:flex-row justify-center sm:justify-start gap-3">
+                  <button onClick={() => onNavigate("shapers")} data-testid="button-hero-meet-shapers" className="group pb-btn pb-btn-green">
+                    <Users className="w-4 h-4" aria-hidden="true" />
+                    Meet the Shapers
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </button>
+                  <button onClick={() => onNavigate("projects")} data-testid="button-hero-explore-projects" className="pb-btn pb-btn-ghost-light">
+                    <FolderOpen className="w-4 h-4" aria-hidden="true" />
+                    Explore Projects
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
