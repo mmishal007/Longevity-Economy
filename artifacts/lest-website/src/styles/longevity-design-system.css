@@ -452,6 +452,12 @@ h4 {
   opacity: 1;
 }
 
+.pb-input.pb-form-control {
+  padding: .75rem 1rem;
+  border-radius: var(--le-radius-card);
+  font-weight: 400;
+}
+
 .pb-input:focus {
   border-color: var(--le-wef-navy);
   box-shadow: 0 0 0 2px rgba(0, 74, 147, .18);

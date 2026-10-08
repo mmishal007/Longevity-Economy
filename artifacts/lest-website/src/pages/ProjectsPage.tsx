@@ -4,6 +4,7 @@ import {
   getListCommunityProjectsQueryKey,
   useCreateCommunityProject,
   useListCommunityProjects,
+  type CommunityProjectList,
 } from "@workspace/api-client-react";
 import { ArrowUpRight, CheckCircle2, Plus, Search, X } from "lucide-react";
 import { useGoogleSheetData, PROJECTS_GID } from "@/hooks/useGoogleSheetData";
@@ -27,13 +28,17 @@ export default function ProjectsPage() {
   } = useListCommunityProjects();
   const publishProject = useCreateCommunityProject({
     mutation: {
-      onSuccess: async () => {
-        await queryClient.invalidateQueries({ queryKey: getListCommunityProjectsQueryKey() });
+      onSuccess: (project) => {
+        queryClient.setQueryData<CommunityProjectList>(
+          getListCommunityProjectsQueryKey(),
+          (current = []) => [project, ...current.filter((item) => item.id !== project.id)],
+        );
+        void queryClient.invalidateQueries({ queryKey: getListCommunityProjectsQueryKey() });
+        formRef.current?.reset();
         setActiveStatus("all");
         setSearch("");
         setFormOpen(false);
         setJustPublished(true);
-        formRef.current?.reset();
       },
     },
   });
@@ -97,6 +102,7 @@ export default function ProjectsPage() {
 
   function handleProjectSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (publishProject.isPending) return;
     setJustPublished(false);
 
     const values = new FormData(event.currentTarget);
@@ -113,8 +119,9 @@ export default function ProjectsPage() {
   }
 
   const publishError = publishProject.error?.status === 429
-    ? "Too many submissions were sent. Please wait a while and try again."
-    : "We couldn't publish this project right now. Please check the details and try again.";
+    ? "Many projects were just submitted. Please wait a minute and try again."
+    : publishProject.error?.data?.error
+      ?? "We couldn't publish this project right now. Please check the details and try again.";
 
   return (
     <div className="space-y-6">
@@ -145,6 +152,7 @@ export default function ProjectsPage() {
             }}
             aria-expanded={formOpen}
             aria-controls="project-submission-form"
+            disabled={publishProject.isPending}
             className="pb-btn pb-btn-primary flex shrink-0 items-center justify-center gap-2 px-5"
             data-testid="button-toggle-project-form"
           >
@@ -165,9 +173,10 @@ export default function ProjectsPage() {
             ref={formRef}
             id="project-submission-form"
             onSubmit={handleProjectSubmit}
+            aria-busy={publishProject.isPending}
             aria-describedby="project-submission-privacy"
             className="mt-6 grid grid-cols-1 gap-4 border-t pt-5 sm:grid-cols-2"
-            style={{ borderColor: "var(--le-line)" }}
+            style={{ borderColor: "var(--le-hairline)" }}
           >
             <label className="flex flex-col gap-1.5 text-sm font-bold sm:col-span-2" htmlFor="project-title">
               Project name <span className="sr-only">(required)</span>
@@ -240,6 +249,7 @@ export default function ProjectsPage() {
               <button
                 type="button"
                 className="pb-btn pb-btn-ghost justify-center px-5"
+                disabled={publishProject.isPending}
                 onClick={() => {
                   setFormOpen(false);
                   publishProject.reset();
@@ -249,7 +259,7 @@ export default function ProjectsPage() {
               </button>
               <button
                 type="submit"
-                className="pb-btn pb-btn-primary flex items-center justify-center gap-2 px-5"
+                className="pb-btn pb-btn-primary flex items-center justify-center gap-2 px-5 disabled:cursor-wait disabled:opacity-60"
                 disabled={publishProject.isPending}
                 data-testid="button-submit-project"
               >
@@ -270,14 +280,14 @@ export default function ProjectsPage() {
         </p>
       )}
 
-      {sheetError && available && (
+      {!sheetLoading && (sheetError || !available) && (
         <p className="text-sm" role="alert" style={{ color: "var(--error-color)" }}>
-          Spreadsheet projects could not be loaded. Community projects remain available.
+          Spreadsheet listings are currently unavailable. Community projects remain available below.
         </p>
       )}
 
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        {!loading && statusTabs.length > 1 ? (
+        {!loading && statusTabs.length > 0 ? (
           <div className="pb-seg" data-testid="tabs-projects-status">
             <button onClick={() => { setActiveStatus("all"); setSearch(""); }} aria-pressed={activeStatus === "all"} data-testid="button-status-all">
               All <span className="pb-count">{allProjects.length}</span>
@@ -294,7 +304,7 @@ export default function ProjectsPage() {
               </button>
             ))}
           </div>
-        ) : <span className="text-sm font-bold" style={{ color: "var(--grey)" }} data-testid="text-project-count">{!loading && !error ? `${allProjects.length} projects` : ""}</span>}
+        ) : <span className="text-sm font-bold" style={{ color: "var(--grey)" }} data-testid="text-project-count">{!loading ? `${allProjects.length} projects` : ""}</span>}
         <div className="relative w-full sm:w-72">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--content-link)" }} />
           <input
@@ -309,9 +319,9 @@ export default function ProjectsPage() {
         </div>
       </div>
 
-      {loading && <LoadingState message="Loading projects..." />}
+      {loading && allProjects.length === 0 && <LoadingState message="Loading projects..." />}
 
-      {!loading && (
+      {(!loading || allProjects.length > 0) && (
         allProjects.length === 0 ? (
           <div className="pb-card text-center py-14 px-6">
             <p className="text-base font-extrabold">
