@@ -7,57 +7,62 @@ interface PersonCardProps {
   organization: string;
   country: string;
   bio: string;
+  hub?: string;
+  tag?: string;
   linkedin: string;
   image: string;
 }
 
-export default function PersonCard({ name, country, linkedin, image }: PersonCardProps) {
+export default function PersonCard({ name, title, organization, country, bio, hub = "", tag = "", linkedin, image }: PersonCardProps) {
   const [failedImage, setFailedImage] = useState<string | null>(null);
-  const initials = name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
+  const initials = name.split(/\s+/).filter(Boolean).map((n) => n[0]).join("").slice(0, 2).toUpperCase();
+  const slug = name.replace(/\s+/g, "-").toLowerCase();
+  const clean = (v: string, ...junk: string[]) => {
+    const x = v.trim();
+    return x && ![...junk, "n/a", "na", "none", "-", "tbc"].includes(x.toLowerCase()) ? x : "";
+  };
+  const t = clean(title, "title", "position");
+  const org = clean(organization, "organization", "organisation") || clean(hub, "hub");
+  const tagText = clean(tag, "special tag", "tag");
+  const place = clean(country, "country");
+  const showCountry = Boolean(place);
+  const b = clean(bio, "bio", "description", "about");
+  const li = clean(linkedin, "linkedin", "linkedin url", "linkedin profile");
 
   return (
-    <div
-      className="pb-card pb-card-hover pb-person-card overflow-hidden flex flex-col items-center py-7 px-5 gap-3"
-      data-testid={`card-person-${name.replace(/\s+/g, "-").toLowerCase()}`}
-    >
+    <article className="ppl-card" data-testid={`card-person-${slug}`}>
       {image && failedImage !== image ? (
-        <img
-          src={image}
-          alt={name}
-          className="pb-person-avatar rounded-full object-cover flex-shrink-0"
-          style={{ border: "3px solid var(--horizon)" }}
-          onError={() => setFailedImage(image)}
-        />
+        <img src={image} alt={name} className="ppl-avatar" loading="lazy" onError={() => setFailedImage(image)} />
       ) : (
         <div
-          className="pb-person-avatar rounded-full flex items-center justify-center flex-shrink-0 font-extrabold text-xl"
-          style={{ background: "var(--gradient-blue)", color: "var(--linen)" }}
-          data-testid={`avatar-initials-${name.replace(/\s+/g, "-").toLowerCase()}`}
+          className="ppl-avatar"
+          aria-hidden="true"
+          data-testid={`avatar-initials-${slug}`}
         >
-          {initials || <User className="w-6 h-6" />}
+          {initials || <User className="w-5 h-5" />}
         </div>
       )}
-      <h3
-        className="font-extrabold text-base text-center leading-snug"
-        data-testid={`text-name-${name.replace(/\s+/g, "-").toLowerCase()}`}
-      >
-        {name}
-      </h3>
-      {country && country.toLowerCase() !== "country" && (
-        <p className="text-xs font-semibold text-center" style={{ color: "var(--grey)" }}>{country}</p>
-      )}
-      {linkedin && (
-        <a
-          href={linkedin.startsWith("http") ? linkedin : `https://${linkedin}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="pb-link"
-          data-testid={`link-linkedin-${name.replace(/\s+/g, "-").toLowerCase()}`}
-        >
-          <Linkedin className="w-3.5 h-3.5" />
-          LinkedIn
-        </a>
-      )}
-    </div>
+      <div className="ppl-body">
+        <h3 className="ppl-name" data-testid={`text-name-${slug}`}>{name}</h3>
+        {t && <p className="ppl-role">{t}</p>}
+        {org && <p className="ppl-org">{org}</p>}
+        {tagText && <span className="pb-chip" style={{ marginTop: ".35rem" }}>{tagText}</span>}
+        {showCountry && <p className="ppl-country">{place}</p>}
+        {b && <p className="ppl-bio">{b}</p>}
+        {li && (
+          <a
+            href={li.startsWith("http") ? li : `https://${li}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pb-link ppl-link"
+            aria-label={`${name} on LinkedIn`}
+            data-testid={`link-linkedin-${slug}`}
+          >
+            <Linkedin className="w-3.5 h-3.5" />
+            LinkedIn
+          </a>
+        )}
+      </div>
+    </article>
   );
 }

@@ -1,0 +1,12 @@
+export function isCoreCollaborator(tag = ""): boolean {
+  return /^\s*core[\s-]+collaborators?\s*$/i.test(tag);
+}
+
+export function compareShapers(
+  a: { name: string; tag?: string },
+  b: { name: string; tag?: string },
+): number {
+  return Number(isCoreCollaborator(b.tag)) - Number(isCoreCollaborator(a.tag)) ||
+    a.name.localeCompare(b.name, "en", { sensitivity: "base" }) ||
+    a.name.localeCompare(b.name, "en");
+}

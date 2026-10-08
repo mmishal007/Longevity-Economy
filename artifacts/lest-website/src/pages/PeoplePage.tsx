@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { useGoogleSheetData, PEOPLE_GID } from "@/hooks/useGoogleSheetData";
+import "@/styles/people.css";
 import PersonCard from "@/components/PersonCard";
 import LoadingState from "@/components/LoadingState";
 import ErrorState from "@/components/ErrorState";
+import { compareShapers } from "@/lib/people";
 
 const SUB_TAB_IDS = [
   { id: "shapers", label: "Shapers Taskforce" },
@@ -31,19 +33,23 @@ export default function PeoplePage({ initialTab = "shapers" }: { initialTab?: "s
     return acc;
   }, {});
 
+  const query = search.trim().toLowerCase();
+
   const filtered = data
     .filter((row) => {
       const name = row["full name"] || row["name"] || row["fullname"] || "";
       const type = row["type"] || row["category"] || row["role"] || "";
       if (!name.trim()) return false;
       if (!matchesType(type, activeSubTab)) return false;
-      if (search.trim()) {
-        const q = search.toLowerCase();
+      if (query) {
+        const q = query;
         return (
           name.toLowerCase().includes(q) ||
           (row["organization"] || row["org"] || row["company"] || "").toLowerCase().includes(q) ||
           (row["title"] || row["position"] || "").toLowerCase().includes(q) ||
-          (row["country"] || row["location"] || "").toLowerCase().includes(q)
+          (row["country"] || row["location"] || "").toLowerCase().includes(q) ||
+          (row["hub"] || "").toLowerCase().includes(q) ||
+          (row["special tag"] || "").toLowerCase().includes(q)
         );
       }
       return true;
@@ -54,21 +60,22 @@ export default function PeoplePage({ initialTab = "shapers" }: { initialTab?: "s
       organization: row["organization"] || row["org"] || row["company"] || "",
       type: row["type"] || row["category"] || "",
       country: row["country"] || row["location"] || "",
+      hub: row["hub"] || "",
+      tag: row["special tag"] || row["tag"] || "",
       bio: row["bio"] || row["description"] || row["about"] || "",
       linkedin: row["linkedin"] || row["linkedin url"] || row["linkedin profile"] || "",
       image: row["photo url"] || row["image"] || row["photo"] || row["picture"] || row["image url"] || "",
     }))
     .sort((a, b) =>
       activeSubTab === "shapers"
-        ? a.name.localeCompare(b.name, "en", { sensitivity: "base" }) ||
-          a.name.localeCompare(b.name, "en")
+        ? compareShapers(a, b)
         : 0
     );
 
   return (
-    <div className="space-y-6 pb-people-page">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="pb-seg" data-testid="tabs-people-subtab">
+    <div className="ppl">
+      <div className="ppl-toolbar">
+        <div className="ppl-tabs" data-testid="tabs-people-subtab">
           {SUB_TAB_IDS.map((tab) => (
             <button
               key={tab.id}
@@ -81,8 +88,8 @@ export default function PeoplePage({ initialTab = "shapers" }: { initialTab?: "s
             </button>
           ))}
         </div>
-        <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--content-link)" }} />
+        <div className="ppl-search">
+          <Search aria-hidden="true" />
           <input
             type="search"
             placeholder="Search people..."
@@ -90,7 +97,6 @@ export default function PeoplePage({ initialTab = "shapers" }: { initialTab?: "s
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             data-testid="input-search-people"
-            className="pb-input"
           />
         </div>
       </div>
@@ -100,10 +106,10 @@ export default function PeoplePage({ initialTab = "shapers" }: { initialTab?: "s
 
       {!loading && !error && (
         filtered.length === 0 ? (
-          <div className="pb-card text-center py-14 px-6">
-            <Search className="w-8 h-8 mx-auto mb-3" style={{ color: "var(--content-link)" }} />
+          <div className="ppl-empty" role="status">
+            <Search className="w-8 h-8 mx-auto mb-3" aria-hidden="true" style={{ color: "var(--content-link)" }} />
             <p className="text-base font-extrabold">
-              {search
+              {query
                 ? "No results found for your search."
                 : `No ${activeSubTab === "steering" ? "Steering Committee" : "Shapers Taskforce"} members found.`}
             </p>
@@ -114,7 +120,7 @@ export default function PeoplePage({ initialTab = "shapers" }: { initialTab?: "s
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="ppl-grid">
             {filtered.map((person, i) => (
               <PersonCard key={`${person.name}-${i}`} {...person} />
             ))}

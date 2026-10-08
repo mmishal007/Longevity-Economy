@@ -33,6 +33,12 @@ Use white page backgrounds and light toolbar styling in light mode, with light-c
 
 **How to apply:** Use pastel versions of the playbook palette for home-page feature panels while preserving the globe and glass effect. Keep deeper navy and green treatments for dark mode.
 
+Use https://globalshapersdubai.com/dubai-it as a design reference for the People tab where relevant: simple, easy navigation with both light and dark themes.
+
+**Why:** The user specifically requested this reference for the People tab after asking for a simpler, more modern directory.
+
+**How to apply:** Borrow its restrained surfaces and clear controls for People while retaining the app-wide Playbook branding and real directory data. Do not restyle unrelated pages or import Dubai branding.
+
 Inspect rendered PDF pages when interpreting the reference. Raw text extraction includes overlapping or duplicated hex labels, so it can associate a color with the wrong swatch.
 
 **Why:** The uploaded PDF's text extraction repeated green and blue labels in conflicting positions; the rendered palette clarified the intended colors.
