@@ -5,6 +5,18 @@ import {
 } from "lucide-react";
 
 const PLAYBOOK_URL = "https://reports.weforum.org/docs/WEF_The_Longevity_Economy_Playbook_Designing_the_Future_for_an_Ageing_World_2026.pdf";
+const RELATED_INITIATIVES = [
+  {
+    title: "Longevity Economy Taskforce",
+    description: "Meet the Global Shapers working on longevity.",
+    href: "https://www.globalshapers.org/longevityeconomytaskforce",
+  },
+  {
+    title: "Financial Resilience for Every Generation",
+    description: "Explore the World Economic Forum initiative.",
+    href: "https://initiatives.weforum.org/financial-resilience-for-every-generation/home",
+  },
+];
 
 const CORE_CRITERIA = [
   {
@@ -186,6 +198,27 @@ export default function AboutPage() {
           <BookOpen className="w-4 h-4" /> Read the October 2026 playbook <ArrowUpRight className="w-4 h-4" />
         </a>
       </div>
+
+      <section aria-labelledby="related-initiatives-title">
+        <h3 id="related-initiatives-title" className="pb-eyebrow mb-3">Explore related initiatives</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {RELATED_INITIATIVES.map((initiative) => (
+            <a
+              key={initiative.href}
+              href={initiative.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pb-card p-4 sm:p-5 flex items-start justify-between gap-4 no-underline transition-colors hover:bg-[var(--le-mist)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <span className="min-w-0">
+                <span className="block font-bold leading-snug" style={{ color: "var(--content-strong)" }}>{initiative.title}</span>
+                <span className="block mt-1 text-sm leading-relaxed" style={{ color: "var(--grey)" }}>{initiative.description}</span>
+              </span>
+              <ArrowUpRight className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--content-link)" }} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </section>
 
       <div>
         <SectionHead eyebrow="Build for longer lives" title="What makes a longevity project?" sub="Three essentials. Tap each to explore." />
