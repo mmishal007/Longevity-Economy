@@ -166,7 +166,7 @@ export default function AboutPage() {
 
   return (
     <div className="space-y-8 sm:space-y-12 pb-4" data-testid="about-page">
-      <div className="pb-gradient-block rounded-3xl p-5 sm:p-8" style={{ background: "var(--definition-background)" }}>
+      <div className="pb-flat-block rounded-3xl p-5 sm:p-8" style={{ background: "var(--definition-background)" }}>
         <p className="pb-eyebrow mb-3" style={{ color: "var(--content-link)" }}>Longer lives, better systems</p>
         <h2 className="pb-display text-3xl sm:text-5xl mb-5" style={{ color: "var(--definition-text)" }}>
           What is the longevity economy?

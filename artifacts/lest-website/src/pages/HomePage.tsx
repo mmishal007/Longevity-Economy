@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, Leaf, Users, FolderOpen, ShieldCheck, BookOpen, HeartPulse, Briefcase, Network, Scale } from "lucide-react";
-import GlobeBackground from "@/components/GlobeBackground";
 import PublicationFeature from "@/components/PublicationFeature";
 import PopulationInfographic from "@/components/PopulationInfographic";
 
@@ -106,8 +105,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div className="pb-home">
-      <GlobeBackground />
-      <section className="pb-gradient-hero pb-globe-hero">
+      <section className="pb-page-hero">
         <div className="relative z-10 max-w-5xl mx-auto px-4 pt-14 pb-14 sm:pt-20 sm:pb-24 min-h-[65dvh] flex flex-col justify-center gap-8 sm:gap-10">
           <div className="flex flex-col items-center text-center sm:items-start sm:text-left gap-3">
             <div className="pb-eyebrow pb-team-badge" style={{ color: "var(--home-accent)" }}>
@@ -115,8 +113,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               <span>Longevity Economy Shapers Taskforce</span>
             </div>
           </div>
-          <div className="pb-glass-hero-panel max-w-4xl text-center sm:text-left">
-            <h1 className="pb-display pb-gradient-title text-4xl sm:text-6xl lg:text-7xl mb-7">
+          <div className="pb-brand-panel max-w-4xl text-center sm:text-left">
+            <h1 className="pb-display text-4xl sm:text-6xl lg:text-7xl mb-7">
               Do you look forward to<br className="hidden sm:block" /> living 100 years?
             </h1>
             <PopulationInfographic onComplete={revealHeroDetails} />
@@ -125,7 +123,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 <p className="text-xs text-center sm:text-left mb-4" style={{ color: "var(--home-muted)" }}>
                   Each figure represents 30 million people
                 </p>
-                <p className="font-serif italic text-lg sm:text-2xl max-w-3xl mb-8 leading-relaxed" style={{ color: "var(--home-foreground)" }}>
+                <p className="font-light italic text-lg sm:text-2xl max-w-3xl mb-8 leading-relaxed" style={{ color: "var(--home-foreground)" }}>
                   Longer lives are a shared reality, but not yet a shared opportunity.
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center sm:justify-start gap-3">
@@ -227,7 +225,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       <section className="px-4 pb-14 sm:pb-24">
-        <div className="pb-gradient-cta max-w-5xl mx-auto rounded-3xl p-8 sm:p-14">
+          <div className="pb-flat-cta max-w-5xl mx-auto p-8 sm:p-14">
           <p className="pb-eyebrow mb-4" style={{ color: "var(--home-accent)" }}>Get Involved</p>
           <h2 className="pb-display text-4xl sm:text-6xl mb-4" style={{ color: "var(--home-foreground)" }}>Join the Longevity Movement</h2>
           <p className="text-base max-w-md mb-8 leading-relaxed" style={{ color: "var(--home-muted)" }}>

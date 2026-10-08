@@ -53,11 +53,11 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <div className="relative min-h-[100dvh] flex flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[200] focus:p-3 focus:bg-white">Skip to content</a>
-        <header className="pb-gradient-nav hidden sm:block sticky top-0 z-50 w-full">
+        <header className="pb-site-nav hidden sm:block sticky top-0 z-50 w-full">
           <nav className="max-w-5xl mx-auto px-4 flex items-center justify-between h-16" aria-label="Main navigation">
             <button onClick={() => go("home")} data-testid="button-logo" className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "var(--vitality)" }}>
-                <Leaf className="w-4 h-4" style={{ color: "var(--deep-green)" }} />
+              <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "var(--ground-white)" }}>
+                <Leaf className="w-4 h-4" strokeWidth={1.7} style={{ color: "var(--wef-blue)" }} />
               </span>
               <span className="hidden md:inline text-base font-extrabold" style={{ color: "var(--nav-text)", letterSpacing: "-0.02em" }}>Longevity Economy</span>
             </button>
@@ -87,11 +87,11 @@ function App() {
           {activeTab === "home" && <HomePage onNavigate={go} />}
           {isInnerPage && (
             <div key={activeTab} className="animate-fade-in">
-              <div className={`pb-gradient-hero${activeTab === "people" ? " pb-people-page-header" : ""}`}>
+              <div className={`pb-page-hero${activeTab === "people" ? " pb-people-page-header" : ""}`}>
                 <div className={`max-w-5xl mx-auto px-4 pt-10 pb-12 sm:pt-16 sm:pb-16${activeTab === "my-space" ? " pb-my-space-hero-content" : ""}`}>
-                  <p className="pb-eyebrow mb-3" style={{ color: "var(--bright-green)" }}>Longevity Economy Playbook</p>
-                  <h2 className="pb-display text-5xl sm:text-7xl mb-4" style={{ color: "var(--linen)" }}>{TITLES[activeTab][0]}</h2>
-                  <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--horizon)" }}>{TITLES[activeTab][1]}</p>
+                  <p className="pb-eyebrow mb-3" style={{ color: "var(--le-wef-navy)" }}>Longevity Economy Playbook</p>
+                  <h2 className="pb-display text-5xl sm:text-7xl mb-4" style={{ color: "var(--le-ink)" }}>{TITLES[activeTab][0]}</h2>
+                  <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--le-graphite)" }}>{TITLES[activeTab][1]}</p>
                 </div>
               </div>
               <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12">
@@ -110,12 +110,12 @@ function App() {
           )}
         </main>
 
-        <footer className="hidden sm:block" style={{ background: "var(--gradient-blue)", color: "var(--horizon)" }}>
+        <footer className="pb-site-footer hidden sm:block">
           <div className="max-w-5xl mx-auto px-4 py-10 flex items-end justify-between gap-6">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <Leaf className="w-4 h-4" style={{ color: "var(--bright-green)" }} />
-                <span className="font-extrabold" style={{ color: "var(--linen)" }}>Longevity Economy Shapers Taskforce</span>
+                <Leaf className="w-4 h-4" strokeWidth={1.7} style={{ color: "var(--wef-blue)" }} />
+                <span className="font-bold" style={{ color: "var(--le-ink)" }}>Longevity Economy Shapers Taskforce</span>
               </div>
               <p className="text-sm">Shaping the future of longevity together</p>
             </div>
@@ -125,7 +125,7 @@ function App() {
       </div>
 
       <nav
-        className="pb-gradient-nav sm:hidden fixed bottom-0 left-0 right-0 z-[100]"
+        className="pb-site-nav sm:hidden fixed bottom-0 left-0 right-0 z-[100]"
         aria-label="Mobile navigation"
         style={{ borderTop: "1px solid var(--nav-border)" }}
       >

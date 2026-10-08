@@ -9,8 +9,8 @@ export default function PublicationFeature() {
       className="max-w-5xl mx-auto px-4 pt-14 sm:pt-20"
       aria-labelledby="publication-title"
     >
-      <div className="pb-gradient-hero rounded-3xl">
-        <div className="pb-glass-hero-panel grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-8 sm:gap-12 items-center">
+      <div className="pb-brand-panel">
+        <div className="grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-8 sm:gap-12 items-center">
           <a
             href={PLAYBOOK_URL}
             target="_blank"
@@ -26,13 +26,13 @@ export default function PublicationFeature() {
               height={1024}
               loading="lazy"
               decoding="async"
-              className="w-full h-auto rounded-xl shadow-2xl border border-white/25"
+              className="pb-playbook-cover w-full h-auto rounded-xl"
             />
           </a>
 
           <div>
             <span
-              className="pb-eyebrow inline-flex items-center gap-2 rounded-full px-3 py-2 mb-5 border border-white/20 bg-white/10"
+              className="pb-eyebrow pb-chip inline-flex items-center gap-2 rounded-full px-3 py-2 mb-5"
               style={{ color: "var(--home-accent)" }}
             >
               <BookOpen className="w-4 h-4" aria-hidden="true" />
