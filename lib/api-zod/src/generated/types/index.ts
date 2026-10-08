@@ -6,4 +6,8 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./communityProject";
+export * from "./communityProjectInput";
+export * from "./communityProjectList";
+export * from "./errorResponse";
 export * from "./healthStatus";

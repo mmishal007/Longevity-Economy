@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: projects
+    description: Community project submissions
 paths:
   /healthz:
     get:
@@ -24,6 +26,47 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /projects/community:
+    get:
+      operationId: listCommunityProjects
+      tags: [projects]
+      summary: List community-submitted projects
+      responses:
+        "200":
+          description: Community projects, newest first
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityProjectList"
+    post:
+      operationId: createCommunityProject
+      tags: [projects]
+      summary: Publish a community project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityProjectInput"
+      responses:
+        "201":
+          description: The published project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityProject"
+        "400":
+          description: The project details are invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Too many project submissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +76,60 @@ components:
           type: string
       required:
         - status
+    CommunityProjectInput:
+      type: object
+      required: [title, description, lead]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 140
+        description:
+          type: string
+          minLength: 20
+          maxLength: 1200
+        lead:
+          type: string
+          minLength: 1
+          maxLength: 120
+        category:
+          type: string
+          maxLength: 120
+        link:
+          type: ["string", "null"]
+          format: uri
+          maxLength: 500
+    CommunityProject:
+      type: object
+      required: [id, title, description, impact, status, lead, category, link, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        impact:
+          type: string
+        status:
+          type: string
+        lead:
+          type: string
+        category:
+          type: string
+        link:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+    CommunityProjectList:
+      type: array
+      items:
+        $ref: "#/components/schemas/CommunityProject"
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
 

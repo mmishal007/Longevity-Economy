@@ -14,3 +14,46 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary List community-submitted projects
+ */
+export const ListCommunityProjectsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string(),
+  impact: zod.string(),
+  status: zod.string(),
+  lead: zod.string(),
+  category: zod.string(),
+  link: zod.string().nullable(),
+  createdAt: zod.coerce.date(),
+});
+export const ListCommunityProjectsResponse = zod.array(
+  ListCommunityProjectsResponseItem,
+);
+
+/**
+ * @summary Publish a community project
+ */
+export const createCommunityProjectBodyTitleMax = 140;
+
+export const createCommunityProjectBodyDescriptionMin = 20;
+export const createCommunityProjectBodyDescriptionMax = 1200;
+
+export const createCommunityProjectBodyLeadMax = 120;
+
+export const createCommunityProjectBodyCategoryMax = 120;
+
+export const createCommunityProjectBodyLinkMax = 500;
+
+export const CreateCommunityProjectBody = zod.object({
+  title: zod.string().min(1).max(createCommunityProjectBodyTitleMax),
+  description: zod
+    .string()
+    .min(createCommunityProjectBodyDescriptionMin)
+    .max(createCommunityProjectBodyDescriptionMax),
+  lead: zod.string().min(1).max(createCommunityProjectBodyLeadMax),
+  category: zod.string().max(createCommunityProjectBodyCategoryMax).optional(),
+  link: zod.string().url().max(createCommunityProjectBodyLinkMax).nullish(),
+});

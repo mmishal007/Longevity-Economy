@@ -8,3 +8,47 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface CommunityProjectInput {
+  /**
+   * @minLength 1
+   * @maxLength 140
+   */
+  title: string;
+  /**
+   * @minLength 20
+   * @maxLength 1200
+   */
+  description: string;
+  /**
+   * @minLength 1
+   * @maxLength 120
+   */
+  lead: string;
+  /** @maxLength 120 */
+  category?: string;
+  /**
+   * @maxLength 500
+   * @nullable
+   */
+  link?: string | null;
+}
+
+export interface CommunityProject {
+  id: number;
+  title: string;
+  description: string;
+  impact: string;
+  status: string;
+  lead: string;
+  category: string;
+  /** @nullable */
+  link: string | null;
+  createdAt: string;
+}
+
+export type CommunityProjectList = CommunityProject[];
+
+export interface ErrorResponse {
+  error: string;
+}
