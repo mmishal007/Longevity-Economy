@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 
 const PLAYBOOK_URL = "https://reports.weforum.org/docs/WEF_The_Longevity_Economy_Playbook_Designing_the_Future_for_an_Ageing_World_2026.pdf";
+const PRINCIPLES_REPORT_URL = "https://www3.weforum.org/docs/WEF_Longevity_Economy_Principles_2024.pdf";
 const RELATED_INITIATIVES = [
   {
     title: "Longevity Economy Taskforce",
@@ -266,6 +267,17 @@ export default function AboutPage() {
 
       <div>
         <SectionHead eyebrow="Shared principles, local action" title="Explore the six principles" sub="Select a principle to see what it means in practice." />
+        <a
+          href={PRINCIPLES_REPORT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pb-link mb-4"
+          data-testid="link-wef-principles-report"
+        >
+          <BookOpen className="w-4 h-4" />
+          Read the WEF Longevity Economy Principles report
+          <ArrowUpRight className="w-4 h-4" />
+        </a>
         <div className="pb-principles-track flex gap-2 overflow-x-auto pb-2 flex-nowrap sm:flex-wrap mb-5" role="group" aria-label="Select principle">
           {PRINCIPLES.map((p, i) => (
             <button
