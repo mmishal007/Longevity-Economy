@@ -12,6 +12,9 @@ describe("country flags", () => {
     expect(countryFlag("UK")).toBe("🇬🇧");
     expect(countryFlag("South Korea")).toBe("🇰🇷");
     expect(countryFlag("Madrid, Spain")).toBe("🇪🇸");
+    expect(countryFlag("China")).toBe("🇨🇳");
+    expect(countryFlag("Shanghai, China")).toBe("🇨🇳");
+    expect(countryFlag("People's Republic of China")).toBe("🇨🇳");
   });
   it("does not guess a flag for missing or ambiguous locations", () => {
     expect(countryFlag("")).toBeNull();
