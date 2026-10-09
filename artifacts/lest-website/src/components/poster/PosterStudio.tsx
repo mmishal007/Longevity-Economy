@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import PosterStudioView from "./PosterStudioView";
-import { DEFAULT_POSTER_QUOTE, POSTER_FIELD_MAX_LENGTH, type PosterAction, type PosterFields, type PosterIdentity, type PosterStatus } from "@/lib/poster/types";
+import { DEFAULT_POSTER_QUOTE, POSTER_FIELD_MAX_LENGTH, POSTER_NAME_MAX_LENGTH, type PosterAction, type PosterFields, type PosterIdentity, type PosterStatus } from "@/lib/poster/types";
 import { initialsForName, validateReplacementPhoto } from "@/lib/poster/model";
 import { loadCanvasImage, resolveProfilePhoto } from "@/lib/poster/images";
 import { renderPosterPng } from "@/lib/poster/render";
@@ -21,7 +21,7 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
   const selectedDesign = draft.design;
   const [manualName, setManualName] = useState("");
   const posterIdentity = isManual
-    ? { ...identity, fullName: manualName.trim(), initials: initialsForName(manualName), nameUsesFallback: !manualName.trim() }
+    ? { ...identity, fullName: manualName, initials: initialsForName(manualName), nameUsesFallback: !manualName.trim() }
     : identity;
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
   const [photoMode, setPhotoMode] = useState<"profile" | "replacement" | "initials">("initials");
@@ -30,7 +30,7 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
   const [status, setStatus] = useState<PosterStatus>("loading");
   const [statusMessage, setStatusMessage] = useState("Preparing your personal poster…");
   const [output, setOutput] = useState<{ blob: Blob; url: string } | null>(null);
-  const caption = draft.caption ?? suggestedCaption(identity, fields);
+  const caption = draft.caption ?? suggestedCaption(posterIdentity, fields);
   const [action, setAction] = useState<PosterAction>(null);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const generation = useRef(0);
@@ -61,9 +61,10 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
   }, [identity.profileImageUrl, invalidate]);
 
   useEffect(() => {
+    if (isManual) return;
     void restoreProfilePhoto();
     return () => { photoRequest.current += 1; };
-  }, [restoreProfilePhoto]);
+  }, [restoreProfilePhoto, isManual]);
 
   useEffect(() => {
     if (photoBusy || !draftReady) return;
@@ -73,8 +74,8 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
     const timer = setTimeout(async () => {
       try {
         const result = await renderPosterPng({
-          identity, fields, design: selectedDesign, photo,
-          logoUrl: `${import.meta.env.BASE_URL}logo.svg`,
+          identity: posterIdentity, fields, design: selectedDesign, photo,
+          logoUrl: `${import.meta.env.BASE_URL}longevity-economy-mark.png`,
         });
         if (request !== generation.current) return;
         const url = URL.createObjectURL(result.blob);
@@ -83,7 +84,7 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
         setOutput({ blob: result.blob, url });
         setStatus("ready");
         const warnings = [
-          identity.nameUsesFallback ? "Your account has no name yet. Add it in your account settings to personalise this poster." : null,
+          posterIdentity.nameUsesFallback ? (isManual ? "Enter your name to download your badge." : "Your account has no name yet. Add it in your account settings to personalise this poster.") : null,
           result.warning,
         ].filter(Boolean).join(" ");
         setStatusMessage(warnings || "Your poster is ready to download or share.");
@@ -97,7 +98,7 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
       clearTimeout(timer);
       generation.current += 1;
     };
-  }, [identity.fullName, identity.initials, identity.nameUsesFallback, fields, selectedDesign, photo, photoBusy, draftReady]);
+  }, [posterIdentity.fullName, posterIdentity.initials, posterIdentity.nameUsesFallback, isManual, fields, selectedDesign, photo, photoBusy, draftReady]);
 
   useEffect(() => () => {
     photoRequest.current += 1;
@@ -139,12 +140,12 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
   }
 
   const currentOutput = { status, blob: output?.blob ?? null, url: output?.url ?? null };
-  const canExport = draftReady && isPosterReady(currentOutput) && !photoBusy && !action;
+  const canExport = draftReady && isPosterReady(currentOutput) && !photoBusy && !action && (!isManual || Boolean(posterIdentity.fullName.trim()));
 
   function handleDownload() {
     if (!canExport) return;
     try {
-      downloadPoster(currentOutput, identity.fullName);
+      downloadPoster(currentOutput, posterIdentity.fullName);
       setActionMessage("Your PNG download has started. You can share it from your device.");
     } catch {
       setActionMessage("The download couldn't start. Please try again.");
@@ -156,7 +157,7 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
     setAction("share");
     setActionMessage("Opening your device's sharing options…");
     try {
-      const result = await sharePoster(currentOutput, identity.fullName, caption);
+      const result = await sharePoster(currentOutput, posterIdentity.fullName, caption);
       setActionMessage(result === "shared" ? "Your poster was shared." : result === "cancelled"
         ? "Sharing was cancelled. Your poster is still ready."
         : "Your poster was downloaded. You can share the PNG from your device.");
@@ -183,12 +184,14 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
 
   return (
     <PosterStudioView
-      identity={identity} fields={fields} selectedDesign={selectedDesign}
+      identity={posterIdentity} fields={fields} selectedDesign={selectedDesign}
+      manualName={isManual} draftPersistence={isManual ? "session" : "account"}
+      onManualNameChange={(value) => { invalidate(); setManualName(value.slice(0, POSTER_NAME_MAX_LENGTH)); }}
       draftReady={draftReady} draftStatus={draftStatus} draftError={draftError} onRetrySave={retrySave}
       draftConflict={draftConflict} onUseSavedVersion={useSavedVersion}
       onFieldChange={(field, value) => {
         invalidate();
-        updateDraft(previous => ({ ...previous, fields: { ...previous.fields, [field]: value.slice(0, POSTER_FIELD_MAX_LENGTH[field]) } }));
+        updateDraft(previous => ({ ...previous, fields: { ...previous.fields, [field]: field === "collaborationType" ? (value === "ambassador" ? "ambassador" : "taskforce") : value.slice(0, POSTER_FIELD_MAX_LENGTH[field]) } }));
       }}
       onDesignChange={(design) => {
         if (design === selectedDesign) return;

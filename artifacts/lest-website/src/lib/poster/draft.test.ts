@@ -19,13 +19,19 @@ describe("account poster drafts", () => {
   });
 
   it("restores all text and design settings, including an intentionally blank caption", () => {
-    const draft = { ...emptyPosterDraft(), fields: { title: "Community builder", country: "Madrid, Spain", quote: "My own quote" }, design: "ripple" as const, caption: "" };
+    const draft = { ...emptyPosterDraft(), fields: { title: "Community builder", country: "Madrid, Spain", quote: "My own quote", collaborationType: "ambassador" as const }, design: "ripple" as const, caption: "" };
     expect(readPosterDraft(draft)).toEqual(draft);
   });
 
   it("never includes account identity, photos or generated files", () => {
     const draft = { ...emptyPosterDraft(), name: "Example", photo: "blob:photo", png: "blob:poster" };
     expect(readPosterDraft(draft)).toEqual(emptyPosterDraft());
+  });
+
+  it("migrates older drafts to Taskforce and rejects unknown collaboration types", () => {
+    const fields = { title: "", country: "", quote: "A quote" };
+    expect(readPosterDraft({ ...emptyPosterDraft(), fields }).fields.collaborationType).toBe("taskforce");
+    expect(() => readPosterDraft({ ...emptyPosterDraft(), fields: { ...fields, collaborationType: "unknown" } })).toThrow();
   });
 
   it("rejects oversized or invalid saved data rather than overwriting it with defaults", () => {

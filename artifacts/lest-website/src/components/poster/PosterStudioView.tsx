@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import {
   POSTER_DESIGNS,
+  POSTER_COLLABORATION_TYPES,
+  POSTER_NAME_MAX_LENGTH,
   POSTER_FIELD_MAX_LENGTH,
   type PosterStudioViewProps,
 } from "@/lib/poster/types";
@@ -30,6 +32,9 @@ export default function PosterStudioView({
   onRetrySave,
   draftConflict = false,
   onUseSavedVersion,
+  manualName = false,
+  onManualNameChange,
+  draftPersistence = "account",
   identity,
   fields,
   onFieldChange,
@@ -69,7 +74,7 @@ export default function PosterStudioView({
       <header className="poster-studio__intro">
         <div className="poster-studio__intro-copy">
           <p className="poster-kicker"><Sparkles size={14} aria-hidden="true" /> My Space / Community studio</p>
-          <h2 id="poster-studio-title">Make your mark.</h2>
+          <h2 id="poster-studio-title">Your personalized longevity badge</h2>
           <p className="poster-studio__lede">
             Put your perspective on longer lives into a poster worth sharing.
           </p>
@@ -89,7 +94,8 @@ export default function PosterStudioView({
 
       <div className="poster-account-save" role="status" aria-live="polite" data-testid="poster-autosave" data-state={draftStatus}>
         <span>
-          {draftStatus === "loading" ? "Loading your saved details…"
+          {draftPersistence === "session" ? "Your details stay in this session. Download your badge before leaving."
+            : draftStatus === "loading" ? "Loading your saved details…"
             : draftStatus === "saving" ? "Saving to your account…"
             : draftStatus === "saved" ? "Saved to your account"
             : draftStatus === "error" ? draftError
@@ -109,6 +115,15 @@ export default function PosterStudioView({
                 <p>Choose how you want to show up.</p>
               </div>
             </div>
+            {manualName && (
+              <label className="poster-field" style={{ marginBottom: "1rem" }}>
+                <span className="poster-field__label">Your name</span>
+                <input type="text" value={identity.fullName} maxLength={POSTER_NAME_MAX_LENGTH}
+                  data-testid="input-poster-name" autoComplete="name" required
+                  placeholder="Name to appear on your badge"
+                  onChange={event => onManualNameChange?.(event.currentTarget.value)} />
+              </label>
+            )}
             <div className="poster-photo-control">
               <div className="poster-photo-control__identity">
                 <span className="poster-photo-control__avatar">
@@ -139,7 +154,7 @@ export default function PosterStudioView({
                     }}
                   />
                 </label>
-                {photoMode !== "profile" && (
+                {!manualName && photoMode !== "profile" && (
                    <button className="poster-button poster-button--text" type="button" onClick={onRestorePhoto} disabled={photoBusy} data-testid="button-restore-profile-photo">
                     <RotateCcw size={14} aria-hidden="true" /> Restore profile
                   </button>
@@ -159,6 +174,21 @@ export default function PosterStudioView({
               </div>
             </div>
             <div className="poster-fields">
+              <fieldset className="poster-field poster-field--quote">
+                <legend className="poster-field__label">Type of collaboration</legend>
+                <div className="flex flex-col gap-2 mt-2">
+                  {POSTER_COLLABORATION_TYPES.map(option => (
+                    <label key={option.value} className="poster-button poster-button--quiet" style={{ justifyContent: "flex-start", textAlign: "left" }}>
+                      <input type="radio" name="poster-collaboration" value={option.value}
+                        checked={fields.collaborationType === option.value} disabled={!draftReady}
+                        data-testid={`input-poster-collaboration-${option.value}`}
+                        onChange={() => onFieldChange("collaborationType", option.value)} />
+                      {option.label}
+                    </label>
+                  ))}
+                </div>
+                <p className="poster-helper">Appears in the top-left of all four badge designs.</p>
+              </fieldset>
               <label className="poster-field">
                 <span className="poster-field__label">Title</span>
                 <input

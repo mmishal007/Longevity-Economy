@@ -154,8 +154,18 @@ function portrait(ctx: Context, data: Content, x: number, y: number, w: number, 
 }
 
 function brand(ctx: Context, data: Content, x: number, y: number, ink: string, width = 720) {
-  if (data.logo) ctx.drawImage(data.logo, x, y, 60, 60);
-  text(ctx, "LONGEVITY ECONOMY\nSHAPERS TASKFORCE", x + 78, y + 3, width - 78, 60, 23, ink, 700);
+  if (data.logo) {
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.roundRect(x, y, 80, 48, 10);
+    ctx.fill();
+    const logoHeight = 64 * data.logo.naturalHeight / data.logo.naturalWidth;
+    ctx.drawImage(data.logo, x + 8, y + (48 - logoHeight) / 2, 64, logoHeight);
+  }
+  const label = data.fields.collaborationType === "ambassador"
+    ? "LONGEVITY AMBASSADOR"
+    : "LONGEVITY ECONOMY SHAPERS TASKFORCE";
+  text(ctx, label, x + 96, y + 8, width - 96, 42, 19, ink, 700);
 }
 
 export function profileDetailsY(nameY: number, renderedNameHeight: number): number {

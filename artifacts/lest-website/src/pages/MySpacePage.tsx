@@ -1,5 +1,5 @@
 import { SignIn, SignUp, useClerk, useUser, UserButton } from "@clerk/react";
-import { type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowRight, CheckCircle2, LogOut, ShieldCheck } from "lucide-react";
 import LoadingState from "@/components/LoadingState";
@@ -53,22 +53,32 @@ export function SignUpPage() {
 export default function MySpacePage() {
   const { isLoaded, isSignedIn, user } = useUser();
   const { signOut } = useClerk();
+  const [manualMode, setManualMode] = useState(false);
   if (!isLoaded) return <LoadingState message="Loading your account..." />;
 
   if (!isSignedIn) {
+    if (manualMode) return (
+      <div className="space-y-6">
+        <button type="button" className="pb-btn pb-btn-ghost" onClick={() => setManualMode(false)}>Back to sign-in options</button>
+        <PosterStudio mode="manual" identity={{ fullName: "", initials: "LE", profileImageUrl: null, nameUsesFallback: true }} />
+      </div>
+    );
     return (
       <section className="pb-card max-w-xl mx-auto p-6 sm:p-10 text-center" data-testid="my-space-signed-out">
         <div className="w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-5" style={{ background: "var(--green-surface)", color: "var(--green-text)" }}>
           <ShieldCheck className="w-8 h-8" />
         </div>
-        <h3 className="pb-display text-3xl sm:text-4xl">Make this your space</h3>
+        <h3 className="pb-display text-3xl sm:text-4xl">Generate your personalized longevity badge</h3>
         <p className="text-sm sm:text-base mt-4 leading-relaxed" style={{ color: "var(--grey)" }}>
-          Create an account or sign in to join the Longevity Economy community.
+          Sign in to use your account name and photo, with your badge details saved across devices. Or create without an account by entering your name and choosing a photo.
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-3 mt-7">
           <Link href="/sign-up" target={isEmbedded ? "_blank" : undefined} rel={isEmbedded ? "noopener noreferrer" : undefined} className="pb-btn pb-btn-primary justify-center" data-testid="button-my-space-sign-up">Create an account <ArrowRight className="w-4 h-4" /></Link>
           <Link href="/sign-in" target={isEmbedded ? "_blank" : undefined} rel={isEmbedded ? "noopener noreferrer" : undefined} className="pb-btn pb-btn-ghost justify-center" data-testid="button-my-space-sign-in">Sign in</Link>
         </div>
+        <button type="button" className="pb-btn pb-btn-ghost justify-center mx-auto mt-4" data-testid="button-my-space-manual" onClick={() => setManualMode(true)}>
+          Create a badge manually <ArrowRight className="w-4 h-4" />
+        </button>
       </section>
     );
   }

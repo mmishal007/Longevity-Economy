@@ -110,7 +110,7 @@ export function useAccountPosterDraft({ accountAutosave = true }: { accountAutos
     setDraft(previous => {
       const next = readPosterDraft(update(previous));
       latest.current = next;
-    if (accountId && accountAutosave) keepPendingDraft(accountId, saved.current, next);
+      if (accountId && accountAutosave) keepPendingDraft(accountId, saved.current, next);
       return next;
     });
   }, [accountId, accountAutosave]);
