@@ -19,6 +19,7 @@ import {
 import "./poster-studio.css";
 import { nextPlaybookQuote } from "@/lib/poster/quotes";
 import { POSTER_CAPTION_MAX_LENGTH } from "@/lib/poster/draft";
+import { DEFAULT_PHOTO_CROP } from "@/lib/poster/crop";
 
 function InitialAvatar({ initials }: { initials: string }) {
   return <span className="poster-avatar-fallback" aria-hidden="true">{initials || "LE"}</span>;
@@ -47,6 +48,8 @@ export default function PosterStudioView({
   photoPreviewUrl,
   photoBusy,
   photoMessage,
+  photoCrop,
+  onPhotoCropChange,
   onSelectPhoto,
   onRestorePhoto,
   caption,
@@ -161,6 +164,39 @@ export default function PosterStudioView({
               </div>
             </div>
             <p className="poster-helper">JPEG, PNG or WebP · up to 10 MB. Your photo stays in this browser session.</p>
+            <fieldset className="poster-crop-controls" disabled={photoBusy || !photoPreviewUrl}
+              aria-describedby="poster-crop-help" data-testid="controls-poster-crop">
+              <legend>Frame your face</legend>
+              <p id="poster-crop-help" className="poster-helper">
+                {photoPreviewUrl ? "Adjust the sliders and check your poster preview. Use touch or arrow keys. Zoom in if a position slider has no visible effect."
+                  : "Choose a photo to adjust its framing. Your initials need no crop."}
+                {" "}The same framing applies to all four designs and stays in this session.
+              </p>
+              {([
+                { key: "x", label: "Horizontal position", min: 0, max: 1, step: .01, start: "Left", end: "Right" },
+                { key: "y", label: "Vertical position", min: 0, max: 1, step: .01, start: "Top", end: "Bottom" },
+                { key: "zoom", label: "Zoom", min: 1, max: 3, step: .05, start: "1×", end: "3×" },
+              ] as const).map(control => (
+                <label className="poster-crop-control" key={control.key}>
+                  <span className="poster-field__label">{control.label}
+                    <span data-testid={`text-poster-crop-${control.key}`}>
+                      {control.key === "zoom" ? `${photoCrop.zoom.toFixed(2)}×` : `${Math.round(photoCrop[control.key] * 100)}%`}
+                    </span>
+                  </span>
+                  <input type="range" min={control.min} max={control.max} step={control.step}
+                    value={photoCrop[control.key]} aria-label={control.label}
+                    aria-valuetext={control.key === "zoom" ? `${photoCrop.zoom.toFixed(2)} times`
+                      : `${Math.round(photoCrop[control.key] * 100)} percent from ${control.start.toLowerCase()}`}
+                    data-testid={`input-poster-crop-${control.key}`}
+                    onChange={event => onPhotoCropChange({ ...photoCrop, [control.key]: Number(event.currentTarget.value) })} />
+                  <span className="poster-crop-control__ends" aria-hidden="true"><span>{control.start}</span><span>{control.end}</span></span>
+                </label>
+              ))}
+              <button type="button" className="poster-button poster-button--quiet" data-testid="button-reset-poster-crop"
+                onClick={() => onPhotoCropChange({ ...DEFAULT_PHOTO_CROP })}>
+                <RotateCcw size={14} aria-hidden="true" /> Reset framing
+              </button>
+            </fieldset>
             {photoMessage && <p className="poster-feedback" role="status" aria-live="polite">{photoMessage}</p>}
           </section>
 

@@ -5,13 +5,15 @@ import { drawOrbit } from "./designs/orbit";
 import { drawEditorial } from "./designs/editorial";
 import { drawRipple } from "./designs/ripple";
 import { drawStatement } from "./designs/statement";
+import type { PosterPhotoCrop } from "./crop";
 export { POSTER_WIDTH, POSTER_HEIGHT, POSTER_HEADER_FONT_SIZES, POSTER_SAFE_ZONES, wrapPosterText, posterAffiliationLines, posterAffiliationLabel, profileDetailsY, posterSafeZonesAreSeparated } from "./layout";
-type Content = { identity: PosterIdentity; fields: PosterFields; photo: HTMLImageElement | null; logo: HTMLImageElement | null };
+type Content = { identity: PosterIdentity; fields: PosterFields; photo: HTMLImageElement | null; logo: HTMLImageElement | null; photoCrop?: PosterPhotoCrop };
 const DRAWERS: Record<PosterDesignId, (ctx: CanvasRenderingContext2D, data: Content) => void> = { orbit: drawOrbit, editorial: drawEditorial, ripple: drawRipple, statement: drawStatement };
 
 export async function renderPosterPng(options: {
   identity: PosterIdentity; fields: PosterFields; design: PosterDesignId;
   photo: HTMLImageElement | null; logoUrl: string;
+  photoCrop?: PosterPhotoCrop;
 }): Promise<{ blob: Blob; warning: string | null }> {
   await document.fonts.ready;
   let fontWarning: string | null = null;
@@ -26,7 +28,7 @@ export async function renderPosterPng(options: {
   const ctx = canvas.getContext("2d", { alpha: false });
   if (!ctx) throw new Error("Your browser couldn't create the poster. Try another browser.");
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-  const data: Content = { identity: options.identity, fields: options.fields, photo: options.photo, logo };
+  const data: Content = { identity: options.identity, fields: options.fields, photo: options.photo, photoCrop: options.photoCrop, logo };
   DRAWERS[options.design](ctx, data);
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((result) => {

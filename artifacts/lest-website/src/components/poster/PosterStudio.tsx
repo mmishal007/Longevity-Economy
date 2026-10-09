@@ -7,6 +7,7 @@ import { renderPosterPng } from "@/lib/poster/render";
 import { downloadPoster, isPosterReady, sharePoster } from "@/lib/poster/actions";
 import { useAccountPosterDraft } from "@/hooks/useAccountPosterDraft";
 import { POSTER_CAPTION_MAX_LENGTH } from "@/lib/poster/draft";
+import { DEFAULT_PHOTO_CROP, normalizePhotoCrop, type PosterPhotoCrop } from "@/lib/poster/crop";
 
 function suggestedCaption(identity: PosterIdentity, fields: PosterFields) {
   const context = [fields.title.trim(), fields.country.trim()].filter(Boolean).join(" · ");
@@ -24,6 +25,8 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
     ? { ...identity, fullName: manualName, initials: initialsForName(manualName), nameUsesFallback: !manualName.trim() }
     : identity;
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
+  // Deliberately excluded from account drafts and browser recovery storage.
+  const [photoCrop, setPhotoCrop] = useState<PosterPhotoCrop>({ ...DEFAULT_PHOTO_CROP });
   const [photoMode, setPhotoMode] = useState<"profile" | "replacement" | "initials">("initials");
   const [photoBusy, setPhotoBusy] = useState(!isManual);
   const [photoMessage, setPhotoMessage] = useState<string | null>(null);
@@ -55,6 +58,7 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
     if (replacementUrl.current) URL.revokeObjectURL(replacementUrl.current);
     replacementUrl.current = null;
     setPhoto(result.image);
+    setPhotoCrop({ ...DEFAULT_PHOTO_CROP });
     setPhotoMode(result.image ? "profile" : "initials");
     setPhotoMessage(result.message);
     setPhotoBusy(false);
@@ -74,7 +78,7 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
     const timer = setTimeout(async () => {
       try {
         const result = await renderPosterPng({
-          identity: posterIdentity, fields, design: selectedDesign, photo,
+          identity: posterIdentity, fields, design: selectedDesign, photo, photoCrop,
           logoUrl: `${import.meta.env.BASE_URL}longevity-economy-lockup.png`,
         });
         if (request !== generation.current) return;
@@ -98,7 +102,7 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
       clearTimeout(timer);
       generation.current += 1;
     };
-  }, [posterIdentity.fullName, posterIdentity.initials, posterIdentity.nameUsesFallback, isManual, fields, selectedDesign, photo, photoBusy, draftReady]);
+  }, [posterIdentity.fullName, posterIdentity.initials, posterIdentity.nameUsesFallback, isManual, fields, selectedDesign, photo, photoCrop, photoBusy, draftReady]);
 
   useEffect(() => () => {
     photoRequest.current += 1;
@@ -129,6 +133,7 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
       if (replacementUrl.current) URL.revokeObjectURL(replacementUrl.current);
       replacementUrl.current = url;
       setPhoto(decodedPhoto);
+      setPhotoCrop({ ...DEFAULT_PHOTO_CROP });
       setPhotoMode("replacement");
       setPhotoMessage("This photo is used only for your poster. Your account photo has not changed.");
     } catch {
@@ -200,6 +205,11 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
       }}
       previewUrl={output?.url ?? null} canExport={canExport} status={status} statusMessage={statusMessage}
       photoMode={photoMode} photoPreviewUrl={photo?.src ?? null} photoBusy={photoBusy} photoMessage={photoMessage}
+      photoCrop={photoCrop} onPhotoCropChange={(crop) => {
+        if (!photo || photoBusy) return;
+        invalidate();
+        setPhotoCrop(normalizePhotoCrop(crop));
+      }}
       onSelectPhoto={(file) => { void selectPhoto(file); }}
       onRestorePhoto={() => { void restoreProfilePhoto(); }}
       caption={caption} onCaptionChange={(value) => {

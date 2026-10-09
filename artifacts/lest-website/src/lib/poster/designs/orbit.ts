@@ -1,6 +1,7 @@
 import type { PosterFields, PosterIdentity } from "../types";
 import { POSTER_SAFE_ZONES } from "../layout";
 import { drawAdaptiveQuote } from "../quote-layout";
+import { drawCroppedPhoto, type PosterPhotoCrop } from "../crop";
 
 export const POSTER_WIDTH = 1080;
 
@@ -18,6 +19,7 @@ type Content = {
   identity: PosterIdentity;
   fields: PosterFields;
   photo: HTMLImageElement | null;
+  photoCrop?: PosterPhotoCrop;
   logo: HTMLImageElement | null;
 };
 
@@ -182,10 +184,7 @@ function drawPortrait(ctx: Context, data: Content, box: Rect) {
   ctx.fillStyle = C.sky;
   ctx.fillRect(box.x, box.y, box.width, box.height);
   if (data.photo) {
-    const scale = Math.max(box.width / data.photo.naturalWidth, box.height / data.photo.naturalHeight);
-    const width = data.photo.naturalWidth * scale;
-    const height = data.photo.naturalHeight * scale;
-    ctx.drawImage(data.photo, cx - width / 2, cy - height / 2, width, height);
+    drawCroppedPhoto(ctx, data.photo, box, data.photoCrop);
   } else {
     ctx.font = "700 136px Inter, sans-serif";
     ctx.fillStyle = C.navy;

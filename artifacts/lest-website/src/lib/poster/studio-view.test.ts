@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import PosterStudioView from "@/components/poster/PosterStudioView";
 import type { PosterStudioViewProps } from "./types";
+import { DEFAULT_PHOTO_CROP } from "./crop";
 
 const props: PosterStudioViewProps = {
   identity: { fullName: "Alex Example", initials: "AE", profileImageUrl: null, nameUsesFallback: false },
@@ -18,6 +19,8 @@ const props: PosterStudioViewProps = {
   photoPreviewUrl: null,
   photoBusy: false,
   photoMessage: null,
+  photoCrop: { ...DEFAULT_PHOTO_CROP },
+  onPhotoCropChange: () => {},
   onSelectPhoto: () => {},
   onRestorePhoto: () => {},
   caption: "",
@@ -30,6 +33,26 @@ const props: PosterStudioViewProps = {
 };
 
 describe("poster studio quote controls", () => {
+  it("provides labeled native touch and keyboard crop sliders, disabled for initials", () => {
+    const markup = renderToStaticMarkup(createElement(PosterStudioView, props));
+    expect(markup).toMatch(/<fieldset[^>]*disabled=""/);
+    expect(markup).toContain("Your initials need no crop");
+    const withPhoto = renderToStaticMarkup(createElement(PosterStudioView, {
+      ...props, photoPreviewUrl: "blob:local-photo", photoMode: "replacement",
+      photoCrop: { x: .2, y: .8, zoom: 2 },
+    }));
+    expect(withPhoto).not.toMatch(/<fieldset[^>]*disabled/);
+    for (const label of ["Horizontal position", "Vertical position", "Zoom"]) {
+      expect(withPhoto).toContain(`aria-label="${label}"`);
+    }
+    expect(withPhoto.match(/type="range"/g)).toHaveLength(3);
+    expect(withPhoto).toContain('value="0.2"');
+    expect(withPhoto).toContain('value="0.8"');
+    expect(withPhoto).toContain('value="2"');
+    expect(withPhoto).toContain('data-testid="button-reset-poster-crop"');
+    const busy = renderToStaticMarkup(createElement(PosterStudioView, { ...props, photoPreviewUrl: "blob:photo", photoBusy: true }));
+    expect(busy).toMatch(/<fieldset[^>]*disabled=""/);
+  });
   it("uses a single membership checkbox to set the poster affiliation", () => {
     const markup = renderToStaticMarkup(createElement(PosterStudioView, props));
     expect(markup).toContain('data-testid="input-poster-taskforce-member"');

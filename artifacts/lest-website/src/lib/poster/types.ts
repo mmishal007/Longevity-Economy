@@ -1,3 +1,5 @@
+import type { PosterPhotoCrop } from "./crop";
+
 export const POSTER_DESIGNS = [
   { id: "orbit", name: "Orbit", description: "Portrait-led with a field of generation dots." },
   { id: "editorial", name: "Editorial", description: "A quote-first, publication-inspired layout." },
@@ -65,6 +67,8 @@ export interface PosterStudioViewProps {
   photoPreviewUrl: string | null;
   photoBusy: boolean;
   photoMessage: string | null;
+  photoCrop: PosterPhotoCrop;
+  onPhotoCropChange: (crop: PosterPhotoCrop) => void;
   onSelectPhoto: (file: File) => void;
   onRestorePhoto: () => void;
   caption: string;
