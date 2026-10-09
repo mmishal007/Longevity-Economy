@@ -30,6 +30,10 @@ export default defineConfig({
       clean: true,
       prettier: true,
       override: {
+        // The workspace catalog obscures the installed version from Orval detection.
+        query: {
+          version: 5,
+        },
         fetch: {
           includeHttpResponseReturnType: false,
         },
@@ -57,6 +61,8 @@ export default defineConfig({
       prettier: true,
       override: {
         zod: {
+          // Generated schemas import "zod" (v3), not the separate "zod/v4" entrypoint.
+          version: 3,
           coerce: {
             query: ['boolean', 'number', 'string'],
             param: ['boolean', 'number', 'string'],

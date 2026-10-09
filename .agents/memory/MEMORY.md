@@ -5,3 +5,4 @@
 - [Account poster drafts](account-poster-drafts.md) — poster text and design autosave across devices; temporary recovery is account-scoped and excludes photos and PNGs.
 - [Component test fidelity](component-test-fidelity.md) — passing helper tests and production builds do not prove the actual controls are covered by the standalone test runner.
 - [Project publishing policy](project-publishing-policy.md) — new projects require accounts, publish immediately, and show public contributor identity and project photos.
+- [Dependency remediation](dependency-remediation.md) — targeted pnpm updates can retain vulnerable transitives; verify the full lockfile before declaring fixes complete.

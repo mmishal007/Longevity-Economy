@@ -1,0 +1,40 @@
+diff --git a/dist/path-filter.js b/dist/path-filter.js
+--- a/dist/path-filter.js
++++ b/dist/path-filter.js
+@@ -1,5 +1,5 @@
+ import isGlob from 'is-glob';
+-import micromatch from 'micromatch';
++import picomatch from 'picomatch';
+ import { HttpProxyMiddlewareError } from './errors.js';
+ export function matchPathFilter(pathFilter = '/', uri, req) {
+     // single path
+@@ -43,8 +43,27 @@
+ }
+ function matchSingleGlobPath(pattern, uri) {
+     const pathname = getUrlPathName(uri);
+-    const matches = micromatch([pathname], pattern);
+-    return matches && matches.length > 0;
++    if (!pathname) return false;
++    // Preserve micromatch's ordered include/exclude semantics for one pathname.
++    // Picomatch handles glob compilation without the unpatched braces dependency.
++    const patterns = [].concat(pattern);
++    let included = false;
++    let omitted = false;
++    let negatives = 0;
++    for (const value of patterns) {
++        const matcher = picomatch(String(value), {}, true);
++        const negated = matcher.state.negated || matcher.state.negatedExtglob;
++        if (negated) negatives++;
++        const matched = matcher(pathname);
++        if (negated ? !matched : matched) {
++            if (negated) omitted = true;
++            else {
++                included = true;
++                omitted = false;
++            }
++        }
++    }
++    return (negatives === patterns.length || included) && !omitted;
+ }
+ function matchMultiGlobPath(patternList, uri) {
+     return matchSingleGlobPath(patternList, uri);
