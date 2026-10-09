@@ -45,25 +45,29 @@ export default function PersonCard({ name, title, organization, country, bio, hu
         </div>
       )}
       <div className="ppl-body">
+        {(tagText || li) && (
+          <div className="ppl-card__actions">
+            {tagText && <span className="pb-chip ppl-card__tag">{tagText}</span>}
+            {li && (
+              <a
+                href={li.startsWith("http") ? li : `https://${li}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pb-link ppl-link"
+                aria-label={`${name} on LinkedIn`}
+                title={`${name} on LinkedIn`}
+                data-testid={`link-linkedin-${slug}`}
+              >
+                <Linkedin className="w-4 h-4" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        )}
         <h3 className="ppl-name" data-testid={`text-name-${slug}`}>{name}</h3>
         {t && <p className="ppl-role">{t}</p>}
         {org && <p className="ppl-org">{org}</p>}
-        {tagText && <span className="pb-chip" style={{ marginTop: ".35rem" }}>{tagText}</span>}
         {showCountry && <p className="ppl-country">{place}</p>}
         {b && <p className="ppl-bio">{b}</p>}
-        {li && (
-          <a
-            href={li.startsWith("http") ? li : `https://${li}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pb-link ppl-link"
-            aria-label={`${name} on LinkedIn`}
-            data-testid={`link-linkedin-${slug}`}
-          >
-            <Linkedin className="w-3.5 h-3.5" />
-            LinkedIn
-          </a>
-        )}
       </div>
     </article>
   );

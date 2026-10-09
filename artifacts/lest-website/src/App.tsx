@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ArrowUpRight, Home, Users, FolderOpen, Info, CircleUserRound, Gamepad2 } from "lucide-react";
 import { Route, Switch, useLocation } from "wouter";
-import { useUser } from "@clerk/react";
 import HomePage from "@/pages/HomePage";
 import PeoplePage from "@/pages/PeoplePage";
 import ProjectsPage from "@/pages/ProjectsPage";
@@ -21,29 +20,17 @@ const LONGEVITY_GAME_URL = "https://life-in-2050-longevity-economy-game.vercel.a
 
 function App() {
   const [location, setLocation] = useLocation();
-  const { isLoaded, isSignedIn } = useUser();
-  const initialLocation = useRef(location);
-  const hasExplicitlyNavigated = useRef(false);
-  const initialHomeRedirectHandled = useRef(false);
   const activeTab = location.startsWith("/sign-in") || location.startsWith("/sign-up")
     ? "my-space"
     : TABS.find((tab) => location === `/${tab.id}`)?.id || "home";
   const [peopleTab, setPeopleTab] = useState<"steering" | "shapers">("shapers");
   const isInnerPage = activeTab !== "home";
   const go = (t: string) => {
-    hasExplicitlyNavigated.current = true;
     const tab = t === "shapers" ? "people" : t;
     setLocation(tab === "home" ? "/" : `/${tab}`);
     setPeopleTab(t === "steering" ? "steering" : "shapers");
     window.scrollTo({ top: 0 });
   };
-  useEffect(() => {
-    if (!isLoaded || initialHomeRedirectHandled.current) return;
-    initialHomeRedirectHandled.current = true;
-    if (initialLocation.current === "/" && location === "/" && isSignedIn && !hasExplicitlyNavigated.current) {
-      setLocation("/my-space", { replace: true });
-    }
-  }, [isLoaded, isSignedIn, location, setLocation]);
   const TITLES: Record<string, [string, string]> = {
     people: ["People", "Meet the global team shaping a more inclusive longevity economy."],
     projects: ["Projects", "Explore the projects shaping the future of longevity."],
