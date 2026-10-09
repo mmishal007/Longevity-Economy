@@ -84,7 +84,7 @@ export default function MySpacePage() {
           <Link href="/sign-in" target={isEmbedded ? "_blank" : undefined} rel={isEmbedded ? "noopener noreferrer" : undefined} className="pb-btn pb-btn-ghost justify-center" data-testid="button-my-space-sign-in">Sign in</Link>
         </div>
         <button type="button" className="pb-btn pb-btn-ghost justify-center mx-auto mt-4" data-testid="button-my-space-manual" onClick={() => setManualMode(true)}>
-          Create a badge manually <ArrowRight className="w-4 h-4" />
+          Create your poster manually <ArrowRight className="w-4 h-4" />
         </button>
       </section>
     );
