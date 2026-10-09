@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ArrowUpRight, Home, Users, FolderOpen, Info, CircleUserRound, Gamepad2 } from "lucide-react";
 import { Route, Switch, useLocation } from "wouter";
@@ -68,32 +68,35 @@ function App() {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
                 return (
-                  <button
-                    key={tab.id}
-                    onClick={() => go(tab.id)}
-                    data-testid={`button-tab-${tab.id}`}
-                    aria-current={isActive ? "page" : undefined}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
-                    style={{ background: isActive ? "var(--nav-active-background)" : "transparent", color: isActive ? "var(--nav-active-text)" : "var(--nav-muted)" }}
-                  >
-                    <Icon className="w-4 h-4" />
-                    <span>{tab.label}</span>
-                  </button>
+                  <Fragment key={tab.id}>
+                    {tab.id === "my-space" && (
+                      <a
+                        href={LONGEVITY_GAME_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Game: open Life in 2050 in a new tab"
+                        data-testid="link-tab-game"
+                        className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
+                        style={{ color: "var(--nav-muted)" }}
+                      >
+                        <Gamepad2 className="w-4 h-4" aria-hidden="true" />
+                        <span>Game</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                    <button
+                      onClick={() => go(tab.id)}
+                      data-testid={`button-tab-${tab.id}`}
+                      aria-current={isActive ? "page" : undefined}
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
+                      style={{ background: isActive ? "var(--nav-active-background)" : "transparent", color: isActive ? "var(--nav-active-text)" : "var(--nav-muted)" }}
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span>{tab.label}</span>
+                    </button>
+                  </Fragment>
                 );
               })}
-              <a
-                href={LONGEVITY_GAME_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Game: open Life in 2050 in a new tab"
-                data-testid="link-tab-game"
-                className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
-                style={{ color: "var(--nav-muted)" }}
-              >
-                <Gamepad2 className="w-4 h-4" aria-hidden="true" />
-                <span>Game</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
             </div>
           </nav>
         </header>
@@ -153,31 +156,34 @@ function App() {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
-              <button
-                key={tab.id}
-                onClick={() => go(tab.id)}
-                data-testid={`button-tab-mobile-${tab.id}`}
-                aria-current={isActive ? "page" : undefined}
-                className="flex flex-1 min-w-0 flex-col items-center gap-1 px-1 py-1.5 rounded-xl transition-colors"
-                style={{ background: isActive ? "var(--nav-active-background)" : "transparent", color: isActive ? "var(--nav-active-text)" : "var(--nav-muted)" }}
-              >
-                <Icon className="w-5 h-5" />
-                <span className="text-[.65rem] font-bold">{tab.label}</span>
-              </button>
+              <Fragment key={tab.id}>
+                {tab.id === "my-space" && (
+                  <a
+                    href={LONGEVITY_GAME_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Game: open Life in 2050 in a new tab"
+                    data-testid="link-tab-mobile-game"
+                    className="flex flex-1 min-w-0 flex-col items-center gap-1 px-1 py-1.5 rounded-xl transition-colors"
+                    style={{ color: "var(--nav-muted)" }}
+                  >
+                    <Gamepad2 className="w-5 h-5" aria-hidden="true" />
+                    <span className="text-[.65rem] font-bold">Game</span>
+                  </a>
+                )}
+                <button
+                  onClick={() => go(tab.id)}
+                  data-testid={`button-tab-mobile-${tab.id}`}
+                  aria-current={isActive ? "page" : undefined}
+                  className="flex flex-1 min-w-0 flex-col items-center gap-1 px-1 py-1.5 rounded-xl transition-colors"
+                  style={{ background: isActive ? "var(--nav-active-background)" : "transparent", color: isActive ? "var(--nav-active-text)" : "var(--nav-muted)" }}
+                >
+                  <Icon className="w-5 h-5" />
+                  <span className="text-[.65rem] font-bold">{tab.label}</span>
+                </button>
+              </Fragment>
             );
           })}
-          <a
-            href={LONGEVITY_GAME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Game: open Life in 2050 in a new tab"
-            data-testid="link-tab-mobile-game"
-            className="flex flex-1 min-w-0 flex-col items-center gap-1 px-1 py-1.5 rounded-xl transition-colors"
-            style={{ color: "var(--nav-muted)" }}
-          >
-            <Gamepad2 className="w-5 h-5" aria-hidden="true" />
-            <span className="text-[.65rem] font-bold">Game</span>
-          </a>
         </div>
       </nav>
     </QueryClientProvider>

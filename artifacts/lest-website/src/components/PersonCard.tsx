@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { User, Linkedin } from "lucide-react";
 import { peoplePhotoUrl } from "@/lib/people";
+import { countryFlag } from "@/lib/country";
 
 interface PersonCardProps {
   name: string;
@@ -28,6 +29,7 @@ export default function PersonCard({ name, title, organization, country, bio, hu
   const tagText = clean(tag, "special tag", "tag");
   const place = clean(country, "country");
   const showCountry = Boolean(place);
+  const flag = countryFlag(place);
   const b = clean(bio, "bio", "description", "about");
   const li = clean(linkedin, "linkedin", "linkedin url", "linkedin profile");
 
@@ -47,28 +49,24 @@ export default function PersonCard({ name, title, organization, country, bio, hu
       <div className="ppl-body">
         <div className="ppl-card__heading">
           <h3 className="ppl-name" data-testid={`text-name-${slug}`}>{name}</h3>
-        {(tagText || li) && (
-          <div className="ppl-card__actions">
-            {tagText && <span className="pb-chip ppl-card__tag">{tagText}</span>}
-            {li && (
-              <a
-                href={li.startsWith("http") ? li : `https://${li}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pb-link ppl-link"
-                aria-label={`${name} on LinkedIn`}
-                title={`${name} on LinkedIn`}
-                data-testid={`link-linkedin-${slug}`}
-              >
-                <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        )}
+          {li && (
+            <a
+              href={li.startsWith("http") ? li : `https://${li}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pb-link ppl-link"
+              aria-label={`${name} on LinkedIn`}
+              title={`${name} on LinkedIn`}
+              data-testid={`link-linkedin-${slug}`}
+            >
+              <Linkedin className="w-4 h-4" aria-hidden="true" />
+            </a>
+          )}
         </div>
+        {tagText && <span className="pb-chip ppl-card__tag">{tagText}</span>}
         {t && <p className="ppl-role">{t}</p>}
         {org && <p className="ppl-org">{org}</p>}
-        {showCountry && <p className="ppl-country">{place}</p>}
+        {showCountry && <p className="ppl-country">{flag && <span className="ppl-country__flag" aria-hidden="true">{flag}</span>}<span>{place}</span></p>}
         {b && <p className="ppl-bio">{b}</p>}
       </div>
     </article>
