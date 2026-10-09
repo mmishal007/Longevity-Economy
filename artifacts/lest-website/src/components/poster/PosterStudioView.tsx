@@ -164,7 +164,7 @@ export default function PosterStudioView({
               </div>
             </div>
             <p className="poster-helper">JPEG, PNG or WebP · up to 10 MB. Your photo stays in this browser session.</p>
-            <fieldset className="poster-crop-controls" disabled={photoBusy || !photoPreviewUrl}
+            <fieldset hidden style={{ display: "none" }} className="poster-crop-controls" disabled={photoBusy || !photoPreviewUrl}
               aria-describedby="poster-crop-help" data-testid="controls-poster-crop">
               <legend>Frame your face</legend>
               <p id="poster-crop-help" className="poster-helper">
