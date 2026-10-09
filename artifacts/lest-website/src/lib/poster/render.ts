@@ -154,33 +154,35 @@ function portrait(ctx: Context, data: Content, x: number, y: number, w: number, 
 }
 
 export function posterAffiliationLines(type: Content["fields"]["collaborationType"]): [string, string] {
-  return ["LONGEVITY ECONOMY", type === "taskforce" ? "GLOBAL SHAPERS TASKFORCE" : "AMBASSADOR"];
+  return ["LONGEVITY ECONOMY", type === "taskforce" ? "SHAPERS TASKFORCE" : "AMBASSADOR"];
 }
 
 export function posterAffiliationLabel(type: Content["fields"]["collaborationType"]): string {
   return posterAffiliationLines(type).join(" ");
 }
 
+export const POSTER_HEADER_FONT_SIZES = { heading: 36, affiliation: 51 } as const;
+
 function brand(ctx: Context, data: Content, x: number, y: number, ink: string, width = 720) {
   if (data.logo) {
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
-    ctx.roundRect(x, y + 8, 96, 64, 12);
+    ctx.roundRect(x, y + 22, 96, 64, 12);
     ctx.fill();
     const scale = Math.min(72 / data.logo.naturalWidth, 40 / data.logo.naturalHeight);
     const logoWidth = data.logo.naturalWidth * scale;
     const logoHeight = data.logo.naturalHeight * scale;
-    ctx.drawImage(data.logo, x + (96 - logoWidth) / 2, y + 8 + (64 - logoHeight) / 2, logoWidth, logoHeight);
+    ctx.drawImage(data.logo, x + (96 - logoWidth) / 2, y + 22 + (64 - logoHeight) / 2, logoWidth, logoHeight);
   }
   const [heading, affiliation] = posterAffiliationLines(data.fields.collaborationType);
   const inset = data.logo ? 116 : 0;
   const textX = x + inset;
-  text(ctx, heading, textX, y, width - inset, 32, 24, ink, 600, "left", 20, 1);
-  text(ctx, affiliation, textX, y + 35, width - inset, 43, 34, ink, 800, "left", 26, 1);
+  text(ctx, heading, textX, y, width - inset, 44, POSTER_HEADER_FONT_SIZES.heading, ink, 600, "left", POSTER_HEADER_FONT_SIZES.heading, 1);
+  text(ctx, affiliation, textX, y + 46, width - inset, 62, POSTER_HEADER_FONT_SIZES.affiliation, ink, 800, "left", POSTER_HEADER_FONT_SIZES.affiliation, 1);
   ctx.save();
   ctx.fillStyle = ink;
   ctx.globalAlpha = .45;
-  ctx.fillRect(textX, y + 88, 48, 3);
+  ctx.fillRect(textX, y + 117, 48, 3);
   ctx.restore();
 }
 
@@ -212,7 +214,7 @@ function orbit(ctx: Context, data: Content) {
     ctx.beginPath(); ctx.arc(540, 420, r, 0, Math.PI * 2);
     ctx.strokeStyle = "rgba(179,215,234,.18)"; ctx.lineWidth = 2; ctx.stroke();
   }
-  brand(ctx, data, 64, 58, BRAND.horizon);
+  brand(ctx, data, 64, 42, BRAND.horizon);
   portrait(ctx, data, zones.portrait.x, zones.portrait.y, zones.portrait.width, zones.portrait.height, 190, BRAND.green, BRAND.navy);
   identityBlock(ctx, data, zones, 66, "#FFFFFF", BRAND.horizon, "center");
   rounded(ctx, zones.quote.x, zones.quote.y, zones.quote.width, zones.quote.height, 30, "rgba(255,255,255,.10)");
@@ -226,8 +228,8 @@ function editorial(ctx: Context, data: Content) {
   const zones = POSTER_SAFE_ZONES.editorial;
   ctx.fillStyle = BRAND.linen; ctx.fillRect(0, 0, 1080, 1350);
   ctx.fillStyle = BRAND.blue; ctx.fillRect(730, 0, 350, 1350);
-  brand(ctx, data, 60, 58, BRAND.navy, 670);
-  text(ctx, "LONGER LIVES.\nSHARED OPPORTUNITY.", 60, 170, 530, 188, 55, BRAND.blue, 800);
+  brand(ctx, data, 60, 42, BRAND.navy, 670);
+  text(ctx, "LONGER LIVES.\nSHARED OPPORTUNITY.", 60, 196, 530, 162, 55, BRAND.blue, 800);
   portrait(ctx, data, zones.portrait.x, zones.portrait.y, zones.portrait.width, zones.portrait.height, 34, BRAND.horizon, BRAND.navy);
   identityBlock(ctx, data, zones, 60, BRAND.navy, BRAND.forest);
   ctx.fillStyle = BRAND.green; ctx.fillRect(60, 895, 100, 9);
@@ -243,7 +245,7 @@ function ripple(ctx: Context, data: Content) {
   ] as const) {
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
   }
-  brand(ctx, data, 64, 58, "#FFFFFF");
+  brand(ctx, data, 64, 42, "#FFFFFF");
   portrait(ctx, data, zones.portrait.x, zones.portrait.y, zones.portrait.width, zones.portrait.height, 48, BRAND.linen, BRAND.blue);
   identityBlock(ctx, data, zones, 58, "#FFFFFF", "#FFFFFF");
   rounded(ctx, zones.quote.x, zones.quote.y, zones.quote.width, zones.quote.height, 46, BRAND.linen);
@@ -255,7 +257,7 @@ function ripple(ctx: Context, data: Content) {
 function statement(ctx: Context, data: Content) {
   const zones = POSTER_SAFE_ZONES.statement;
   ctx.fillStyle = BRAND.green; ctx.fillRect(0, 0, 1080, 1350);
-  brand(ctx, data, 64, 58, BRAND.navy);
+  brand(ctx, data, 64, 42, BRAND.navy);
   ctx.fillStyle = BRAND.navy; ctx.fillRect(0, 182, 1080, 730);
   quoteMark(ctx, zones.quote.x, 210, 190, BRAND.green);
   text(ctx, data.fields.quote.trim() || "Longer lives.\nShared opportunity.", zones.quote.x, zones.quote.y + 70,
