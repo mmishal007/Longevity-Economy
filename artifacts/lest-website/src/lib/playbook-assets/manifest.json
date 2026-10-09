@@ -1,30 +1,30 @@
 {
   "bundle": "playbook-assets/longevity-playbook-design-assets.zip",
-  "bundleBytes": 17894077,
+  "bundleBytes": 17894747,
   "groups": [
     {
       "id": "covers",
       "title": "Playbook covers",
       "description": "Introduce the playbook with a centred or side-text cover.",
       "bundle": "playbook-assets/covers.zip",
-      "bundleBytes": 6153135,
+      "bundleBytes": 6153139,
       "assets": [
         {
           "id": "covers-cover-centred",
-          "title": "Cover - Centred",
+          "title": "Centred cover",
           "file": "playbook-assets/files/covers/cover-centred.png",
           "preview": "playbook-assets/previews/covers-cover-centred.webp",
-          "filename": "Cover - Centred.png",
+          "filename": "01-centred-cover.png",
           "bytes": 3483688,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "covers-cover-side-text",
-          "title": "Cover - Side text",
+          "title": "Side-text cover",
           "file": "playbook-assets/files/covers/cover-side-text.png",
           "preview": "playbook-assets/previews/covers-cover-side-text.webp",
-          "filename": "Cover - Side text.png",
+          "filename": "02-side-text-cover.png",
           "bytes": 2832902,
           "width": 2160,
           "height": 2700
@@ -36,24 +36,24 @@
       "title": "Conversation starters",
       "description": "Start a conversation about living longer.",
       "bundle": "playbook-assets/questions.zip",
-      "bundleBytes": 747458,
+      "bundleBytes": 747496,
       "assets": [
         {
           "id": "questions-1-cover",
-          "title": "1 - Cover",
+          "title": "Conversation prompts",
           "file": "playbook-assets/files/questions/1-cover.png",
           "preview": "playbook-assets/previews/questions-1-cover.webp",
-          "filename": "1 - Cover.png",
+          "filename": "01-conversation-prompts.png",
           "bytes": 488360,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "questions-1-2-cross-it-out",
-          "title": "1.2 - Cross it out",
+          "title": "Cross-it-out prompts",
           "file": "playbook-assets/files/questions/1-2-cross-it-out.png",
           "preview": "playbook-assets/previews/questions-1-2-cross-it-out.webp",
-          "filename": "1.2 - Cross it out.png",
+          "filename": "02-cross-it-out-prompts.png",
           "bytes": 406069,
           "width": 2160,
           "height": 2700
@@ -65,64 +65,64 @@
       "title": "Futures triangle",
       "description": "Explore the weight of the past, push of the present and pull of the future.",
       "bundle": "playbook-assets/futures.zip",
-      "bundleBytes": 1732818,
+      "bundleBytes": 1732844,
       "assets": [
         {
+          "id": "futures-option-1-cover",
+          "title": "Futures triangle \u2014 cover 1",
+          "file": "playbook-assets/files/futures/option-1-cover.png",
+          "preview": "playbook-assets/previews/futures-option-1-cover.webp",
+          "filename": "01-futures-triangle-cover-1.png",
+          "bytes": 323271,
+          "width": 2160,
+          "height": 2700
+        },
+        {
           "id": "futures-option-1-2-weight-of-the-past",
-          "title": "Option 1 - 2 Weight of the past",
+          "title": "Weight of the past",
           "file": "playbook-assets/files/futures/option-1-2-weight-of-the-past.png",
           "preview": "playbook-assets/previews/futures-option-1-2-weight-of-the-past.webp",
-          "filename": "Option 1 - 2 Weight of the past.png",
+          "filename": "02-weight-of-the-past.png",
           "bytes": 405716,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "futures-option-1-3-push-of-the-present",
-          "title": "Option 1 - 3 Push of the present",
+          "title": "Push of the present",
           "file": "playbook-assets/files/futures/option-1-3-push-of-the-present.png",
           "preview": "playbook-assets/previews/futures-option-1-3-push-of-the-present.webp",
-          "filename": "Option 1 - 3 Push of the present.png",
+          "filename": "03-push-of-the-present.png",
           "bytes": 411739,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "futures-option-1-4-pull-of-the-future",
-          "title": "Option 1 - 4 Pull of the future",
+          "title": "Pull of the future",
           "file": "playbook-assets/files/futures/option-1-4-pull-of-the-future.png",
           "preview": "playbook-assets/previews/futures-option-1-4-pull-of-the-future.webp",
-          "filename": "Option 1 - 4 Pull of the future.png",
+          "filename": "04-pull-of-the-future.png",
           "bytes": 388062,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "futures-option-1-5",
-          "title": "Option 1 - 5",
+          "title": "Futures triangle \u2014 closing slide",
           "file": "playbook-assets/files/futures/option-1-5.png",
           "preview": "playbook-assets/previews/futures-option-1-5.webp",
-          "filename": "Option 1 - 5 .png",
+          "filename": "05-futures-triangle-closing-slide.png",
           "bytes": 314358,
           "width": 2160,
           "height": 2700
         },
         {
-          "id": "futures-option-1-cover",
-          "title": "Option 1 - Cover",
-          "file": "playbook-assets/files/futures/option-1-cover.png",
-          "preview": "playbook-assets/previews/futures-option-1-cover.webp",
-          "filename": "Option 1 - Cover.png",
-          "bytes": 323271,
-          "width": 2160,
-          "height": 2700
-        },
-        {
           "id": "futures-option-2-cover",
-          "title": "Option 2 -Cover",
+          "title": "Futures triangle \u2014 cover 2",
           "file": "playbook-assets/files/futures/option-2-cover.png",
           "preview": "playbook-assets/previews/futures-option-2-cover.webp",
-          "filename": "Option 2 -Cover.png",
+          "filename": "06-futures-triangle-cover-2.png",
           "bytes": 328487,
           "width": 2160,
           "height": 2700
@@ -134,74 +134,74 @@
       "title": "Project-building model",
       "description": "Share the five-stage model and the Life in 2050 game.",
       "bundle": "playbook-assets/building.zip",
-      "bundleBytes": 2395357,
+      "bundleBytes": 2395417,
       "assets": [
         {
           "id": "building-01-cover",
-          "title": "01 Cover",
+          "title": "Five-stage model \u2014 cover",
           "file": "playbook-assets/files/building/01-cover.png",
           "preview": "playbook-assets/previews/building-01-cover.webp",
-          "filename": "01 Cover.png",
+          "filename": "01-five-stage-model-cover.png",
           "bytes": 334967,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "building-02-stage-1",
-          "title": "02 Stage 1",
+          "title": "Stage 1",
           "file": "playbook-assets/files/building/02-stage-1.png",
           "preview": "playbook-assets/previews/building-02-stage-1.webp",
-          "filename": "02 Stage 1.png",
+          "filename": "02-stage-1.png",
           "bytes": 464357,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "building-03-stage-2",
-          "title": "03 Stage 2",
+          "title": "Stage 2",
           "file": "playbook-assets/files/building/03-stage-2.png",
           "preview": "playbook-assets/previews/building-03-stage-2.webp",
-          "filename": "03 Stage 2.png",
+          "filename": "03-stage-2.png",
           "bytes": 389918,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "building-04-stage-3",
-          "title": "04 Stage 3",
+          "title": "Stage 3",
           "file": "playbook-assets/files/building/04-stage-3.png",
           "preview": "playbook-assets/previews/building-04-stage-3.webp",
-          "filename": "04 Stage 3.png",
+          "filename": "04-stage-3.png",
           "bytes": 435859,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "building-05-stage-4",
-          "title": "05 Stage 4",
+          "title": "Stage 4",
           "file": "playbook-assets/files/building/05-stage-4.png",
           "preview": "playbook-assets/previews/building-05-stage-4.webp",
-          "filename": "05 Stage 4.png",
+          "filename": "05-stage-4.png",
           "bytes": 429047,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "building-06-stage-5",
-          "title": "06 Stage 5",
+          "title": "Stage 5",
           "file": "playbook-assets/files/building/06-stage-5.png",
           "preview": "playbook-assets/previews/building-06-stage-5.webp",
-          "filename": "06 Stage 5.png",
+          "filename": "06-stage-5.png",
           "bytes": 469803,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "building-07-game",
-          "title": "07 Game",
+          "title": "Life in 2050 \u2014 game",
           "file": "playbook-assets/files/building/07-game.png",
           "preview": "playbook-assets/previews/building-07-game.webp",
-          "filename": "07 Game.png",
+          "filename": "07-life-in-2050-game.png",
           "bytes": 398509,
           "width": 2160,
           "height": 2700
@@ -213,44 +213,44 @@
       "title": "Longevity in numbers",
       "description": "Bring longevity conversations to life with ready-made data graphics.",
       "bundle": "playbook-assets/stats.zip",
-      "bundleBytes": 1270072,
+      "bundleBytes": 1270224,
       "assets": [
         {
           "id": "stats-1-a-dots",
-          "title": "1.a - dots",
+          "title": "Population graphic \u2014 option 1",
           "file": "playbook-assets/files/stats/1-a-dots.png",
           "preview": "playbook-assets/previews/stats-1-a-dots.webp",
-          "filename": "1.a - dots.png",
+          "filename": "01-population-graphic-option-1.png",
           "bytes": 452697,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "stats-1-b-dots",
-          "title": "1.b - dots",
+          "title": "Population graphic \u2014 option 2",
           "file": "playbook-assets/files/stats/1-b-dots.png",
           "preview": "playbook-assets/previews/stats-1-b-dots.webp",
-          "filename": "1.b - dots.png",
+          "filename": "02-population-graphic-option-2.png",
           "bytes": 452723,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "stats-2-data",
-          "title": "2 - data",
+          "title": "Longevity data \u2014 graphic 1",
           "file": "playbook-assets/files/stats/2-data.png",
           "preview": "playbook-assets/previews/stats-2-data.webp",
-          "filename": "2 - data .png",
+          "filename": "03-longevity-data-graphic-1.png",
           "bytes": 397378,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "stats-3-data",
-          "title": "3 - data",
+          "title": "Longevity data \u2014 graphic 2",
           "file": "playbook-assets/files/stats/3-data.png",
           "preview": "playbook-assets/previews/stats-3-data.webp",
-          "filename": "3 - data .png",
+          "filename": "04-longevity-data-graphic-2.png",
           "bytes": 389009,
           "width": 2160,
           "height": 2700
@@ -262,24 +262,24 @@
       "title": "What-if scenarios",
       "description": "Invite people to imagine different futures for longer lives.",
       "bundle": "playbook-assets/scenarios.zip",
-      "bundleBytes": 3731029,
+      "bundleBytes": 3731059,
       "assets": [
         {
           "id": "scenarios-1-a-what-if",
-          "title": "1.a What if",
+          "title": "What if? \u2014 option 1",
           "file": "playbook-assets/files/scenarios/1-a-what-if.png",
           "preview": "playbook-assets/previews/scenarios-1-a-what-if.webp",
-          "filename": "1.a What if .png",
+          "filename": "01-what-if-option-1.png",
           "bytes": 1787030,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "scenarios-1-b-what-if",
-          "title": "1.b What if",
+          "title": "What if? \u2014 option 2",
           "file": "playbook-assets/files/scenarios/1-b-what-if.png",
           "preview": "playbook-assets/previews/scenarios-1-b-what-if.webp",
-          "filename": "1.b What if.png",
+          "filename": "02-what-if-option-2.png",
           "bytes": 2059137,
           "width": 2160,
           "height": 2700
@@ -291,24 +291,24 @@
       "title": "Shareable quotes",
       "description": "Share the playbook\u2019s messages about opportunity and better systems.",
       "bundle": "playbook-assets/quotes.zip",
-      "bundleBytes": 476075,
+      "bundleBytes": 476071,
       "assets": [
         {
           "id": "quotes-1-shared-opportunity",
-          "title": "1 - shared opportunity",
+          "title": "Shared opportunity",
           "file": "playbook-assets/files/quotes/1-shared-opportunity.png",
           "preview": "playbook-assets/previews/quotes-1-shared-opportunity.webp",
-          "filename": "1 - shared opportunity.png",
+          "filename": "01-shared-opportunity.png",
           "bytes": 403413,
           "width": 2160,
           "height": 2700
         },
         {
           "id": "quotes-2-better-systems",
-          "title": "2 - better systems",
+          "title": "Better systems",
           "file": "playbook-assets/files/quotes/2-better-systems.png",
           "preview": "playbook-assets/previews/quotes-2-better-systems.webp",
-          "filename": "2 - better systems.png",
+          "filename": "02-better-systems.png",
           "bytes": 218168,
           "width": 2160,
           "height": 2700
@@ -320,14 +320,14 @@
       "title": "Lifeline graphics",
       "description": "Choose from two sets of five graphics, or download the full collection.",
       "bundle": "playbook-assets/lifeline.zip",
-      "bundleBytes": 1135289,
+      "bundleBytes": 1135589,
       "assets": [
         {
           "id": "lifeline-1-a",
           "title": "Set 1 \u2014 graphic 1",
           "file": "playbook-assets/files/lifeline/1-a.png",
           "preview": "playbook-assets/previews/lifeline-1-a.webp",
-          "filename": "1.a.png",
+          "filename": "01-set-1-graphic-1.png",
           "bytes": 165734,
           "width": 2160,
           "height": 2700
@@ -337,7 +337,7 @@
           "title": "Set 1 \u2014 graphic 2",
           "file": "playbook-assets/files/lifeline/1-b.png",
           "preview": "playbook-assets/previews/lifeline-1-b.webp",
-          "filename": "1.b.png",
+          "filename": "02-set-1-graphic-2.png",
           "bytes": 172086,
           "width": 2160,
           "height": 2700
@@ -347,7 +347,7 @@
           "title": "Set 1 \u2014 graphic 3",
           "file": "playbook-assets/files/lifeline/1-c.png",
           "preview": "playbook-assets/previews/lifeline-1-c.webp",
-          "filename": "1.c.png",
+          "filename": "03-set-1-graphic-3.png",
           "bytes": 203479,
           "width": 2160,
           "height": 2700
@@ -357,7 +357,7 @@
           "title": "Set 1 \u2014 graphic 4",
           "file": "playbook-assets/files/lifeline/1-d.png",
           "preview": "playbook-assets/previews/lifeline-1-d.webp",
-          "filename": "1.d.png",
+          "filename": "04-set-1-graphic-4.png",
           "bytes": 215957,
           "width": 2160,
           "height": 2700
@@ -367,7 +367,7 @@
           "title": "Set 1 \u2014 graphic 5",
           "file": "playbook-assets/files/lifeline/1-e.png",
           "preview": "playbook-assets/previews/lifeline-1-e.webp",
-          "filename": "1.e.png",
+          "filename": "05-set-1-graphic-5.png",
           "bytes": 213350,
           "width": 2160,
           "height": 2700
@@ -377,7 +377,7 @@
           "title": "Set 2 \u2014 graphic 1",
           "file": "playbook-assets/files/lifeline/2-a.png",
           "preview": "playbook-assets/previews/lifeline-2-a.webp",
-          "filename": "2.a.png",
+          "filename": "06-set-2-graphic-1.png",
           "bytes": 163506,
           "width": 2160,
           "height": 2700
@@ -387,7 +387,7 @@
           "title": "Set 2 \u2014 graphic 2",
           "file": "playbook-assets/files/lifeline/2-b.png",
           "preview": "playbook-assets/previews/lifeline-2-b.webp",
-          "filename": "2.b.png",
+          "filename": "07-set-2-graphic-2.png",
           "bytes": 172335,
           "width": 2160,
           "height": 2700
@@ -397,7 +397,7 @@
           "title": "Set 2 \u2014 graphic 3",
           "file": "playbook-assets/files/lifeline/2-c.png",
           "preview": "playbook-assets/previews/lifeline-2-c.webp",
-          "filename": "2.c.png",
+          "filename": "08-set-2-graphic-3.png",
           "bytes": 203973,
           "width": 2160,
           "height": 2700
@@ -407,7 +407,7 @@
           "title": "Set 2 \u2014 graphic 4",
           "file": "playbook-assets/files/lifeline/2-d.png",
           "preview": "playbook-assets/previews/lifeline-2-d.webp",
-          "filename": "2.d.png",
+          "filename": "09-set-2-graphic-4.png",
           "bytes": 216105,
           "width": 2160,
           "height": 2700
@@ -417,7 +417,7 @@
           "title": "Set 2 \u2014 graphic 5",
           "file": "playbook-assets/files/lifeline/2-e.png",
           "preview": "playbook-assets/previews/lifeline-2-e.webp",
-          "filename": "2.e.png",
+          "filename": "10-set-2-graphic-5.png",
           "bytes": 205887,
           "width": 2160,
           "height": 2700
@@ -429,24 +429,24 @@
       "title": "Email headers",
       "description": "Add a playbook header to your email or newsletter.",
       "bundle": "playbook-assets/email.zip",
-      "bundleBytes": 251618,
+      "bundleBytes": 251682,
       "assets": [
         {
           "id": "email-option-1",
-          "title": "Option 1",
+          "title": "Email header \u2014 option 1",
           "file": "playbook-assets/files/email/option-1.png",
           "preview": "playbook-assets/previews/email-option-1.webp",
-          "filename": "Option 1.png",
+          "filename": "01-email-header-option-1.png",
           "bytes": 156046,
           "width": 2400,
           "height": 800
         },
         {
           "id": "email-option-2",
-          "title": "Option 2",
+          "title": "Email header \u2014 option 2",
           "file": "playbook-assets/files/email/option-2.png",
           "preview": "playbook-assets/previews/email-option-2.webp",
-          "filename": "Option 2.png",
+          "filename": "02-email-header-option-2.png",
           "bytes": 143574,
           "width": 2400,
           "height": 800

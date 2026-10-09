@@ -35,6 +35,35 @@ def natural_key(value):
 
 def title_for(group, stem):
     stem = re.sub(r"\s+", " ", stem).strip()
+    labels = {
+        "Cover - Centred": "Centred cover",
+        "Cover - Side text": "Side-text cover",
+        "1 - Cover": "Conversation prompts",
+        "1.2 - Cross it out": "Cross-it-out prompts",
+        "Option 1 - Cover": "Futures triangle — cover 1",
+        "Option 2 -Cover": "Futures triangle — cover 2",
+        "Option 1 - 2 Weight of the past": "Weight of the past",
+        "Option 1 - 3 Push of the present": "Push of the present",
+        "Option 1 - 4 Pull of the future": "Pull of the future",
+        "Option 1 - 5": "Futures triangle — closing slide",
+        "01 Cover": "Five-stage model — cover",
+        "07 Game": "Life in 2050 — game",
+        "1.a - dots": "Population graphic — option 1",
+        "1.b - dots": "Population graphic — option 2",
+        "2 - data": "Longevity data — graphic 1",
+        "3 - data": "Longevity data — graphic 2",
+        "1.a What if": "What if? — option 1",
+        "1.b What if": "What if? — option 2",
+        "1 - shared opportunity": "Shared opportunity",
+        "2 - better systems": "Better systems",
+        "Option 1": "Email header — option 1",
+        "Option 2": "Email header — option 2",
+    }
+    if stem in labels:
+        return labels[stem]
+    stage = re.fullmatch(r"\d+ Stage (\d+)", stem)
+    if stage:
+        return f"Stage {stage[1]}"
     if group == "lifeline":
         match = re.fullmatch(r"([12])\.([a-e])", stem)
         if match:
@@ -62,12 +91,19 @@ def prepare(source):
                 [item for item in candidates if PurePosixPath(item.filename).parts[0].strip() == folder],
                 key=lambda item: natural_key(PurePosixPath(item.filename).name),
             )
+            if group_id == "futures":
+                slide_order = [
+                    "Option 1 - Cover", "Option 1 - 2 Weight of the past",
+                    "Option 1 - 3 Push of the present", "Option 1 - 4 Pull of the future",
+                    "Option 1 - 5", "Option 2 -Cover",
+                ]
+                members.sort(key=lambda item: slide_order.index(PurePosixPath(item.filename).stem.strip()))
             if not members:
                 raise ValueError(f"Missing assets for {folder}")
             assets = []
             bundle_path = output / f"{group_id}.zip"
             with ZipFile(bundle_path, "w", ZIP_DEFLATED) as group_zip:
-                for member in members:
+                for position, member in enumerate(members, start=1):
                     parts = PurePosixPath(member.filename).parts
                     if len(parts) != 2 or any(part in (".", "..") for part in parts):
                         raise ValueError("Unexpected archive path")
@@ -86,11 +122,12 @@ def prepare(source):
                         preview.thumbnail((640, 640), Image.Resampling.LANCZOS)
                         preview.save(preview_path, "WEBP", quality=85)
                     file_path.write_bytes(raw)
-                    clean_name = re.sub(r"\s+", " ", parts[-1]).strip()
+                    friendly_title = title_for(group_id, stem)
+                    clean_name = f"{position:02d}-{slug(friendly_title)}.png"
                     group_zip.writestr(clean_name, raw)
                     all_zip.writestr(f"{title}/{clean_name}", raw)
                     assets.append({
-                        "id": asset_id, "title": title_for(group_id, stem),
+                        "id": asset_id, "title": friendly_title,
                         "file": f"playbook-assets/files/{group_id}/{slug(stem)}.png",
                         "preview": f"playbook-assets/previews/{asset_id}.webp",
                         "filename": clean_name, "bytes": len(raw), "width": width, "height": height,

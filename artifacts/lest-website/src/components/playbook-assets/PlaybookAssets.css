@@ -60,8 +60,8 @@
 .pa-collection-nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: .48rem;
-  overflow-x: auto;
   padding: 1rem 0;
   border-bottom: 1px solid var(--pa-line);
   scrollbar-width: thin;
@@ -89,10 +89,10 @@
 .pa-view-label { position: absolute; right: .55rem; bottom: .55rem; display: inline-flex; align-items: center; gap: .25rem; padding: .38rem .52rem; background: rgba(24,38,63,.9); color: #fff; font-size: .66rem; font-weight: 700; opacity: 0; transform: translateY(3px); transition: transform .15s ease, opacity .15s ease; }
 .pa-preview:hover .pa-view-label, .pa-preview:focus-visible .pa-view-label { opacity: 1; transform: translateY(0); }
 .pa-preview-fallback { display: flex; flex-direction: column; align-items: center; gap: .5rem; color: #577080; font-size: .75rem; }
-.pa-asset-meta { display: flex; min-height: 4.2rem; align-items: center; justify-content: space-between; gap: .5rem; padding: .65rem .75rem; }
+.pa-asset-meta { display: flex; min-height: 4.2rem; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: .5rem; padding: .65rem .75rem; }
 .pa-asset-meta h4 { margin: 0; font-size: .8rem; line-height: 1.25; letter-spacing: -.01em; }
 .pa-asset-meta p { margin: .28rem 0 0; color: #627887; font-size: .66rem; }
-.pa-asset-meta > a { display: grid; width: 2.2rem; height: 2.2rem; flex: 0 0 auto; place-items: center; border: 1px solid var(--pa-line); color: var(--pa-blue); }
+.pa-asset-meta > a { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; padding: .4rem .55rem; flex: 0 0 auto; border: 1px solid var(--pa-line); color: var(--pa-blue); text-decoration: none; font-size: .7rem; font-weight: 700; }
 .pa-asset-meta > a:hover { background: var(--pa-mist); }
 .pa-assets-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pa-assets-wide .pa-preview { height: 10rem; }

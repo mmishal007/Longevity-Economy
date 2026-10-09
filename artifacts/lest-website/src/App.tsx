@@ -9,6 +9,7 @@ import PeoplePage from "@/pages/PeoplePage";
 import ProjectsPage from "@/pages/ProjectsPage";
 import AboutPage from "@/pages/AboutPage";
 import MySpacePage, { SignInPage, SignUpPage } from "@/pages/MySpacePage";
+import MySpaceNavIcon from "@/components/MySpaceNavIcon";
 
 const queryClient = new QueryClient();
 const TABS = [
@@ -20,28 +21,10 @@ const TABS = [
 const ROUTE_TABS = ["home", "people", "projects", "about", "my-space"] as const;
 const LONGEVITY_GAME_URL = "https://life-in-2050-longevity-economy-game.vercel.app/";
 
-function MySpaceIcon({ user, size = "desktop" }: { user: ReturnType<typeof useUser>["user"]; size?: "desktop" | "mobile" }) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const dimension = size === "mobile" ? "h-5 w-5" : "h-4 w-4";
-  if (user?.hasImage && user.imageUrl && !imageFailed) {
-    return (
-      <img
-        src={user.imageUrl}
-        alt=""
-        aria-hidden="true"
-        data-testid={`img-my-space-profile-${size}`}
-        className={`${dimension} rounded-full object-cover`}
-        onError={() => setImageFailed(true)}
-      />
-    );
-  }
-  const Icon = TABS.find((tab) => tab.id === "my-space")!.icon;
-  return <Icon className={dimension} aria-hidden="true" />;
-}
-
 function App() {
   const [location, setLocation] = useLocation();
-  const { isLoaded, user } = useUser();
+  const { isLoaded, isSignedIn, user } = useUser();
+  const navigationPhoto = isLoaded && isSignedIn && user?.hasImage ? user.imageUrl : null;
   const previousUser = useRef<string | null | undefined>(undefined);
   useEffect(() => {
     if (!isLoaded) return;
@@ -110,7 +93,7 @@ function App() {
                       className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
                       style={{ background: isActive ? "var(--nav-active-background)" : "transparent", color: isActive ? "var(--nav-active-text)" : "var(--nav-muted)" }}
                     >
-                      {tab.id === "my-space" ? <MySpaceIcon user={user} /> : <Icon className="w-4 h-4" aria-hidden="true" />}
+                      {tab.id === "my-space" ? <MySpaceNavIcon imageUrl={navigationPhoto} size="desktop" /> : <Icon className="w-4 h-4" aria-hidden="true" />}
                       <span>{tab.label}</span>
                     </button>
                   </Fragment>
@@ -126,7 +109,7 @@ function App() {
             <div key={activeTab} className="animate-fade-in">
               <div className={`pb-page-hero${activeTab === "people" ? " pb-people-page-header" : ""}`}>
                 <div className={`max-w-5xl mx-auto px-4 pt-10 pb-12 sm:pt-16 sm:pb-16${activeTab === "my-space" ? " pb-my-space-hero-content" : ""}`}>
-                  {activeTab === "my-space" && (
+                  {location === "/my-space" && (
                     <a href="#playbook-library" data-testid="link-my-space-playbook-library" className="pb-my-space-library-link">
                       <Download className="w-4 h-4" aria-hidden="true" />
                       Browse playbook assets
@@ -203,7 +186,7 @@ function App() {
                   className="flex flex-1 min-w-0 flex-col items-center gap-1 px-1 py-1.5 rounded-xl transition-colors"
                   style={{ background: isActive ? "var(--nav-active-background)" : "transparent", color: isActive ? "var(--nav-active-text)" : "var(--nav-muted)" }}
                 >
-                  {tab.id === "my-space" ? <MySpaceIcon user={user} size="mobile" /> : <Icon className="w-5 h-5" aria-hidden="true" />}
+                  {tab.id === "my-space" ? <MySpaceNavIcon imageUrl={navigationPhoto} size="mobile" /> : <Icon className="w-5 h-5" aria-hidden="true" />}
                   <span className="text-[.65rem] font-bold">{tab.label}</span>
                 </button>
               </Fragment>

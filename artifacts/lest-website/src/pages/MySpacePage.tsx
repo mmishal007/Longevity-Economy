@@ -42,12 +42,9 @@ export function SignInPage() {
   const search = useSearch();
   const projectIntent = new URLSearchParams(search).get("intent") === "project";
   return (
-    <>
-      <AuthScreen mode="sign-in">
-        <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up${projectIntent ? "?intent=project" : ""}`} fallbackRedirectUrl={`${basePath}/my-space`} forceRedirectUrl={projectIntent ? `${basePath}/projects?add=1` : undefined} oauthFlow="redirect" />
-      </AuthScreen>
-      <PlaybookAssetsLibrary />
-    </>
+    <AuthScreen mode="sign-in">
+      <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up${projectIntent ? "?intent=project" : ""}`} fallbackRedirectUrl={`${basePath}/my-space`} forceRedirectUrl={projectIntent ? `${basePath}/projects?add=1` : undefined} oauthFlow="redirect" />
+    </AuthScreen>
   );
 }
 
@@ -55,12 +52,9 @@ export function SignUpPage() {
   const search = useSearch();
   const projectIntent = new URLSearchParams(search).get("intent") === "project";
   return (
-    <>
-      <AuthScreen mode="sign-up">
-        <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in${projectIntent ? "?intent=project" : ""}`} fallbackRedirectUrl={`${basePath}/my-space`} forceRedirectUrl={projectIntent ? `${basePath}/projects?add=1` : undefined} oauthFlow="redirect" />
-      </AuthScreen>
-      <PlaybookAssetsLibrary />
-    </>
+    <AuthScreen mode="sign-up">
+      <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in${projectIntent ? "?intent=project" : ""}`} fallbackRedirectUrl={`${basePath}/my-space`} forceRedirectUrl={projectIntent ? `${basePath}/projects?add=1` : undefined} oauthFlow="redirect" />
+    </AuthScreen>
   );
 }
 

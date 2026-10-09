@@ -67,7 +67,7 @@ export default function PlaybookAssetsLibrary() {
         <div>
           <p className="pb-eyebrow pa-kicker">Open resource library</p>
           <h2 id="pa-library-title" className="pa-title">Playbook assets</h2>
-          <p className="pa-intro">Browse the visual materials that accompany the Longevity Economy Playbook. Preview each design, save a single original PNG, or take a complete collection.</p>
+          <p className="pa-intro">Use these visuals when talking about the Longevity Economy Taskforce or the playbook. Preview a design, download its original PNG, or choose a complete collection.</p>
         </div>
         <a className="pa-download-all" href={publicAsset(data.bundle)} download data-testid="link-download-all-playbook-assets" aria-label={`Download all 37 playbook assets as a ZIP file, ${formatBytes(data.bundleBytes)}`}>
           <FileArchive size={18} aria-hidden="true" />
@@ -128,7 +128,7 @@ export default function PlaybookAssetsLibrary() {
                       <p>PNG · {formatBytes(asset.bytes)} · {asset.width} × {asset.height}</p>
                     </div>
                     <a href={publicAsset(asset.file)} download={asset.filename} aria-label={`Download original PNG: ${asset.title}, ${formatBytes(asset.bytes)}`} data-testid={`link-download-asset-${asset.id}`}>
-                      <ArrowDownToLine size={17} aria-hidden="true" />
+                      <ArrowDownToLine size={17} aria-hidden="true" /> Download PNG
                     </a>
                   </div>
                 </article>

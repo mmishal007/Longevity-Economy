@@ -6,3 +6,5 @@
 - [Component test fidelity](component-test-fidelity.md) — passing helper tests and production builds do not prove the actual controls are covered by the standalone test runner.
 - [Project publishing policy](project-publishing-policy.md) — new projects require accounts, publish immediately, and show public contributor identity and project photos.
 - [Dependency remediation](dependency-remediation.md) — targeted pnpm updates can retain vulnerable transitives; verify the full lockfile before declaring fixes complete.
+- [Public playbook assets](public-playbook-assets.md) — supplied communications assets are for public reuse; My Space downloads should not require sign-in.
+- [Workflow listener state](workflow-listener-state.md) — failed workflows can leave old servers listening; confirm actual port ownership before changing routing.
