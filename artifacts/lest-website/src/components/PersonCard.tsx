@@ -45,6 +45,8 @@ export default function PersonCard({ name, title, organization, country, bio, hu
         </div>
       )}
       <div className="ppl-body">
+        <div className="ppl-card__heading">
+          <h3 className="ppl-name" data-testid={`text-name-${slug}`}>{name}</h3>
         {(tagText || li) && (
           <div className="ppl-card__actions">
             {tagText && <span className="pb-chip ppl-card__tag">{tagText}</span>}
@@ -58,12 +60,12 @@ export default function PersonCard({ name, title, organization, country, bio, hu
                 title={`${name} on LinkedIn`}
                 data-testid={`link-linkedin-${slug}`}
               >
-                <Linkedin className="w-4 h-4" aria-hidden="true" />
+                <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             )}
           </div>
         )}
-        <h3 className="ppl-name" data-testid={`text-name-${slug}`}>{name}</h3>
+        </div>
         {t && <p className="ppl-role">{t}</p>}
         {org && <p className="ppl-org">{org}</p>}
         {showCountry && <p className="ppl-country">{place}</p>}
