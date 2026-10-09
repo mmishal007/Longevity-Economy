@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ArrowUpRight, Home, Users, FolderOpen, CircleUserRound, Gamepad2 } from "lucide-react";
+import { ArrowUpRight, Home, Users, FolderOpen, CircleUserRound, Gamepad2, Download } from "lucide-react";
 import { Route, Switch, useLocation } from "wouter";
 import { useUser } from "@clerk/react";
 import { getListMyCommunityProjectsQueryKey } from "@workspace/api-client-react";
@@ -19,6 +19,25 @@ const TABS = [
 ];
 const ROUTE_TABS = ["home", "people", "projects", "about", "my-space"] as const;
 const LONGEVITY_GAME_URL = "https://life-in-2050-longevity-economy-game.vercel.app/";
+
+function MySpaceIcon({ user, size = "desktop" }: { user: ReturnType<typeof useUser>["user"]; size?: "desktop" | "mobile" }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const dimension = size === "mobile" ? "h-5 w-5" : "h-4 w-4";
+  if (user?.hasImage && user.imageUrl && !imageFailed) {
+    return (
+      <img
+        src={user.imageUrl}
+        alt=""
+        aria-hidden="true"
+        data-testid={`img-my-space-profile-${size}`}
+        className={`${dimension} rounded-full object-cover`}
+        onError={() => setImageFailed(true)}
+      />
+    );
+  }
+  const Icon = TABS.find((tab) => tab.id === "my-space")!.icon;
+  return <Icon className={dimension} aria-hidden="true" />;
+}
 
 function App() {
   const [location, setLocation] = useLocation();
@@ -91,7 +110,7 @@ function App() {
                       className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-colors"
                       style={{ background: isActive ? "var(--nav-active-background)" : "transparent", color: isActive ? "var(--nav-active-text)" : "var(--nav-muted)" }}
                     >
-                      <Icon className="w-4 h-4" />
+                      {tab.id === "my-space" ? <MySpaceIcon user={user} /> : <Icon className="w-4 h-4" aria-hidden="true" />}
                       <span>{tab.label}</span>
                     </button>
                   </Fragment>
@@ -107,6 +126,12 @@ function App() {
             <div key={activeTab} className="animate-fade-in">
               <div className={`pb-page-hero${activeTab === "people" ? " pb-people-page-header" : ""}`}>
                 <div className={`max-w-5xl mx-auto px-4 pt-10 pb-12 sm:pt-16 sm:pb-16${activeTab === "my-space" ? " pb-my-space-hero-content" : ""}`}>
+                  {activeTab === "my-space" && (
+                    <a href="#playbook-library" data-testid="link-my-space-playbook-library" className="pb-my-space-library-link">
+                      <Download className="w-4 h-4" aria-hidden="true" />
+                      Browse playbook assets
+                    </a>
+                  )}
                   <p className="pb-eyebrow mb-3" style={{ color: "var(--le-wef-navy)" }}>Longevity Economy Playbook</p>
                   <h2 className="pb-display text-5xl sm:text-7xl mb-4" style={{ color: "var(--le-ink)" }}>{TITLES[activeTab][0]}</h2>
                   <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--le-graphite)" }}>{TITLES[activeTab][1]}</p>
@@ -178,7 +203,7 @@ function App() {
                   className="flex flex-1 min-w-0 flex-col items-center gap-1 px-1 py-1.5 rounded-xl transition-colors"
                   style={{ background: isActive ? "var(--nav-active-background)" : "transparent", color: isActive ? "var(--nav-active-text)" : "var(--nav-muted)" }}
                 >
-                  <Icon className="w-5 h-5" />
+                  {tab.id === "my-space" ? <MySpaceIcon user={user} size="mobile" /> : <Icon className="w-5 h-5" aria-hidden="true" />}
                   <span className="text-[.65rem] font-bold">{tab.label}</span>
                 </button>
               </Fragment>
