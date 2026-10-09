@@ -35,9 +35,15 @@ describe("poster studio quote controls", () => {
     expect(markup).toContain('data-testid="input-poster-taskforce-member"');
     expect(markup).toContain('type="checkbox"');
     expect(markup).toContain("I am an official Longevity Economy Task Force member.");
-    expect(markup).toContain("When unchecked, your poster says “Longevity Ambassador.”");
+    expect(markup).not.toContain("When unchecked, your poster says");
     expect(markup).not.toContain('type="radio"');
     expect(markup).not.toContain("Type of collaboration");
+    const memberMarkup = renderToStaticMarkup(createElement(PosterStudioView, {
+      ...props,
+      fields: { ...props.fields, collaborationType: "taskforce" },
+    }));
+    expect(memberMarkup).toContain('name="poster-taskforce-member"');
+    expect(memberMarkup).toMatch(/<input\b[^>]*type="checkbox"[^>]*checked=""/);
   });
 
   it("prevents editing until the account draft is loaded", () => {

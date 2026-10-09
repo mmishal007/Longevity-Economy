@@ -181,12 +181,10 @@ export default function PosterStudioView({
                     checked={fields.collaborationType === "taskforce"}
                     disabled={!draftReady}
                     data-testid="input-poster-taskforce-member"
-                    aria-describedby="poster-membership-help"
                     onChange={event => onFieldChange("collaborationType", event.currentTarget.checked ? "taskforce" : "ambassador")}
                   />
                   <span>I am an official Longevity Economy Task Force member.</span>
                 </label>
-                <p id="poster-membership-help" className="poster-helper">When unchecked, your poster says “Longevity Ambassador.”</p>
               </div>
               <label className="poster-field">
                 <span className="poster-field__label">Title</span>
