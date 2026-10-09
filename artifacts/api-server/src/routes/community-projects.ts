@@ -1,10 +1,14 @@
-import { count, desc, gte, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, sql } from "drizzle-orm";
+import { getAuth } from "@clerk/express";
 import { Router, type IRouter } from "express";
 import { db, communityProjectsTable } from "@workspace/db";
 import {
   CreateCommunityProjectBody,
   ListCommunityProjectsResponse,
   ListCommunityProjectsResponseItem,
+  UpdateCommunityProjectBody,
+  UpdateCommunityProjectParams,
+  DeleteCommunityProjectParams,
 } from "@workspace/api-zod";
 
 const router: IRouter = Router();
@@ -26,25 +30,14 @@ router.get("/projects/community", async (_req, res): Promise<void> => {
   res.json(ListCommunityProjectsResponse.parse(projects.map(toProjectResponse)));
 });
 
-router.post("/projects/community", async (req, res): Promise<void> => {
-  const parsed = CreateCommunityProjectBody.safeParse(req.body);
-  if (!parsed.success) {
-    req.log.warn({ errors: parsed.error.issues }, "Invalid community project submission");
-    res.status(400).json({ error: "Check the project details and try again." });
-    return;
-  }
-
-  const title = parsed.data.title.trim();
-  const description = parsed.data.description.trim();
-  const lead = parsed.data.lead.trim();
-  const category = parsed.data.category?.trim() ?? "";
-  let link = parsed.data.link?.trim() || null;
-
+function normalizeProject(data: typeof CreateCommunityProjectBody._output) {
+  const title = data.title.trim();
+  const description = data.description.trim();
+  const lead = data.lead.trim();
+  const category = data.category?.trim() ?? "";
+  let link = data.link?.trim() || null;
   if (!title || description.length < 20 || !lead) {
-    res.status(400).json({
-      error: "Add a project name, a description of at least 20 characters, and a project lead or hub.",
-    });
-    return;
+    throw new Error("Add a project name, a description of at least 20 characters, and a project lead or hub.");
   }
 
   if (link) {
@@ -58,10 +51,91 @@ router.post("/projects/community", async (req, res): Promise<void> => {
       }
       link = url.href;
     } catch {
-      res.status(400).json({ error: "Use a public http or https project link without sign-in credentials." });
-      return;
+      throw new Error("Use a public http or https project link without sign-in credentials.");
     }
   }
+  return { title, description, lead, category, link };
+}
+
+router.get("/projects/community/mine", async (req, res): Promise<void> => {
+  const userId = getAuth(req).userId;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to manage your projects." });
+    return;
+  }
+  res.set("Cache-Control", "private, no-store");
+  const projects = await db.select().from(communityProjectsTable)
+    .where(eq(communityProjectsTable.ownerClerkUserId, userId))
+    .orderBy(desc(communityProjectsTable.createdAt), desc(communityProjectsTable.id));
+  res.json(ListCommunityProjectsResponse.parse(projects.map(toProjectResponse)));
+});
+
+router.put("/projects/community/:id", async (req, res): Promise<void> => {
+  const userId = getAuth(req).userId;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to manage your projects." });
+    return;
+  }
+  const params = UpdateCommunityProjectParams.safeParse(req.params);
+  const parsed = UpdateCommunityProjectBody.safeParse(req.body);
+  if (!params.success || !Number.isInteger(params.data.id) || !parsed.success) {
+    res.status(400).json({ error: "Check the project details and try again." });
+    return;
+  }
+  let values;
+  try {
+    values = normalizeProject(parsed.data);
+  } catch (error) {
+    res.status(400).json({ error: (error as Error).message });
+    return;
+  }
+  // Check ownership in the mutation itself, so anonymous records and other
+  // contributors' projects cannot be changed, even during concurrent requests.
+  const [project] = await db.update(communityProjectsTable).set(values)
+    .where(and(eq(communityProjectsTable.id, params.data.id), eq(communityProjectsTable.ownerClerkUserId, userId)))
+    .returning();
+  if (!project) {
+    res.status(404).json({ error: "Project not found or not owned by your account." });
+    return;
+  }
+  res.json(toProjectResponse(project));
+});
+
+router.delete("/projects/community/:id", async (req, res): Promise<void> => {
+  const userId = getAuth(req).userId;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to manage your projects." });
+    return;
+  }
+  const params = DeleteCommunityProjectParams.safeParse(req.params);
+  if (!params.success || !Number.isInteger(params.data.id)) {
+    res.status(400).json({ error: "Invalid project identifier." });
+    return;
+  }
+  const [project] = await db.delete(communityProjectsTable)
+    .where(and(eq(communityProjectsTable.id, params.data.id), eq(communityProjectsTable.ownerClerkUserId, userId)))
+    .returning({ id: communityProjectsTable.id });
+  if (!project) {
+    res.status(404).json({ error: "Project not found or not owned by your account." });
+    return;
+  }
+  res.status(204).end();
+});
+
+router.post("/projects/community", async (req, res): Promise<void> => {
+  const parsed = CreateCommunityProjectBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Check the project details and try again." });
+    return;
+  }
+  let values;
+  try {
+    values = normalizeProject(parsed.data);
+  } catch (error) {
+    res.status(400).json({ error: (error as Error).message });
+    return;
+  }
+  const ownerClerkUserId = getAuth(req).userId ?? null;
 
   // A shared burst limit protects this public publishing endpoint without
   // collecting visitors' IP addresses or depending on proxy headers.
@@ -75,7 +149,7 @@ router.post("/projects/community", async (req, res): Promise<void> => {
 
     const [project] = await tx
       .insert(communityProjectsTable)
-      .values({ title, description, lead, category, link })
+      .values({ ...values, ownerClerkUserId })
       .returning();
     return { limited: false as const, project };
   });

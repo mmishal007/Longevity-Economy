@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ArrowUpRight, Home, Users, FolderOpen, Info, CircleUserRound, Gamepad2 } from "lucide-react";
 import { Route, Switch, useLocation } from "wouter";
+import { useUser } from "@clerk/react";
+import { getListMyCommunityProjectsQueryKey } from "@workspace/api-client-react";
 import HomePage from "@/pages/HomePage";
 import PeoplePage from "@/pages/PeoplePage";
 import ProjectsPage from "@/pages/ProjectsPage";
@@ -20,6 +22,17 @@ const LONGEVITY_GAME_URL = "https://life-in-2050-longevity-economy-game.vercel.a
 
 function App() {
   const [location, setLocation] = useLocation();
+  const { isLoaded, user } = useUser();
+  const previousUser = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (!isLoaded) return;
+    const userId = user?.id ?? null;
+    if (previousUser.current !== undefined && previousUser.current !== userId) {
+      void queryClient.cancelQueries({ queryKey: getListMyCommunityProjectsQueryKey() });
+      queryClient.removeQueries({ queryKey: getListMyCommunityProjectsQueryKey() });
+    }
+    previousUser.current = userId;
+  }, [isLoaded, user?.id]);
   const activeTab = location.startsWith("/sign-in") || location.startsWith("/sign-up")
     ? "my-space"
     : TABS.find((tab) => location === `/${tab.id}`)?.id || "home";

@@ -34,6 +34,7 @@ export const ListCommunityProjectsResponse = zod.array(
 );
 
 /**
+ * Publishes immediately. Ownership is derived from the verified Clerk session when signed in; anonymous submissions remain unowned.
  * @summary Publish a community project
  */
 export const createCommunityProjectBodyTitleMax = 140;
@@ -56,4 +57,75 @@ export const CreateCommunityProjectBody = zod.object({
   lead: zod.string().min(1).max(createCommunityProjectBodyLeadMax),
   category: zod.string().max(createCommunityProjectBodyCategoryMax).optional(),
   link: zod.string().url().max(createCommunityProjectBodyLinkMax).nullish(),
+});
+
+/**
+ * @summary List projects owned by the signed-in contributor
+ */
+export const ListMyCommunityProjectsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string(),
+  impact: zod.string(),
+  status: zod.string(),
+  lead: zod.string(),
+  category: zod.string(),
+  link: zod.string().nullable(),
+  createdAt: zod.coerce.date(),
+});
+export const ListMyCommunityProjectsResponse = zod.array(
+  ListMyCommunityProjectsResponseItem,
+);
+
+/**
+ * Only the verified owner may update a record. Ownership cannot be changed or claimed.
+ * @summary Replace the editable details of an owned project
+ */
+export const updateCommunityProjectPathIdMax = 2147483647;
+
+export const UpdateCommunityProjectParams = zod.object({
+  id: zod.coerce.number().min(1).max(updateCommunityProjectPathIdMax),
+});
+
+export const updateCommunityProjectBodyTitleMax = 140;
+
+export const updateCommunityProjectBodyDescriptionMin = 20;
+export const updateCommunityProjectBodyDescriptionMax = 1200;
+
+export const updateCommunityProjectBodyLeadMax = 120;
+
+export const updateCommunityProjectBodyCategoryMax = 120;
+
+export const updateCommunityProjectBodyLinkMax = 500;
+
+export const UpdateCommunityProjectBody = zod.object({
+  title: zod.string().min(1).max(updateCommunityProjectBodyTitleMax),
+  description: zod
+    .string()
+    .min(updateCommunityProjectBodyDescriptionMin)
+    .max(updateCommunityProjectBodyDescriptionMax),
+  lead: zod.string().min(1).max(updateCommunityProjectBodyLeadMax),
+  category: zod.string().max(updateCommunityProjectBodyCategoryMax).optional(),
+  link: zod.string().url().max(updateCommunityProjectBodyLinkMax).nullish(),
+});
+
+export const UpdateCommunityProjectResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string(),
+  impact: zod.string(),
+  status: zod.string(),
+  lead: zod.string(),
+  category: zod.string(),
+  link: zod.string().nullable(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Permanently remove an owned project
+ */
+export const deleteCommunityProjectPathIdMax = 2147483647;
+
+export const DeleteCommunityProjectParams = zod.object({
+  id: zod.coerce.number().min(1).max(deleteCommunityProjectPathIdMax),
 });

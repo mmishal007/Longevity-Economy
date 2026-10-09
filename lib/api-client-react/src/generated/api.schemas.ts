@@ -52,3 +52,18 @@ export type CommunityProjectList = CommunityProject[];
 export interface ErrorResponse {
   error: string;
 }
+
+/**
+ * Sign in to manage your projects
+ */
+export type UnauthorizedResponse = ErrorResponse;
+
+/**
+ * Invalid project details or identifier
+ */
+export type InvalidProjectResponse = ErrorResponse;
+
+/**
+ * Project does not exist or is not owned by this contributor
+ */
+export type ProjectNotFoundResponse = ErrorResponse;

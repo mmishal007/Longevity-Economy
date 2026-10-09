@@ -6,6 +6,7 @@ import LoadingState from "@/components/LoadingState";
 import PosterStudio from "@/components/poster/PosterStudio";
 import { getPosterIdentity } from "@/lib/poster/model";
 import { basePath } from "@/components/AuthProvider";
+import MyProjects from "@/components/projects/MyProjects";
 
 const isEmbedded = window.self !== window.top;
 
@@ -102,6 +103,7 @@ export default function MySpacePage() {
         <LogOut className="w-4 h-4" /> Sign out
       </button>
       </section>
+      <MyProjects key={`projects-${user.id}`} userId={user.id} />
       {identity && <PosterStudio key={user.id} identity={identity} />}
     </div>
   );

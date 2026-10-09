@@ -42,6 +42,7 @@ paths:
       operationId: createCommunityProject
       tags: [projects]
       summary: Publish a community project
+      description: Publishes immediately. Ownership is derived from the verified Clerk session when signed in; anonymous submissions remain unowned.
       requestBody:
         required: true
         content:
@@ -67,7 +68,94 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /projects/community/mine:
+    get:
+      operationId: listMyCommunityProjects
+      tags: [projects]
+      summary: List projects owned by the signed-in contributor
+      security: [{ ClerkSession: [] }]
+      responses:
+        "200":
+          description: Owned projects, newest first
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityProjectList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /projects/community/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+    put:
+      operationId: updateCommunityProject
+      tags: [projects]
+      summary: Replace the editable details of an owned project
+      description: Only the verified owner may update a record. Ownership cannot be changed or claimed.
+      security: [{ ClerkSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityProjectInput"
+      responses:
+        "200":
+          description: Updated project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityProject"
+        "400":
+          $ref: "#/components/responses/InvalidProject"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/ProjectNotFound"
+    delete:
+      operationId: deleteCommunityProject
+      tags: [projects]
+      summary: Permanently remove an owned project
+      security: [{ ClerkSession: [] }]
+      responses:
+        "204":
+          description: Project removed
+        "400":
+          $ref: "#/components/responses/InvalidProject"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/ProjectNotFound"
 components:
+  securitySchemes:
+    ClerkSession:
+      type: apiKey
+      in: cookie
+      name: __session
+  responses:
+    Unauthorized:
+      description: Sign in to manage your projects
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    InvalidProject:
+      description: Invalid project details or identifier
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    ProjectNotFound:
+      description: Project does not exist or is not owned by this contributor
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
   schemas:
     HealthStatus:
       type: object

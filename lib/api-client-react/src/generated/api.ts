@@ -22,6 +22,9 @@ import type {
   CommunityProjectList,
   ErrorResponse,
   HealthStatus,
+  InvalidProjectResponse,
+  ProjectNotFoundResponse,
+  UnauthorizedResponse,
 } from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
@@ -185,6 +188,7 @@ export function useListCommunityProjects<
 }
 
 /**
+ * Publishes immediately. Ownership is derived from the verified Clerk session when signed in; anonymous submissions remain unowned.
  * @summary Publish a community project
  */
 export const getCreateCommunityProjectUrl = () => {
@@ -269,4 +273,265 @@ export const useCreateCommunityProject = <
   TContext
 > => {
   return useMutation(getCreateCommunityProjectMutationOptions(options));
+};
+
+/**
+ * @summary List projects owned by the signed-in contributor
+ */
+export const getListMyCommunityProjectsUrl = () => {
+  return `/api/projects/community/mine`;
+};
+
+export const listMyCommunityProjects = async (
+  options?: RequestInit,
+): Promise<CommunityProjectList> => {
+  return customFetch<CommunityProjectList>(getListMyCommunityProjectsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListMyCommunityProjectsQueryKey = () => {
+  return [`/api/projects/community/mine`] as const;
+};
+
+export const getListMyCommunityProjectsQueryOptions = <
+  TData = Awaited<ReturnType<typeof listMyCommunityProjects>>,
+  TError = ErrorType<UnauthorizedResponse>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listMyCommunityProjects>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getListMyCommunityProjectsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof listMyCommunityProjects>>
+  > = ({ signal }) => listMyCommunityProjects({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listMyCommunityProjects>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListMyCommunityProjectsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listMyCommunityProjects>>
+>;
+export type ListMyCommunityProjectsQueryError = ErrorType<UnauthorizedResponse>;
+
+/**
+ * @summary List projects owned by the signed-in contributor
+ */
+
+export function useListMyCommunityProjects<
+  TData = Awaited<ReturnType<typeof listMyCommunityProjects>>,
+  TError = ErrorType<UnauthorizedResponse>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listMyCommunityProjects>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListMyCommunityProjectsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Only the verified owner may update a record. Ownership cannot be changed or claimed.
+ * @summary Replace the editable details of an owned project
+ */
+export const getUpdateCommunityProjectUrl = (id: number) => {
+  return `/api/projects/community/${id}`;
+};
+
+export const updateCommunityProject = async (
+  id: number,
+  communityProjectInput: CommunityProjectInput,
+  options?: RequestInit,
+): Promise<CommunityProject> => {
+  return customFetch<CommunityProject>(getUpdateCommunityProjectUrl(id), {
+    ...options,
+    method: "PUT",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(communityProjectInput),
+  });
+};
+
+export const getUpdateCommunityProjectMutationOptions = <
+  TError = ErrorType<
+    InvalidProjectResponse | UnauthorizedResponse | ProjectNotFoundResponse
+  >,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateCommunityProject>>,
+    TError,
+    { id: number; data: BodyType<CommunityProjectInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof updateCommunityProject>>,
+  TError,
+  { id: number; data: BodyType<CommunityProjectInput> },
+  TContext
+> => {
+  const mutationKey = ["updateCommunityProject"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof updateCommunityProject>>,
+    { id: number; data: BodyType<CommunityProjectInput> }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return updateCommunityProject(id, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type UpdateCommunityProjectMutationResult = NonNullable<
+  Awaited<ReturnType<typeof updateCommunityProject>>
+>;
+export type UpdateCommunityProjectMutationBody =
+  BodyType<CommunityProjectInput>;
+export type UpdateCommunityProjectMutationError = ErrorType<
+  InvalidProjectResponse | UnauthorizedResponse | ProjectNotFoundResponse
+>;
+
+/**
+ * @summary Replace the editable details of an owned project
+ */
+export const useUpdateCommunityProject = <
+  TError = ErrorType<
+    InvalidProjectResponse | UnauthorizedResponse | ProjectNotFoundResponse
+  >,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateCommunityProject>>,
+    TError,
+    { id: number; data: BodyType<CommunityProjectInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof updateCommunityProject>>,
+  TError,
+  { id: number; data: BodyType<CommunityProjectInput> },
+  TContext
+> => {
+  return useMutation(getUpdateCommunityProjectMutationOptions(options));
+};
+
+/**
+ * @summary Permanently remove an owned project
+ */
+export const getDeleteCommunityProjectUrl = (id: number) => {
+  return `/api/projects/community/${id}`;
+};
+
+export const deleteCommunityProject = async (
+  id: number,
+  options?: RequestInit,
+): Promise<void> => {
+  return customFetch<void>(getDeleteCommunityProjectUrl(id), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const getDeleteCommunityProjectMutationOptions = <
+  TError = ErrorType<
+    InvalidProjectResponse | UnauthorizedResponse | ProjectNotFoundResponse
+  >,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteCommunityProject>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof deleteCommunityProject>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  const mutationKey = ["deleteCommunityProject"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof deleteCommunityProject>>,
+    { id: number }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return deleteCommunityProject(id, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DeleteCommunityProjectMutationResult = NonNullable<
+  Awaited<ReturnType<typeof deleteCommunityProject>>
+>;
+
+export type DeleteCommunityProjectMutationError = ErrorType<
+  InvalidProjectResponse | UnauthorizedResponse | ProjectNotFoundResponse
+>;
+
+/**
+ * @summary Permanently remove an owned project
+ */
+export const useDeleteCommunityProject = <
+  TError = ErrorType<
+    InvalidProjectResponse | UnauthorizedResponse | ProjectNotFoundResponse
+  >,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteCommunityProject>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof deleteCommunityProject>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  return useMutation(getDeleteCommunityProjectMutationOptions(options));
 };

@@ -1,7 +1,10 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useUser } from "@clerk/react";
+import { Link } from "wouter";
 import {
   getListCommunityProjectsQueryKey,
+  getListMyCommunityProjectsQueryKey,
   useCreateCommunityProject,
   useListCommunityProjects,
   type CommunityProjectList,
@@ -13,6 +16,7 @@ import LoadingState from "@/components/LoadingState";
 
 
 export default function ProjectsPage() {
+  const { isLoaded, isSignedIn } = useUser();
   const [activeStatus, setActiveStatus] = useState("all");
   const [search, setSearch] = useState("");
   const [formOpen, setFormOpen] = useState(false);
@@ -25,7 +29,7 @@ export default function ProjectsPage() {
     isLoading: communityLoading,
     isError: communityError,
     refetch: refetchCommunityProjects,
-  } = useListCommunityProjects();
+  } = useListCommunityProjects({ query: { queryKey: getListCommunityProjectsQueryKey(), staleTime: 0, refetchInterval: 60_000 } });
   const publishProject = useCreateCommunityProject({
     mutation: {
       onSuccess: (project) => {
@@ -34,6 +38,7 @@ export default function ProjectsPage() {
           (current = []) => [project, ...current.filter((item) => item.id !== project.id)],
         );
         void queryClient.invalidateQueries({ queryKey: getListCommunityProjectsQueryKey() });
+        void queryClient.invalidateQueries({ queryKey: getListMyCommunityProjectsQueryKey() });
         formRef.current?.reset();
         setActiveStatus("all");
         setSearch("");
@@ -103,6 +108,7 @@ export default function ProjectsPage() {
   function handleProjectSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (publishProject.isPending) return;
+    if (!isLoaded) return;
     setJustPublished(false);
 
     const values = new FormData(event.currentTarget);
@@ -141,6 +147,8 @@ export default function ProjectsPage() {
             </p>
             <p id="project-submission-privacy" className="mt-1 text-xs leading-relaxed" style={{ color: "var(--le-graphite)" }}>
               Everything you submit is public, so only share details you’re comfortable publishing.
+              {isSignedIn ? " You’re signed in: you can edit or remove this project in My Space." : " Anonymous submissions cannot be managed in My Space."}
+              {!isSignedIn && <> <Link href="/sign-in" className="pb-link">Sign in first</Link> to edit or remove your future submissions.</>}
             </p>
           </div>
           <button
@@ -260,7 +268,7 @@ export default function ProjectsPage() {
               <button
                 type="submit"
                 className="pb-btn pb-btn-primary flex items-center justify-center gap-2 px-5 disabled:cursor-wait disabled:opacity-60"
-                disabled={publishProject.isPending}
+                disabled={publishProject.isPending || !isLoaded}
                 data-testid="button-submit-project"
               >
                 {publishProject.isPending ? "Publishing…" : "Publish project"}

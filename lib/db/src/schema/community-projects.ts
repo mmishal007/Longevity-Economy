@@ -9,12 +9,14 @@ export const communityProjectsTable = pgTable("community_projects", {
   lead: text("lead").notNull(),
   category: text("category").notNull().default(""),
   link: text("link"),
+  ownerClerkUserId: text("owner_clerk_user_id"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [
   index("community_projects_created_at_idx").on(table.createdAt),
+  index("community_projects_owner_idx").on(table.ownerClerkUserId),
 ]);
 
 export const insertCommunityProjectSchema = createInsertSchema(communityProjectsTable)
-  .omit({ id: true, createdAt: true });
+  .omit({ id: true, createdAt: true, ownerClerkUserId: true });
 export type InsertCommunityProject = z.infer<typeof insertCommunityProjectSchema>;
 export type CommunityProjectRecord = typeof communityProjectsTable.$inferSelect;
