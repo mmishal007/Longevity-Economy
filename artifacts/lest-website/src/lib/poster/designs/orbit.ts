@@ -1,5 +1,6 @@
 import type { PosterFields, PosterIdentity } from "../types";
 import { POSTER_SAFE_ZONES } from "../layout";
+import { drawAdaptiveQuote } from "../quote-layout";
 
 export const POSTER_WIDTH = 1080;
 
@@ -272,11 +273,9 @@ function drawQuote(ctx: Context, quote: string, box: Rect) {
   }
   ctx.restore();
 
-  fittedText(ctx, quote.trim(), {
+  drawAdaptiveQuote(ctx, quote, {
     x: box.x + 87, y: box.y + 37, width: box.width - 143, height: box.height - 68,
-  }, {
-    size: 42, minSize: 22, color: C.white, weight: 500, maxLines: 6, lineScale: 1.17, verticalCenter: true,
-  });
+  }, C.white, 500, 1.17);
 }
 
 export function drawOrbit(ctx: Context, data: Content) {

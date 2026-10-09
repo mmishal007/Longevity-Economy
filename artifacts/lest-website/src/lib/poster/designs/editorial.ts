@@ -1,4 +1,5 @@
 import type { PosterFields, PosterIdentity } from "../types";
+import { drawAdaptiveQuote } from "../quote-layout";
 
 export const POSTER_WIDTH = 1080;
 
@@ -136,7 +137,7 @@ export function drawEditorial(ctx: Context, data: Content) {
   text(ctx, "A PERSONAL PERSPECTIVE", 64, 194, 600, 38, 24, blue, 700, "left", 20, 1);
   quoteMark(ctx, 58, 239, 116, signal);
   const quote = data.fields.quote.trim() || "Longer lives are a shared reality, but not yet a shared opportunity.";
-  text(ctx, quote, 84, 320, 912, 490, 60, ink, 500, "left", 30);
+  drawAdaptiveQuote(ctx, quote, { x: 84, y: 320, width: 912, height: 490 }, ink);
   ctx.save();
   ctx.font = `700 70px Georgia, "Times New Roman", serif`;
   ctx.fillStyle = blue;

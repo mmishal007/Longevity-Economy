@@ -26,3 +26,9 @@ The four poster directions—portrait-led Orbit, publication-style Editorial, li
 **Why:** On 2026-10-09, the user reviewed the four isolated poster examples and explicitly approved all four for the live creator.
 
 **How to apply:** Preserve these compositions when maintaining poster functionality. Fix readability and fitting without replacing their visual directions unless the user requests a redesign.
+
+Quotes in every poster should grow or shrink with their length, wrap in full, and make good use of their allocated area rather than leaving a large empty space below.
+
+**Why:** On 2026-10-09, the user explicitly requested dynamic quote sizing across all four posters, pointing out the unused space in Ripple.
+
+**How to apply:** Use adaptive typography and balanced padding for short and long quotes; do not restore fixed quote sizes or silently truncate the person's words.

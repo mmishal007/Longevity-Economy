@@ -1,5 +1,6 @@
 import type { PosterFields, PosterIdentity } from "../types";
 import { POSTER_SAFE_ZONES } from "../layout";
+import { drawAdaptiveQuote } from "../quote-layout";
 
 type PosterRect = { x: number; y: number; width: number; height: number };
 
@@ -214,6 +215,8 @@ export function drawRipple(ctx: Context, data: Content) {
   ctx.fillStyle = signal;
   ctx.fillRect(zones.quote.x, zones.quote.y, 9, zones.quote.height);
   quoteMark(ctx, zones.quote.x + 44, zones.quote.y + 28, 104, violet);
-  text(ctx, data.fields.quote.trim(), zones.quote.x + 58, zones.quote.y + 112,
-    zones.quote.width - 112, zones.quote.height - 142, 43, ink, 500, "left", 27);
+  drawAdaptiveQuote(ctx, data.fields.quote, {
+    x: zones.quote.x + 58, y: zones.quote.y + 112,
+    width: zones.quote.width - 112, height: zones.quote.height - 142,
+  }, ink);
 }

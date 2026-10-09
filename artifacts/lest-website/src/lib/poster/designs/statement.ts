@@ -1,5 +1,6 @@
 import type { PosterFields, PosterIdentity } from "../types";
 import { POSTER_SAFE_ZONES } from "../layout";
+import { drawAdaptiveQuote } from "../quote-layout";
 
 type PosterRect = { x: number; y: number; width: number; height: number };
 
@@ -179,8 +180,10 @@ export function drawStatement(ctx: Context, data: Content) {
   ctx.fillRect(0, 236, 12, 744);
   quoteMark(ctx, 68, 284, 112, palette.sky);
   const quote = data.fields.quote.trim() || "Longer lives.\nShared opportunity.";
-  text(ctx, quote, zones.quote.x + 20, zones.quote.y + 118, zones.quote.width - 44,
-    zones.quote.height - 132, 94, "#FFFFFF", 700, "left", 34);
+  drawAdaptiveQuote(ctx, quote, {
+    x: zones.quote.x + 20, y: zones.quote.y + 118,
+    width: zones.quote.width - 44, height: zones.quote.height - 132,
+  }, "#FFFFFF", 700);
 
   // Identity is a compact signature: a personal portrait, then a tightly grouped byline.
   ctx.fillStyle = palette.sky;
