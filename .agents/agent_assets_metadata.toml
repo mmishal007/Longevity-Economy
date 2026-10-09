@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "ICi_EsbGRftqLX0grE0B9"
+uri = "file://design-previews/four-poster-concepts.jpg"
+type = "image"
+title = "Four poster design concepts"
+description = "Orbit, Editorial, Ripple and Statement, shown side by side with sample content. Design previews only—the live website posters remain unchanged."
+logical_id = "7cc0f67b-6501-429e-b4c4-cbeeea6efa8f"
+content_hash = "sha256:93b3593f622a212f0db5e88131a81036b2c8307bd60f4f7f68b18a1a826256fc"
+size = 256439
+mtime_ms = 1791542751578
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:e5430209-0e04-4a6c-8052-9e30e6743690/7cc0f67b-6501-429e-b4c4-cbeeea6efa8f/d5891251-6bf4-47eb-b8a1-1b8fa832de7f"
+storage_version_token = "1791542760229940"
+content_type = "image/jpeg"
