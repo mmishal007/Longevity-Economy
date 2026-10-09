@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getPosterIdentity, initialsForName, MAX_REPLACEMENT_PHOTO_BYTES, validateReplacementPhoto } from "./model";
 import { resolveProfilePhoto } from "./images";
 import { downloadPoster, isPosterReady, posterFilename, sharePoster } from "./actions";
-import { POSTER_HEIGHT, POSTER_WIDTH, POSTER_SAFE_ZONES, posterAffiliationLabel, posterSafeZonesAreSeparated, profileDetailsY, wrapPosterText } from "./render";
+import { POSTER_HEIGHT, POSTER_WIDTH, POSTER_SAFE_ZONES, posterAffiliationLabel, posterAffiliationLines, posterSafeZonesAreSeparated, profileDetailsY, wrapPosterText } from "./render";
 import { POSTER_FIELD_MAX_LENGTH, POSTER_REPORT_QUOTES } from "./types";
 
 const pngSignature = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -80,8 +80,10 @@ describe("local photo validation", () => {
 
 describe("poster output and text fitting", () => {
   it("prints the selected membership title across poster designs", () => {
-    expect(posterAffiliationLabel("taskforce")).toBe("LONGEVITY ECONOMY TASK FORCE");
-    expect(posterAffiliationLabel("ambassador")).toBe("LONGEVITY AMBASSADOR");
+    expect(posterAffiliationLabel("taskforce")).toBe("LONGEVITY ECONOMY GLOBAL SHAPERS TASKFORCE");
+    expect(posterAffiliationLabel("ambassador")).toBe("LONGEVITY ECONOMY AMBASSADOR");
+    expect(posterAffiliationLines("taskforce")).toEqual(["LONGEVITY ECONOMY", "GLOBAL SHAPERS TASKFORCE"]);
+    expect(posterAffiliationLines("ambassador")).toEqual(["LONGEVITY ECONOMY", "AMBASSADOR"]);
   });
   it.each(Object.entries(POSTER_SAFE_ZONES))("keeps %s portraits and every text region separated and within the PNG", (_design, zones) => {
     expect(posterSafeZonesAreSeparated(zones)).toBe(true);

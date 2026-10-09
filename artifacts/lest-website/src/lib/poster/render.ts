@@ -153,20 +153,35 @@ function portrait(ctx: Context, data: Content, x: number, y: number, w: number, 
   ctx.restore();
 }
 
+export function posterAffiliationLines(type: Content["fields"]["collaborationType"]): [string, string] {
+  return ["LONGEVITY ECONOMY", type === "taskforce" ? "GLOBAL SHAPERS TASKFORCE" : "AMBASSADOR"];
+}
+
 export function posterAffiliationLabel(type: Content["fields"]["collaborationType"]): string {
-  return type === "taskforce" ? "LONGEVITY ECONOMY TASK FORCE" : "LONGEVITY AMBASSADOR";
+  return posterAffiliationLines(type).join(" ");
 }
 
 function brand(ctx: Context, data: Content, x: number, y: number, ink: string, width = 720) {
   if (data.logo) {
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
-    ctx.roundRect(x, y, 80, 48, 10);
+    ctx.roundRect(x, y, 96, 64, 12);
     ctx.fill();
-    const logoHeight = 64 * data.logo.naturalHeight / data.logo.naturalWidth;
-    ctx.drawImage(data.logo, x + 8, y + (48 - logoHeight) / 2, 64, logoHeight);
+    const scale = Math.min(72 / data.logo.naturalWidth, 40 / data.logo.naturalHeight);
+    const logoWidth = data.logo.naturalWidth * scale;
+    const logoHeight = data.logo.naturalHeight * scale;
+    ctx.drawImage(data.logo, x + (96 - logoWidth) / 2, y + (64 - logoHeight) / 2, logoWidth, logoHeight);
   }
-  text(ctx, posterAffiliationLabel(data.fields.collaborationType), x + 96, y + 8, width - 96, 42, 19, ink, 700);
+  const [heading, affiliation] = posterAffiliationLines(data.fields.collaborationType);
+  const inset = data.logo ? 116 : 0;
+  const textX = x + inset;
+  text(ctx, heading, textX, y + 4, width - inset, 24, 17, ink, 600, "left", 14, 1);
+  text(ctx, affiliation, textX, y + 31, width - inset, 34, 25, ink, 800, "left", 18, 1);
+  ctx.save();
+  ctx.fillStyle = ink;
+  ctx.globalAlpha = .45;
+  ctx.fillRect(textX, y + 76, 48, 3);
+  ctx.restore();
 }
 
 export function profileDetailsY(nameY: number, renderedNameHeight: number): number {
