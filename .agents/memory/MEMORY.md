@@ -4,4 +4,4 @@
 - [Poster privacy](poster-privacy.md) — personalized My Space posters reuse account identity; replacement photos and generated posters stay on-device.
 - [Account poster drafts](account-poster-drafts.md) — poster text and design autosave across devices; temporary recovery is account-scoped and excludes photos and PNGs.
 - [Component test fidelity](component-test-fidelity.md) — passing helper tests and production builds do not prove the actual controls are covered by the standalone test runner.
-- [Project publishing policy](project-publishing-policy.md) — community projects publish immediately; no approval queue unless requested.
+- [Project publishing policy](project-publishing-policy.md) — new projects require accounts, publish immediately, and show public contributor identity and project photos.

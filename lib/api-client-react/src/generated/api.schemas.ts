@@ -32,6 +32,39 @@ export interface CommunityProjectInput {
    * @nullable
    */
   link?: string | null;
+  /**
+   * Private upload path returned for this account's project photo.
+   * @maxLength 256
+   */
+  imagePath?: string;
+}
+
+export type ProjectImageUploadInputContentType =
+  (typeof ProjectImageUploadInputContentType)[keyof typeof ProjectImageUploadInputContentType];
+
+export const ProjectImageUploadInputContentType = {
+  "image/jpeg": "image/jpeg",
+  "image/png": "image/png",
+  "image/webp": "image/webp",
+} as const;
+
+export interface ProjectImageUploadInput {
+  /**
+   * @minLength 1
+   * @maxLength 255
+   */
+  name: string;
+  /**
+   * @minimum 1
+   * @maximum 5242880
+   */
+  size: number;
+  contentType: ProjectImageUploadInputContentType;
+}
+
+export interface ProjectImageUploadUrl {
+  uploadURL: string;
+  imagePath: string;
 }
 
 export interface CommunityProject {
@@ -44,17 +77,22 @@ export interface CommunityProject {
   category: string;
   /** @nullable */
   link: string | null;
+  /**
+   * Public project image, when available.
+   * @nullable
+   */
+  imageUrl: string | null;
   createdAt: string;
   /**
    * Contributor name captured from the verified account. Null for older submissions.
    * @nullable
    */
-  authorName?: string | null;
+  authorName: string | null;
   /**
    * Contributor profile picture captured from the verified account, when available.
    * @nullable
    */
-  authorImageUrl?: string | null;
+  authorImageUrl: string | null;
 }
 
 export type CommunityProjectList = CommunityProject[];

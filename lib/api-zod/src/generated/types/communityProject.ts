@@ -16,15 +16,20 @@ export interface CommunityProject {
   category: string;
   /** @nullable */
   link: string | null;
+  /**
+   * Public project image, when available.
+   * @nullable
+   */
+  imageUrl: string | null;
   createdAt: Date;
   /**
    * Contributor name captured from the verified account. Null for older submissions.
    * @nullable
    */
-  authorName?: string | null;
+  authorName: string | null;
   /**
    * Contributor profile picture captured from the verified account, when available.
    * @nullable
    */
-  authorImageUrl?: string | null;
+  authorImageUrl: string | null;
 }

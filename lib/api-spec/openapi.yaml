@@ -68,6 +68,7 @@ paths:
     post:
       operationId: createCommunityProject
       tags: [projects]
+      security: [{ ClerkSession: [] }]
       summary: Publish a community project
       description: Requires sign-in and publishes immediately. Ownership and the contributor's name and profile picture are captured from the verified account, never supplied by the client.
       requestBody:
@@ -107,6 +108,48 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /storage/project-images/{id}:
+    get:
+      operationId: getProjectImage
+      tags: [project-media]
+      summary: Serve an image attached to a published project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The public project image
+          content:
+            image/*:
+              schema:
+                type: string
+                format: binary
+        "404":
+          $ref: "#/components/responses/ProjectNotFound"
+  /storage/public-objects/{filePath}:
+    get:
+      operationId: getPublicStorageObject
+      tags: [project-media]
+      summary: Serve a public storage asset
+      parameters:
+        - name: filePath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The public file
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+        "404":
+          $ref: "#/components/responses/ProjectNotFound"
   /projects/community/mine:
     get:
       operationId: listMyCommunityProjects

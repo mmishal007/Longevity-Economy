@@ -10,8 +10,10 @@ import {
   UpdateCommunityProjectParams,
   DeleteCommunityProjectParams,
 } from "@workspace/api-zod";
+import { ObjectStorageService } from "../lib/objectStorage";
 
 const router: IRouter = Router();
+const objectStorageService = new ObjectStorageService();
 
 function toProjectResponse(project: typeof communityProjectsTable.$inferSelect) {
   return ListCommunityProjectsResponseItem.parse({
@@ -152,7 +154,42 @@ router.post("/projects/community", async (req, res): Promise<void> => {
     return;
   }
 
-  // A shared burst limit protects this public publishing endpoint without
+  let imagePath: string | null = null;
+  let imageUrl: string | null = null;
+  if (parsed.data.imagePath) {
+    const match = /^\/objects\/uploads\/([a-zA-Z0-9_-]{1,80})\/([0-9a-f-]{36})$/.exec(parsed.data.imagePath);
+    if (!match || match[1] !== ownerClerkUserId) {
+      res.status(400).json({ error: "That project image doesn't belong to your account. Please upload it again." });
+      return;
+    }
+    try {
+      const file = await objectStorageService.getObjectEntityFile(parsed.data.imagePath);
+      const [metadata] = await file.getMetadata();
+      const size = Number(metadata.size);
+      if (!["image/jpeg", "image/png", "image/webp"].includes(String(metadata.contentType)) || !Number.isFinite(size) || size <= 0 || size > 5242880) {
+        res.status(400).json({ error: "Choose a JPEG, PNG, or WebP project image up to 5 MB." });
+        return;
+      }
+      const [header] = await file.download({ start: 0, end: 11 });
+      const looksLikeImage = metadata.contentType === "image/png"
+        ? header.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+        : metadata.contentType === "image/jpeg"
+          ? header[0] === 255 && header[1] === 216 && header[2] === 255
+          : header.toString("ascii", 0, 4) === "RIFF" && header.toString("ascii", 8, 12) === "WEBP";
+      if (!looksLikeImage) {
+        res.status(400).json({ error: "The uploaded file isn't a supported image. Please choose a JPEG, PNG, or WebP photo." });
+        return;
+      }
+      imagePath = parsed.data.imagePath;
+      imageUrl = `/api/storage/project-images/${match[2]}`;
+      await objectStorageService.trySetObjectEntityAclPolicy(imagePath, { owner: ownerClerkUserId, visibility: "public" });
+    } catch {
+      res.status(400).json({ error: "We couldn't verify the project image. Please upload it again." });
+      return;
+    }
+  }
+
+  // A shared burst limit protects this authenticated publishing endpoint without
   // collecting visitors' IP addresses or depending on proxy headers.
   const result = await db.transaction(async (tx) => {
     await tx.execute(sql`SELECT pg_advisory_xact_lock(73428190)`);
@@ -164,7 +201,7 @@ router.post("/projects/community", async (req, res): Promise<void> => {
 
     const [project] = await tx
       .insert(communityProjectsTable)
-      .values({ ...values, ownerClerkUserId, authorName, authorImageUrl })
+      .values({ ...values, ownerClerkUserId, authorName, authorImageUrl, imageUrl, imagePath })
       .returning();
     return { limited: false as const, project };
   });

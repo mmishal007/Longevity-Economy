@@ -23,6 +23,8 @@ import type {
   ErrorResponse,
   HealthStatus,
   InvalidProjectResponse,
+  ProjectImageUploadInput,
+  ProjectImageUploadUrl,
   ProjectNotFoundResponse,
   UnauthorizedResponse,
 } from "./api.schemas";
@@ -35,6 +37,95 @@ type AwaitedInput<T> = PromiseLike<T> | T;
 type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
+
+/**
+ * @summary Request an authenticated project image upload
+ */
+export const getRequestProjectImageUploadUrl = () => {
+  return `/api/storage/project-image-uploads`;
+};
+
+export const requestProjectImageUpload = async (
+  projectImageUploadInput: ProjectImageUploadInput,
+  options?: RequestInit,
+): Promise<ProjectImageUploadUrl> => {
+  return customFetch<ProjectImageUploadUrl>(getRequestProjectImageUploadUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(projectImageUploadInput),
+  });
+};
+
+export const getRequestProjectImageUploadMutationOptions = <
+  TError = ErrorType<InvalidProjectResponse | UnauthorizedResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof requestProjectImageUpload>>,
+    TError,
+    { data: BodyType<ProjectImageUploadInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof requestProjectImageUpload>>,
+  TError,
+  { data: BodyType<ProjectImageUploadInput> },
+  TContext
+> => {
+  const mutationKey = ["requestProjectImageUpload"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof requestProjectImageUpload>>,
+    { data: BodyType<ProjectImageUploadInput> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return requestProjectImageUpload(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type RequestProjectImageUploadMutationResult = NonNullable<
+  Awaited<ReturnType<typeof requestProjectImageUpload>>
+>;
+export type RequestProjectImageUploadMutationBody =
+  BodyType<ProjectImageUploadInput>;
+export type RequestProjectImageUploadMutationError = ErrorType<
+  InvalidProjectResponse | UnauthorizedResponse
+>;
+
+/**
+ * @summary Request an authenticated project image upload
+ */
+export const useRequestProjectImageUpload = <
+  TError = ErrorType<InvalidProjectResponse | UnauthorizedResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof requestProjectImageUpload>>,
+    TError,
+    { data: BodyType<ProjectImageUploadInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof requestProjectImageUpload>>,
+  TError,
+  { data: BodyType<ProjectImageUploadInput> },
+  TContext
+> => {
+  return useMutation(getRequestProjectImageUploadMutationOptions(options));
+};
 
 /**
  * Returns server health status
@@ -274,6 +365,183 @@ export const useCreateCommunityProject = <
 > => {
   return useMutation(getCreateCommunityProjectMutationOptions(options));
 };
+
+/**
+ * @summary Serve an image attached to a published project
+ */
+export const getGetProjectImageUrl = (id: string) => {
+  return `/api/storage/project-images/${id}`;
+};
+
+export const getProjectImage = async (
+  id: string,
+  options?: RequestInit,
+): Promise<Blob> => {
+  return customFetch<Blob>(getGetProjectImageUrl(id), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetProjectImageQueryKey = (id: string) => {
+  return [`/api/storage/project-images/${id}`] as const;
+};
+
+export const getGetProjectImageQueryOptions = <
+  TData = Awaited<ReturnType<typeof getProjectImage>>,
+  TError = ErrorType<ProjectNotFoundResponse>,
+>(
+  id: string,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getProjectImage>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetProjectImageQueryKey(id);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getProjectImage>>> = ({
+    signal,
+  }) => getProjectImage(id, { signal, ...requestOptions });
+
+  return {
+    queryKey,
+    queryFn,
+    enabled: !!id,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof getProjectImage>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetProjectImageQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getProjectImage>>
+>;
+export type GetProjectImageQueryError = ErrorType<ProjectNotFoundResponse>;
+
+/**
+ * @summary Serve an image attached to a published project
+ */
+
+export function useGetProjectImage<
+  TData = Awaited<ReturnType<typeof getProjectImage>>,
+  TError = ErrorType<ProjectNotFoundResponse>,
+>(
+  id: string,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getProjectImage>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetProjectImageQueryOptions(id, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Serve a public storage asset
+ */
+export const getGetPublicStorageObjectUrl = (filePath: string) => {
+  return `/api/storage/public-objects/${filePath}`;
+};
+
+export const getPublicStorageObject = async (
+  filePath: string,
+  options?: RequestInit,
+): Promise<Blob> => {
+  return customFetch<Blob>(getGetPublicStorageObjectUrl(filePath), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetPublicStorageObjectQueryKey = (filePath: string) => {
+  return [`/api/storage/public-objects/${filePath}`] as const;
+};
+
+export const getGetPublicStorageObjectQueryOptions = <
+  TData = Awaited<ReturnType<typeof getPublicStorageObject>>,
+  TError = ErrorType<ProjectNotFoundResponse>,
+>(
+  filePath: string,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getPublicStorageObject>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetPublicStorageObjectQueryKey(filePath);
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getPublicStorageObject>>
+  > = ({ signal }) =>
+    getPublicStorageObject(filePath, { signal, ...requestOptions });
+
+  return {
+    queryKey,
+    queryFn,
+    enabled: !!filePath,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof getPublicStorageObject>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetPublicStorageObjectQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getPublicStorageObject>>
+>;
+export type GetPublicStorageObjectQueryError =
+  ErrorType<ProjectNotFoundResponse>;
+
+/**
+ * @summary Serve a public storage asset
+ */
+
+export function useGetPublicStorageObject<
+  TData = Awaited<ReturnType<typeof getPublicStorageObject>>,
+  TError = ErrorType<ProjectNotFoundResponse>,
+>(
+  filePath: string,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getPublicStorageObject>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetPublicStorageObjectQueryOptions(filePath, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
 
 /**
  * @summary List projects owned by the signed-in contributor

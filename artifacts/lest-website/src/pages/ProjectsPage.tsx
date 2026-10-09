@@ -14,6 +14,8 @@ import { useGoogleSheetData, PROJECTS_GID } from "@/hooks/useGoogleSheetData";
 import ProjectCard from "@/components/ProjectCard";
 import LoadingState from "@/components/LoadingState";
 import ProjectContributor from "@/components/projects/ProjectContributor";
+import ProjectImagePicker, { type ProjectImageState } from "@/components/projects/ProjectImagePicker";
+import { playbookProjectImage } from "@/lib/projects/featuredProjects";
 
 
 export default function ProjectsPage() {
@@ -23,6 +25,8 @@ export default function ProjectsPage() {
   const [search, setSearch] = useState("");
   const [formOpen, setFormOpen] = useState(false);
   const [justPublished, setJustPublished] = useState(false);
+  const [imagePath, setImagePath] = useState<string | null>(null);
+  const [imageStatus, setImageStatus] = useState<ProjectImageState>("empty");
   const formRef = useRef<HTMLFormElement>(null);
   const queryClient = useQueryClient();
   useEffect(() => {
@@ -48,6 +52,8 @@ export default function ProjectsPage() {
         setActiveStatus("all");
         setSearch("");
         setFormOpen(false);
+        setImagePath(null);
+        setImageStatus("empty");
         setJustPublished(true);
       },
     },
@@ -67,6 +73,10 @@ export default function ProjectsPage() {
       lead: row["hub location"] || row["shaper hub"] || row["lead"] || row["lead person"] || row["owner"] || row["contact"] || "",
       category: row["principles"] || row["category"] || row["type"] || row["theme"] || "",
       link: row["link"] || row["url"] || row["website"] || "",
+      imageUrl: playbookProjectImage(row["project id"] || ""),
+      featured: Boolean(playbookProjectImage(row["project id"] || "")),
+      authorName: null,
+      authorImageUrl: null,
     }));
 
   const communityProjects = (communityData ?? []).map((project) => ({
@@ -80,6 +90,8 @@ export default function ProjectsPage() {
     link: project.link ?? "",
     authorName: project.authorName,
     authorImageUrl: project.authorImageUrl,
+    imageUrl: project.imageUrl,
+    featured: false,
   }));
 
   const allProjects = [...communityProjects, ...spreadsheetProjects];
@@ -114,7 +126,7 @@ export default function ProjectsPage() {
 
   function handleProjectSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (publishProject.isPending) return;
+    if (publishProject.isPending || imageStatus === "uploading" || imageStatus === "error") return;
     if (!isLoaded || !isSignedIn || !user) return;
     setJustPublished(false);
 
@@ -127,6 +139,7 @@ export default function ProjectsPage() {
         lead: String(values.get("lead") ?? "").trim(),
         category: String(values.get("category") ?? "").trim(),
         ...(link ? { link } : {}),
+        ...(imagePath ? { imagePath } : {}),
       },
     });
   }
@@ -153,8 +166,8 @@ export default function ProjectsPage() {
               Share it with the community. New projects appear in this list immediately.
             </p>
             <p id="project-submission-privacy" className="mt-1 text-xs leading-relaxed" style={{ color: "var(--le-graphite)" }}>
-              Sign up or sign in to add a project. Your account name and profile picture are included automatically.
-              Everything you submit is public, so only share details you’re comfortable publishing.
+              {!isSignedIn && "Sign up or sign in to add a project. "}
+              Your account name and profile picture are included automatically. Everything you submit is public, so only share details you’re comfortable publishing.
               {isSignedIn && " You can edit or remove your project in My Space."}
             </p>
           </div>
@@ -167,12 +180,14 @@ export default function ProjectsPage() {
             type="button"
             onClick={() => {
               setFormOpen((open) => !open);
+              setImagePath(null);
+              setImageStatus("empty");
               setJustPublished(false);
               publishProject.reset();
             }}
             aria-expanded={formOpen}
             aria-controls="project-submission-form"
-            disabled={publishProject.isPending}
+            disabled={publishProject.isPending || imageStatus === "uploading"}
             className="pb-btn pb-btn-primary flex shrink-0 items-center justify-center gap-2 px-5"
             data-testid="button-toggle-project-form"
           >
@@ -265,6 +280,8 @@ export default function ProjectsPage() {
               />
             </label>
 
+            <ProjectImagePicker onChange={setImagePath} onStatus={setImageStatus} disabled={publishProject.isPending} />
+
             {publishProject.isError && (
               <p className="text-sm font-semibold" role="alert" data-testid="text-project-submit-error">
                 {publishError}
@@ -274,7 +291,7 @@ export default function ProjectsPage() {
               <button
                 type="button"
                 className="pb-btn pb-btn-ghost justify-center px-5"
-                disabled={publishProject.isPending}
+                disabled={publishProject.isPending || imageStatus === "uploading"}
                 onClick={() => {
                   setFormOpen(false);
                   publishProject.reset();
@@ -285,7 +302,7 @@ export default function ProjectsPage() {
               <button
                 type="submit"
                 className="pb-btn pb-btn-primary flex items-center justify-center gap-2 px-5 disabled:cursor-wait disabled:opacity-60"
-                disabled={publishProject.isPending || !isLoaded || !isSignedIn}
+                disabled={publishProject.isPending || !isLoaded || !isSignedIn || imageStatus === "uploading" || imageStatus === "error"}
                 data-testid="button-submit-project"
               >
                 {publishProject.isPending ? "Publishing…" : "Publish project"}
@@ -382,6 +399,10 @@ export default function ProjectsPage() {
                 lead={project.lead}
                 category={project.category}
                 link={project.link}
+                imageUrl={project.imageUrl}
+                featured={project.featured}
+                authorName={project.authorName}
+                authorImageUrl={project.authorImageUrl}
               />
             ))}
           </div>

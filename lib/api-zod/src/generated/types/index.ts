@@ -12,5 +12,8 @@ export * from "./communityProjectList";
 export * from "./errorResponse";
 export * from "./healthStatus";
 export * from "./invalidProjectResponse";
+export * from "./projectImageUploadInput";
+export * from "./projectImageUploadInputContentType";
+export * from "./projectImageUploadUrl";
 export * from "./projectNotFoundResponse";
 export * from "./unauthorizedResponse";

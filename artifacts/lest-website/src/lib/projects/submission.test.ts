@@ -5,6 +5,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useUser } from "@clerk/react";
 import ProjectsPage from "@/pages/ProjectsPage";
 import ProjectContributor from "@/components/projects/ProjectContributor";
+import ProjectCard from "@/components/ProjectCard";
+import { playbookProjectImage } from "./featuredProjects";
 
 vi.mock("@clerk/react", () => ({ useUser: vi.fn() }));
 vi.mock("wouter", () => ({
@@ -20,6 +22,7 @@ vi.mock("@workspace/api-client-react", () => ({
   getListMyCommunityProjectsQueryKey: () => ["my-projects"],
   useListCommunityProjects: () => ({ data: [], isLoading: false }),
   useCreateCommunityProject: () => ({ isPending: false, reset: vi.fn(), mutate: vi.fn() }),
+  requestProjectImageUpload: vi.fn(),
 }));
 
 function page() {
@@ -43,6 +46,7 @@ describe("authenticated project submission", () => {
     const markup = page();
     expect(markup).toContain('data-testid="button-toggle-project-form"');
     expect(markup).not.toContain('data-testid="project-auth-prompt"');
+    expect(markup).not.toContain("Sign up or sign in to add a project.");
   });
 
   it("shows an account's captured name and available profile photo", () => {
@@ -56,5 +60,22 @@ describe("authenticated project submission", () => {
     const markup = renderToStaticMarkup(createElement(ProjectContributor, { name: "Alex Example", imageUrl: null }));
     expect(markup).toContain(">AE</span>");
     expect(markup).not.toContain("<img");
+  });
+
+  it("assigns the supplied illustrations only to the four original playbook projects", () => {
+    expect(playbookProjectImage("PR001")).toContain("intergen.png");
+    expect(playbookProjectImage("PR002")).toContain("shred-the-debt.png");
+    expect(playbookProjectImage("PR003")).toContain("golden-grit.png");
+    expect(playbookProjectImage("PR004")).toContain("stem-up.png");
+    expect(playbookProjectImage("PR005")).toBeNull();
+    expect(playbookProjectImage("community-1")).toBeNull();
+  });
+
+  it("shows the playbook pill only when explicitly featured and renders the project photo", () => {
+    const props = { title: "InterGen", description: "", impact: "", lead: "", category: "", status: "", link: "", imageUrl: "/project-images/intergen.png" };
+    const featured = renderToStaticMarkup(createElement(ProjectCard, { ...props, featured: true }));
+    expect(featured).toContain("Featured on the playbook");
+    expect(featured).toContain('src="/project-images/intergen.png"');
+    expect(renderToStaticMarkup(createElement(ProjectCard, props))).not.toContain("Featured on the playbook");
   });
 });

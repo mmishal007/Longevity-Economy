@@ -8,6 +8,24 @@
 import * as zod from "zod";
 
 /**
+ * @summary Request an authenticated project image upload
+ */
+export const requestProjectImageUploadBodyNameMax = 255;
+
+export const requestProjectImageUploadBodySizeMax = 5242880;
+
+export const RequestProjectImageUploadBody = zod.object({
+  name: zod.string().min(1).max(requestProjectImageUploadBodyNameMax),
+  size: zod.number().min(1).max(requestProjectImageUploadBodySizeMax),
+  contentType: zod.enum(["image/jpeg", "image/png", "image/webp"]),
+});
+
+export const RequestProjectImageUploadResponse = zod.object({
+  uploadURL: zod.string().url(),
+  imagePath: zod.string(),
+});
+
+/**
  * Returns server health status
  * @summary Health check
  */
@@ -27,16 +45,20 @@ export const ListCommunityProjectsResponseItem = zod.object({
   lead: zod.string(),
   category: zod.string(),
   link: zod.string().nullable(),
+  imageUrl: zod
+    .string()
+    .nullable()
+    .describe("Public project image, when available."),
   createdAt: zod.coerce.date(),
   authorName: zod
     .string()
-    .nullish()
+    .nullable()
     .describe(
       "Contributor name captured from the verified account. Null for older submissions.",
     ),
   authorImageUrl: zod
     .string()
-    .nullish()
+    .nullable()
     .describe(
       "Contributor profile picture captured from the verified account, when available.",
     ),
@@ -60,6 +82,8 @@ export const createCommunityProjectBodyCategoryMax = 120;
 
 export const createCommunityProjectBodyLinkMax = 500;
 
+export const createCommunityProjectBodyImagePathMax = 256;
+
 export const CreateCommunityProjectBody = zod.object({
   title: zod.string().min(1).max(createCommunityProjectBodyTitleMax),
   description: zod
@@ -69,6 +93,25 @@ export const CreateCommunityProjectBody = zod.object({
   lead: zod.string().min(1).max(createCommunityProjectBodyLeadMax),
   category: zod.string().max(createCommunityProjectBodyCategoryMax).optional(),
   link: zod.string().url().max(createCommunityProjectBodyLinkMax).nullish(),
+  imagePath: zod
+    .string()
+    .max(createCommunityProjectBodyImagePathMax)
+    .optional()
+    .describe("Private upload path returned for this account's project photo."),
+});
+
+/**
+ * @summary Serve an image attached to a published project
+ */
+export const GetProjectImageParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+/**
+ * @summary Serve a public storage asset
+ */
+export const GetPublicStorageObjectParams = zod.object({
+  filePath: zod.coerce.string(),
 });
 
 /**
@@ -83,16 +126,20 @@ export const ListMyCommunityProjectsResponseItem = zod.object({
   lead: zod.string(),
   category: zod.string(),
   link: zod.string().nullable(),
+  imageUrl: zod
+    .string()
+    .nullable()
+    .describe("Public project image, when available."),
   createdAt: zod.coerce.date(),
   authorName: zod
     .string()
-    .nullish()
+    .nullable()
     .describe(
       "Contributor name captured from the verified account. Null for older submissions.",
     ),
   authorImageUrl: zod
     .string()
-    .nullish()
+    .nullable()
     .describe(
       "Contributor profile picture captured from the verified account, when available.",
     ),
@@ -122,6 +169,8 @@ export const updateCommunityProjectBodyCategoryMax = 120;
 
 export const updateCommunityProjectBodyLinkMax = 500;
 
+export const updateCommunityProjectBodyImagePathMax = 256;
+
 export const UpdateCommunityProjectBody = zod.object({
   title: zod.string().min(1).max(updateCommunityProjectBodyTitleMax),
   description: zod
@@ -131,6 +180,11 @@ export const UpdateCommunityProjectBody = zod.object({
   lead: zod.string().min(1).max(updateCommunityProjectBodyLeadMax),
   category: zod.string().max(updateCommunityProjectBodyCategoryMax).optional(),
   link: zod.string().url().max(updateCommunityProjectBodyLinkMax).nullish(),
+  imagePath: zod
+    .string()
+    .max(updateCommunityProjectBodyImagePathMax)
+    .optional()
+    .describe("Private upload path returned for this account's project photo."),
 });
 
 export const UpdateCommunityProjectResponse = zod.object({
@@ -142,16 +196,20 @@ export const UpdateCommunityProjectResponse = zod.object({
   lead: zod.string(),
   category: zod.string(),
   link: zod.string().nullable(),
+  imageUrl: zod
+    .string()
+    .nullable()
+    .describe("Public project image, when available."),
   createdAt: zod.coerce.date(),
   authorName: zod
     .string()
-    .nullish()
+    .nullable()
     .describe(
       "Contributor name captured from the verified account. Null for older submissions.",
     ),
   authorImageUrl: zod
     .string()
-    .nullish()
+    .nullable()
     .describe(
       "Contributor profile picture captured from the verified account, when available.",
     ),

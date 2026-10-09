@@ -29,4 +29,9 @@ export interface CommunityProjectInput {
    * @nullable
    */
   link?: string | null;
+  /**
+   * Private upload path returned for this account's project photo.
+   * @maxLength 256
+   */
+  imagePath?: string;
 }

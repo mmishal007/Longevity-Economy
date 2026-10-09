@@ -1,4 +1,5 @@
-import { FolderOpen, ExternalLink, MapPin, Tag } from "lucide-react";
+import { useState } from "react";
+import { BookOpen, FolderOpen, ExternalLink, MapPin, Tag } from "lucide-react";
 import ProjectContributor from "@/components/projects/ProjectContributor";
 
 interface ProjectCardProps {
@@ -11,6 +12,8 @@ interface ProjectCardProps {
   link: string;
   authorName?: string | null;
   authorImageUrl?: string | null;
+  imageUrl?: string | null;
+  featured?: boolean;
 }
 
 function StatusBadge({ status }: { status: string }) {
@@ -27,13 +30,20 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-export default function ProjectCard({ title, description, impact, status, lead, category, link, authorName, authorImageUrl }: ProjectCardProps) {
+export default function ProjectCard({ title, description, impact, status, lead, category, link, authorName, authorImageUrl, imageUrl, featured = false }: ProjectCardProps) {
+  const [failedImage, setFailedImage] = useState<string | null>(null);
   return (
     <div
       className="pb-card pb-card-hover overflow-hidden flex flex-col"
       data-testid={`card-project-${title.replace(/\s+/g, "-").toLowerCase()}`}
     >
       <div className="h-2 w-full" style={{ background: "var(--le-signal-blue)" }} />
+      {imageUrl && failedImage !== imageUrl && (
+        <div className="aspect-[4/3] overflow-hidden bg-[#f5f5f5]">
+          <img src={imageUrl} alt={`${title} project illustration`} className="h-full w-full object-contain"
+            loading="lazy" onError={() => setFailedImage(imageUrl)} />
+        </div>
+      )}
       <div className="p-5 flex flex-col gap-3 flex-1">
         <div className="flex items-start gap-3">
           <div className="rounded-lg p-2.5 flex-shrink-0" style={{ background: "var(--horizon)" }}>
@@ -46,6 +56,13 @@ export default function ProjectCard({ title, description, impact, status, lead, 
             {status && <div className="mt-1.5"><StatusBadge status={status} /></div>}
           </div>
         </div>
+        {featured && (
+          <span className="inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1 text-[11px] font-bold"
+            style={{ background: "var(--horizon)", color: "var(--wef-blue)" }} data-testid="badge-featured-playbook">
+            <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            Featured on the playbook
+          </span>
+        )}
         {description && (
           <p className="text-sm leading-relaxed" style={{ color: "var(--grey)" }}>{description}</p>
         )}

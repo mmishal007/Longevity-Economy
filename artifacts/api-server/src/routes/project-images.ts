@@ -2,7 +2,7 @@ import { Readable } from "stream";
 import { getAuth } from "@clerk/express";
 import { RequestProjectImageUploadBody, RequestProjectImageUploadResponse } from "@workspace/api-zod";
 import { Router, type IRouter } from "express";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { db, communityProjectsTable } from "@workspace/db";
 import { getObjectAclPolicy, ObjectPermission } from "../lib/objectAcl";
 import { ObjectStorageService, ObjectNotFoundError } from "../lib/objectStorage";
@@ -43,7 +43,7 @@ router.get("/storage/project-images/:id", async (req, res): Promise<void> => {
     const imageUrl = `/api/storage/project-images/${id}`;
     const [project] = await db.select({ imagePath: communityProjectsTable.imagePath })
       .from(communityProjectsTable)
-      .where(and(eq(communityProjectsTable.imageUrl, imageUrl), eq(communityProjectsTable.id, communityProjectsTable.id)))
+      .where(eq(communityProjectsTable.imageUrl, imageUrl))
       .limit(1);
     if (!project?.imagePath) {
       res.status(404).json({ error: "Project image not found." });
@@ -62,6 +62,7 @@ router.get("/storage/project-images/:id", async (req, res): Promise<void> => {
     const response = await objectStorageService.downloadObject(objectFile, 86400);
     res.status(response.status);
     response.headers.forEach((value, key) => res.setHeader(key, value));
+    res.setHeader("X-Content-Type-Options", "nosniff");
     if (response.body) {
       Readable.fromWeb(response.body as ReadableStream<Uint8Array>).pipe(res);
     } else {
@@ -74,6 +75,30 @@ router.get("/storage/project-images/:id", async (req, res): Promise<void> => {
     }
     req.log.error("Could not serve a project image");
     res.status(500).json({ error: "Project image is temporarily unavailable." });
+  }
+});
+
+router.get("/storage/public-objects/*filePath", async (req, res): Promise<void> => {
+  const raw = req.params.filePath;
+  const path = Array.isArray(raw) ? raw.join("/") : raw;
+  if (!path || path.split("/").some(part => part === ".." || part === ".")) {
+    res.status(404).json({ error: "File not found." });
+    return;
+  }
+  try {
+    const file = await objectStorageService.searchPublicObject(path);
+    if (!file) {
+      res.status(404).json({ error: "File not found." });
+      return;
+    }
+    const response = await objectStorageService.downloadObject(file);
+    response.headers.forEach((value, key) => res.setHeader(key, value));
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    if (response.body) Readable.fromWeb(response.body as ReadableStream<Uint8Array>).pipe(res);
+    else res.end();
+  } catch {
+    req.log.error("Could not serve a public storage asset");
+    res.status(500).json({ error: "File is temporarily unavailable." });
   }
 });
 
