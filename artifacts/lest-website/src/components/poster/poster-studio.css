@@ -211,30 +211,38 @@
 }
 .poster-design-choice:hover { border-color: var(--poster-blue); }
 .poster-design-choice.is-selected { border-color: var(--poster-green); background: var(--le-mist, #F1F0F6); }
-.poster-design-art { position: relative; display: block; width: 3.1rem; aspect-ratio: 3 / 4; overflow: hidden; border-radius: .38rem; background: #0d2340; }
+.poster-design-art { position: relative; display: block; width: 3.1rem; aspect-ratio: 4 / 5; overflow: hidden; border-radius: .38rem; background: #F1F0F6; }
 .poster-design-art::before, .poster-design-art::after { content: ""; position: absolute; pointer-events: none; }
-.poster-design-art__portrait { position: absolute; z-index: 1; left: 9%; top: 16%; width: 35%; aspect-ratio: 1; border-radius: 50%; background: #efcbb3; box-shadow: 0 0 0 .25rem rgba(255,255,255,.08); }
-.poster-design-art__line { position: absolute; z-index: 2; left: 10%; height: 3px; width: 67%; border-radius: 3px; background: #f9efe8; }
+.poster-design-art__portrait { position: absolute; z-index: 1; left: 9%; top: 16%; width: 35%; aspect-ratio: 1; border-radius: 50%; background: #4A90FF; }
+.poster-design-art__line { position: absolute; z-index: 2; left: 10%; height: 3px; width: 67%; border-radius: 3px; background: #18263F; }
 .poster-design-art__line--one { top: 58%; width: 75%; }
 .poster-design-art__line--two { top: 66%; width: 48%; opacity: .62; }
-.poster-design-art__mark { position: absolute; right: 8%; bottom: 7%; z-index: 2; color: rgba(255,255,255,.68); font-size: .36rem; font-weight: 800; letter-spacing: .08em; }
-.poster-design-choice--editorial .poster-design-art { background: #eadbc9; }
-.poster-design-choice--editorial .poster-design-art::before { inset: 0 0 0 50%; background: #d4a98d; }
-.poster-design-choice--editorial .poster-design-art__portrait { left: 58%; top: 20%; width: 31%; background: #7c5547; }
-.poster-design-choice--editorial .poster-design-art__line { background: #18263f; width: 40%; }
+.poster-design-art__mark { position: absolute; right: 8%; bottom: 7%; z-index: 2; color: #004A93; font-size: .36rem; font-weight: 800; letter-spacing: .08em; }
+.poster-design-choice--orbit .poster-design-art { background: #B3D7EA; }
+.poster-design-choice--orbit .poster-design-art::before { inset: 0; background-image: radial-gradient(circle, #FFFFFF 1px, transparent 1px); background-size: 6px 6px; }
+.poster-design-choice--orbit .poster-design-art::after { inset: 54% 0 0; background: #F1F0F6; }
+.poster-design-choice--orbit .poster-design-art__portrait { left: 30%; top: 16%; width: 40%; border: 1px solid #FFFFFF; }
+.poster-design-choice--orbit .poster-design-art__line--one { top: 67%; }
+.poster-design-choice--orbit .poster-design-art__line--two { top: 78%; }
+.poster-design-choice--editorial .poster-design-art::before { inset: 15% 8% 35%; border-bottom: 1px solid #4A90FF; }
+.poster-design-choice--editorial .poster-design-art::after { inset: 93% 0 0; background: #004A93; }
+.poster-design-choice--editorial .poster-design-art__portrait { left: 9%; top: 73%; width: 22%; border-radius: 2px; }
+.poster-design-choice--editorial .poster-design-art__line { width: 81%; }
 .poster-design-choice--editorial .poster-design-art__line--one { top: 28%; }
-.poster-design-choice--editorial .poster-design-art__line--two { top: 38%; width: 33%; }
+.poster-design-choice--editorial .poster-design-art__line--two { top: 38%; width: 66%; }
 .poster-design-choice--editorial .poster-design-art__mark { color: #18263f; }
-.poster-design-choice--ripple .poster-design-art { background: #184093; }
-.poster-design-choice--ripple .poster-design-art::before { width: 150%; height: 63%; bottom: -18%; left: -26%; border-radius: 50% 50% 0 0; background: #1484a3; transform: rotate(-19deg); }
-.poster-design-choice--ripple .poster-design-art::after { width: 140%; height: 45%; bottom: -22%; left: 18%; border-radius: 50% 50% 0 0; background: #4fc879; transform: rotate(17deg); }
-.poster-design-choice--ripple .poster-design-art__portrait { background: #f0c9ad; }
-.poster-design-choice--ripple .poster-design-art__line { top: 60%; }
-.poster-design-choice--statement .poster-design-art { background: #65cc83; }
-.poster-design-choice--statement .poster-design-art::before { inset: 0 0 0 57%; background: #08794d; }
-.poster-design-choice--statement .poster-design-art__portrait { background: #f4d0b6; }
-.poster-design-choice--statement .poster-design-art__line { background: #103c34; }
-.poster-design-choice--statement .poster-design-art__mark { color: #103c34; }
+.poster-design-choice--ripple .poster-design-art::before { width: 120%; height: 8%; top: 51%; left: -10%; border-bottom: 2px solid #4A90FF; border-radius: 50%; }
+.poster-design-choice--ripple .poster-design-art::after { inset: 67% 7% 7%; background: #FFFFFF; border-left: 2px solid #9782FF; }
+.poster-design-choice--ripple .poster-design-art__portrait { border-radius: 3px; aspect-ratio: 3 / 4; }
+.poster-design-choice--ripple .poster-design-art__line { left: 50%; width: 41%; }
+.poster-design-choice--ripple .poster-design-art__line--one { top: 23%; }
+.poster-design-choice--ripple .poster-design-art__line--two { top: 34%; width: 31%; }
+.poster-design-choice--statement .poster-design-art::before { inset: 18% 0 23%; background: #004A93; border-left: 2px solid #9782FF; }
+.poster-design-choice--statement .poster-design-art::after { inset: 77% 0 0; background: #C2DCFD; }
+.poster-design-choice--statement .poster-design-art__portrait { left: 9%; top: 81%; width: 23%; }
+.poster-design-choice--statement .poster-design-art__line { background: #FFFFFF; }
+.poster-design-choice--statement .poster-design-art__line--one { top: 32%; width: 80%; }
+.poster-design-choice--statement .poster-design-art__line--two { top: 44%; width: 66%; }
 .poster-design-choice__text { display: grid; gap: .2rem; min-width: 0; }
 .poster-design-choice__text strong { font-size: .75rem; }
 .poster-design-choice__text small { color: var(--poster-muted); font-size: .62rem; line-height: 1.35; }

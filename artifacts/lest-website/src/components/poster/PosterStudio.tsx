@@ -75,7 +75,7 @@ export default function PosterStudio({ identity, mode = "account" }: { identity:
       try {
         const result = await renderPosterPng({
           identity: posterIdentity, fields, design: selectedDesign, photo,
-          logoUrl: `${import.meta.env.BASE_URL}longevity-economy-mark.png`,
+          logoUrl: `${import.meta.env.BASE_URL}longevity-economy-lockup.png`,
         });
         if (request !== generation.current) return;
         const url = URL.createObjectURL(result.blob);

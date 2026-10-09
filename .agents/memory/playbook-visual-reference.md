@@ -20,3 +20,9 @@ Inspect rendered brand reference pages when interpreting swatches, not raw PDF t
 **Why:** Earlier extracted PDF labels overlapped or repeated and could associate colors with the wrong swatches.
 
 **How to apply:** Match visually positioned swatches and labels; use explicit tokens from the newer source package when available.
+
+The four poster directions—portrait-led Orbit, publication-style Editorial, lifeline-inspired Ripple, and quote-led Statement—are approved visual references within this brand.
+
+**Why:** On 2026-10-09, the user reviewed the four isolated poster examples and explicitly approved all four for the live creator.
+
+**How to apply:** Preserve these compositions when maintaining poster functionality. Fix readability and fitting without replacing their visual directions unless the user requests a redesign.

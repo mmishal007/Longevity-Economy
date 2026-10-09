@@ -1,8 +1,8 @@
 export const POSTER_DESIGNS = [
-  { id: "orbit", name: "Orbit", description: "Midnight blue with concentric rings." },
-  { id: "editorial", name: "Editorial", description: "Warm linen with a portrait panel." },
-  { id: "ripple", name: "Ripple", description: "Overlapping waves in blue and green." },
-  { id: "statement", name: "Statement", description: "A bold green colour-blocked layout." },
+  { id: "orbit", name: "Orbit", description: "Portrait-led with a field of generation dots." },
+  { id: "editorial", name: "Editorial", description: "A quote-first, publication-inspired layout." },
+  { id: "ripple", name: "Ripple", description: "Your perspective along a shared lifeline." },
+  { id: "statement", name: "Statement", description: "A bold blue statement with a personal signature." },
 ] as const;
 
 export type PosterDesignId = (typeof POSTER_DESIGNS)[number]["id"];

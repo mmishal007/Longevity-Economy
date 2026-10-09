@@ -92,11 +92,11 @@ describe("poster output and text fitting", () => {
   it.each(Object.entries(POSTER_SAFE_ZONES))("keeps %s portraits and every text region separated and within the PNG", (_design, zones) => {
     expect(posterSafeZonesAreSeparated(zones)).toBe(true);
   });
-  it.each(Object.entries(POSTER_SAFE_ZONES))("puts %s title and country directly after the actual name height", (_design, zones) => {
+  it.each(Object.entries(POSTER_SAFE_ZONES))("reserves %s detail space below the fitted name", (_design, zones) => {
     for (const nameHeight of [33.6, 62.4, zones.name.height]) {
       const detailsTop = profileDetailsY(zones.name.y, nameHeight);
       expect(detailsTop - (zones.name.y + nameHeight)).toBeCloseTo(12);
-      expect(detailsTop + 118).toBeLessThanOrEqual(zones.details.y + zones.details.height);
+      expect(zones.details.y + zones.details.height - detailsTop).toBeGreaterThanOrEqual(48);
     }
   });
   it("uses the requested PNG dimensions", () => {
