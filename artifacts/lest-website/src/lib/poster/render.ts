@@ -165,22 +165,22 @@ function brand(ctx: Context, data: Content, x: number, y: number, ink: string, w
   if (data.logo) {
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
-    ctx.roundRect(x, y, 96, 64, 12);
+    ctx.roundRect(x, y + 8, 96, 64, 12);
     ctx.fill();
     const scale = Math.min(72 / data.logo.naturalWidth, 40 / data.logo.naturalHeight);
     const logoWidth = data.logo.naturalWidth * scale;
     const logoHeight = data.logo.naturalHeight * scale;
-    ctx.drawImage(data.logo, x + (96 - logoWidth) / 2, y + (64 - logoHeight) / 2, logoWidth, logoHeight);
+    ctx.drawImage(data.logo, x + (96 - logoWidth) / 2, y + 8 + (64 - logoHeight) / 2, logoWidth, logoHeight);
   }
   const [heading, affiliation] = posterAffiliationLines(data.fields.collaborationType);
   const inset = data.logo ? 116 : 0;
   const textX = x + inset;
-  text(ctx, heading, textX, y + 4, width - inset, 24, 17, ink, 600, "left", 14, 1);
-  text(ctx, affiliation, textX, y + 31, width - inset, 34, 25, ink, 800, "left", 18, 1);
+  text(ctx, heading, textX, y, width - inset, 32, 24, ink, 600, "left", 20, 1);
+  text(ctx, affiliation, textX, y + 35, width - inset, 43, 34, ink, 800, "left", 26, 1);
   ctx.save();
   ctx.fillStyle = ink;
   ctx.globalAlpha = .45;
-  ctx.fillRect(textX, y + 76, 48, 3);
+  ctx.fillRect(textX, y + 88, 48, 3);
   ctx.restore();
 }
 
