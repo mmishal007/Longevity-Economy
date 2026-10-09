@@ -20,3 +20,9 @@ Await the dedicated metadata-save operation and verify its returned record befor
 **Why:** The account profile-update convenience operation could complete while its separate metadata request failed, producing a false “Saved” status during an actual network-failure test.
 
 **How to apply:** Do not infer metadata persistence from a general profile-update response. Keep failed-request/retry checks alongside normal reload and fresh-session restoration checks.
+
+Account metadata merges remove nested keys whose value is null. For automatic poster captions, an absent caption is equivalent to null; an empty string is still an intentional custom caption.
+
+**Why:** Automatic-caption drafts were stored without the caption key, causing both save confirmation and subsequent loading to fail despite the other details being saved correctly.
+
+**How to apply:** Normalize only this known optional setting before validating saved drafts and save responses. Keep rejecting malformed required data, and do not replace an absent custom caption with a false successful-save state.

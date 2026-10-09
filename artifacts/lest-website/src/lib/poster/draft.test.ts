@@ -23,6 +23,23 @@ describe("account poster drafts", () => {
     expect(readPosterDraft(draft)).toEqual(draft);
   });
 
+  it("restores existing drafts when the account metadata merge omits the automatic caption", () => {
+    const draft = {
+      ...emptyPosterDraft(),
+      fields: { title: "Community builder", country: "Madrid, Spain", quote: "My own quote", collaborationType: "taskforce" as const },
+      design: "editorial" as const,
+    };
+    const { caption: _caption, ...stored } = draft;
+    expect(readPosterDraft(stored)).toEqual(draft);
+    expect(() => assertPosterDraftSaved(stored, draft)).not.toThrow();
+  });
+
+  it("does not confirm a custom caption save if the account omits that caption", () => {
+    const { caption: _caption, ...stored } = emptyPosterDraft();
+    expect(() => assertPosterDraftSaved(stored, { ...emptyPosterDraft(), caption: "Custom caption" })).toThrow();
+    expect(() => readPosterDraft({ ...stored, caption: 123 })).toThrow();
+  });
+
   it("never includes account identity, photos or generated files", () => {
     const draft = { ...emptyPosterDraft(), name: "Example", photo: "blob:photo", png: "blob:poster" };
     expect(readPosterDraft(draft)).toEqual(emptyPosterDraft());

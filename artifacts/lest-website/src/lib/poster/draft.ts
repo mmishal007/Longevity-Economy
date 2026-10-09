@@ -36,7 +36,10 @@ export function readPosterDraft(value: unknown): PosterDraft {
   if (collaborationType !== "taskforce" && collaborationType !== "ambassador") {
     throw new Error("Saved poster details could not be read.");
   }
-  if (draft.caption !== null && (typeof draft.caption !== "string" || draft.caption.length > POSTER_CAPTION_MAX_LENGTH)) {
+  // Clerk metadata merges remove keys set to null. A missing caption therefore
+  // means the automatic caption, just like null; it is not a damaged draft.
+  const caption = draft.caption ?? null;
+  if (caption !== null && (typeof caption !== "string" || caption.length > POSTER_CAPTION_MAX_LENGTH)) {
     throw new Error("Saved poster details could not be read.");
   }
   // Deliberately select text settings only: never persist identity, photos or PNGs.
@@ -44,7 +47,7 @@ export function readPosterDraft(value: unknown): PosterDraft {
     version: 1,
     fields: { title: draft.fields.title, country: draft.fields.country, quote: draft.fields.quote, collaborationType },
     design: draft.design as PosterDesignId,
-    caption: draft.caption as string | null,
+    caption,
   };
 }
 
