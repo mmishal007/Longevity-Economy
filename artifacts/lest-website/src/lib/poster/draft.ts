@@ -14,7 +14,7 @@ export interface PosterDraft {
 export function emptyPosterDraft(): PosterDraft {
   return {
     version: 1,
-    fields: { title: "", country: "", quote: DEFAULT_POSTER_QUOTE, collaborationType: "taskforce" },
+    fields: { title: "", country: "", quote: DEFAULT_POSTER_QUOTE, collaborationType: "ambassador" },
     design: "orbit",
     caption: null,
   };
@@ -32,7 +32,7 @@ export function readPosterDraft(value: unknown): PosterDraft {
       throw new Error("Saved poster details could not be read.");
     }
   }
-  const collaborationType = draft.fields.collaborationType ?? "taskforce";
+  const collaborationType = draft.fields.collaborationType ?? "ambassador";
   if (collaborationType !== "taskforce" && collaborationType !== "ambassador") {
     throw new Error("Saved poster details could not be read.");
   }

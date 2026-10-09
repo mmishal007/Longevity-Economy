@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import {
   POSTER_DESIGNS,
-  POSTER_COLLABORATION_TYPES,
   POSTER_NAME_MAX_LENGTH,
   POSTER_FIELD_MAX_LENGTH,
   type PosterStudioViewProps,
@@ -174,21 +173,21 @@ export default function PosterStudioView({
               </div>
             </div>
             <div className="poster-fields">
-              <fieldset className="poster-field poster-field--quote">
-                <legend className="poster-field__label">Type of collaboration</legend>
-                <div className="flex flex-col gap-2 mt-2">
-                  {POSTER_COLLABORATION_TYPES.map(option => (
-                    <label key={option.value} className="poster-button poster-button--quiet" style={{ justifyContent: "flex-start", textAlign: "left" }}>
-                      <input type="radio" name="poster-collaboration" value={option.value}
-                        checked={fields.collaborationType === option.value} disabled={!draftReady}
-                        data-testid={`input-poster-collaboration-${option.value}`}
-                        onChange={() => onFieldChange("collaborationType", option.value)} />
-                      {option.label}
-                    </label>
-                  ))}
-                </div>
-                <p className="poster-helper">Appears in the top-left of all four badge designs.</p>
-              </fieldset>
+              <div className="poster-field poster-field--membership">
+                <label className="poster-membership-control">
+                  <input
+                    type="checkbox"
+                    name="poster-taskforce-member"
+                    checked={fields.collaborationType === "taskforce"}
+                    disabled={!draftReady}
+                    data-testid="input-poster-taskforce-member"
+                    aria-describedby="poster-membership-help"
+                    onChange={event => onFieldChange("collaborationType", event.currentTarget.checked ? "taskforce" : "ambassador")}
+                  />
+                  <span>I am an official Longevity Economy Task Force member.</span>
+                </label>
+                <p id="poster-membership-help" className="poster-helper">When unchecked, your poster says “Longevity Ambassador.”</p>
+              </div>
               <label className="poster-field">
                 <span className="poster-field__label">Title</span>
                 <input

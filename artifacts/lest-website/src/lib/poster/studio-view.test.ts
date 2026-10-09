@@ -6,7 +6,7 @@ import type { PosterStudioViewProps } from "./types";
 
 const props: PosterStudioViewProps = {
   identity: { fullName: "Alex Example", initials: "AE", profileImageUrl: null, nameUsesFallback: false },
-  fields: { title: "Community builder", country: "Madrid, Spain", quote: "My own draft." },
+  fields: { title: "Community builder", country: "Madrid, Spain", quote: "My own draft.", collaborationType: "ambassador" },
   onFieldChange: () => {},
   selectedDesign: "orbit",
   onDesignChange: () => {},
@@ -30,6 +30,16 @@ const props: PosterStudioViewProps = {
 };
 
 describe("poster studio quote controls", () => {
+  it("uses a single membership checkbox to set the poster affiliation", () => {
+    const markup = renderToStaticMarkup(createElement(PosterStudioView, props));
+    expect(markup).toContain('data-testid="input-poster-taskforce-member"');
+    expect(markup).toContain('type="checkbox"');
+    expect(markup).toContain("I am an official Longevity Economy Task Force member.");
+    expect(markup).toContain("When unchecked, your poster says “Longevity Ambassador.”");
+    expect(markup).not.toContain('type="radio"');
+    expect(markup).not.toContain("Type of collaboration");
+  });
+
   it("prevents editing until the account draft is loaded", () => {
     const markup = renderToStaticMarkup(createElement(PosterStudioView, { ...props, draftReady: false, draftStatus: "loading" }));
     expect(markup).toContain("Loading your saved details…");

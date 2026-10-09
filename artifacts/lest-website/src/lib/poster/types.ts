@@ -6,11 +6,7 @@ export const POSTER_DESIGNS = [
 ] as const;
 
 export type PosterDesignId = (typeof POSTER_DESIGNS)[number]["id"];
-export const POSTER_COLLABORATION_TYPES = [
-  { value: "taskforce", label: "Longevity Economy Shapers Taskforce" },
-  { value: "ambassador", label: "Longevity Ambassador" },
-] as const;
-export type PosterCollaborationType = (typeof POSTER_COLLABORATION_TYPES)[number]["value"];
+export type PosterCollaborationType = "taskforce" | "ambassador";
 export type PosterFields = {
   title: string;
   country: string;

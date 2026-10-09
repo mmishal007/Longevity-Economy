@@ -28,9 +28,11 @@ describe("account poster drafts", () => {
     expect(readPosterDraft(draft)).toEqual(emptyPosterDraft());
   });
 
-  it("migrates older drafts to Taskforce and rejects unknown collaboration types", () => {
+  it("defaults unconfirmed and older missing membership choices to ambassador, and rejects unknown choices", () => {
     const fields = { title: "", country: "", quote: "A quote" };
-    expect(readPosterDraft({ ...emptyPosterDraft(), fields }).fields.collaborationType).toBe("taskforce");
+    expect(emptyPosterDraft().fields.collaborationType).toBe("ambassador");
+    expect(readPosterDraft({ ...emptyPosterDraft(), fields }).fields.collaborationType).toBe("ambassador");
+    expect(readPosterDraft({ ...emptyPosterDraft(), fields: { ...fields, collaborationType: "taskforce" } }).fields.collaborationType).toBe("taskforce");
     expect(() => readPosterDraft({ ...emptyPosterDraft(), fields: { ...fields, collaborationType: "unknown" } })).toThrow();
   });
 

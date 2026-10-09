@@ -143,6 +143,10 @@
 .poster-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem .7rem; }
 .poster-field { display: grid; position: relative; gap: .38rem; min-width: 0; }
 .poster-field--quote { grid-column: 1 / -1; }
+.poster-field--membership { grid-column: 1 / -1; }
+.poster-membership-control { display: flex; align-items: flex-start; gap: .65rem; color: var(--poster-ink); cursor: pointer; font-size: .82rem; font-weight: 700; line-height: 1.4; }
+.poster-membership-control input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; margin: .1rem 0 0; accent-color: var(--poster-blue, #004A93); cursor: pointer; }
+.poster-membership-control input:disabled { cursor: wait; }
 .poster-field__label { color: var(--poster-ink); font-size: .73rem; font-weight: 750; }
 .poster-fields-panel .poster-panel__heading h2 { white-space: nowrap; }
 .poster-quote-input { position: relative; min-width: 0; }

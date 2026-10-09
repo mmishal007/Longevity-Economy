@@ -1,7 +1,7 @@
 import { SignIn, SignUp, useClerk, useUser, UserButton } from "@clerk/react";
 import { useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowRight, CheckCircle2, LogOut, ShieldCheck } from "lucide-react";
+import { ArrowRight, LogOut, ShieldCheck } from "lucide-react";
 import LoadingState from "@/components/LoadingState";
 import PosterStudio from "@/components/poster/PosterStudio";
 import { getPosterIdentity } from "@/lib/poster/model";
@@ -95,10 +95,6 @@ export default function MySpacePage() {
       <p className="pb-eyebrow mb-3" style={{ color: "var(--content-accent)" }}>Welcome to your space</p>
       <h3 className="pb-display text-3xl sm:text-4xl break-words" data-testid="user-name-display">{user.fullName || user.firstName || "Welcome"}</h3>
       {user.primaryEmailAddress && <p className="text-sm mt-3 break-words" style={{ color: "var(--grey)" }} data-testid="user-email-display">{user.primaryEmailAddress.emailAddress}</p>}
-      <div className="rounded-xl p-4 mt-6" style={{ background: "var(--green-surface)", color: "var(--green-text)" }}>
-        <p className="font-bold inline-flex items-center gap-2"><CheckCircle2 className="w-4 h-4" /> Your account is ready</p>
-        <p className="text-sm mt-2">You’re signed in to the Longevity Economy community.</p>
-      </div>
       <button type="button" onClick={() => signOut({ redirectUrl: basePath || "/" })} className="pb-btn pb-btn-ghost mx-auto mt-6" data-testid="button-sign-out">
         <LogOut className="w-4 h-4" /> Sign out
       </button>
