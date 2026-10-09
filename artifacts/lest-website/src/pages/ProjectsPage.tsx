@@ -1,7 +1,7 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useUser } from "@clerk/react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import {
   getListCommunityProjectsQueryKey,
   getListMyCommunityProjectsQueryKey,
@@ -13,16 +13,21 @@ import { ArrowUpRight, CheckCircle2, Plus, Search, X } from "lucide-react";
 import { useGoogleSheetData, PROJECTS_GID } from "@/hooks/useGoogleSheetData";
 import ProjectCard from "@/components/ProjectCard";
 import LoadingState from "@/components/LoadingState";
+import ProjectContributor from "@/components/projects/ProjectContributor";
 
 
 export default function ProjectsPage() {
-  const { isLoaded, isSignedIn } = useUser();
+  const { isLoaded, isSignedIn, user } = useUser();
+  const searchParams = useSearch();
   const [activeStatus, setActiveStatus] = useState("all");
   const [search, setSearch] = useState("");
   const [formOpen, setFormOpen] = useState(false);
   const [justPublished, setJustPublished] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const queryClient = useQueryClient();
+  useEffect(() => {
+    if (isSignedIn && new URLSearchParams(searchParams).get("add") === "1") setFormOpen(true);
+  }, [isSignedIn, searchParams]);
   const { data, loading: sheetLoading, error: sheetError, available } = useGoogleSheetData(PROJECTS_GID);
   const {
     data: communityData,
@@ -73,6 +78,8 @@ export default function ProjectsPage() {
     lead: project.lead,
     category: project.category,
     link: project.link ?? "",
+    authorName: project.authorName,
+    authorImageUrl: project.authorImageUrl,
   }));
 
   const allProjects = [...communityProjects, ...spreadsheetProjects];
@@ -108,7 +115,7 @@ export default function ProjectsPage() {
   function handleProjectSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (publishProject.isPending) return;
-    if (!isLoaded) return;
+    if (!isLoaded || !isSignedIn || !user) return;
     setJustPublished(false);
 
     const values = new FormData(event.currentTarget);
@@ -146,12 +153,17 @@ export default function ProjectsPage() {
               Share it with the community. New projects appear in this list immediately.
             </p>
             <p id="project-submission-privacy" className="mt-1 text-xs leading-relaxed" style={{ color: "var(--le-graphite)" }}>
+              Sign up or sign in to add a project. Your account name and profile picture are included automatically.
               Everything you submit is public, so only share details you’re comfortable publishing.
-              {isSignedIn ? " You’re signed in: you can edit or remove this project in My Space." : " Anonymous submissions cannot be managed in My Space."}
-              {!isSignedIn && <> <Link href="/sign-in" className="pb-link">Sign in first</Link> to edit or remove your future submissions.</>}
+              {isSignedIn && " You can edit or remove your project in My Space."}
             </p>
           </div>
-          <button
+          {!isLoaded ? <p className="text-sm" role="status">Loading your account…</p> : !isSignedIn ? (
+            <div className="flex flex-wrap gap-2 shrink-0" data-testid="project-auth-prompt">
+              <Link href="/sign-up?intent=project" className="pb-btn pb-btn-primary justify-center px-5" data-testid="button-project-sign-up">Sign up</Link>
+              <Link href="/sign-in?intent=project" className="pb-btn pb-btn-ghost justify-center px-5" data-testid="button-project-sign-in">Sign in</Link>
+            </div>
+          ) : <button
             type="button"
             onClick={() => {
               setFormOpen((open) => !open);
@@ -166,7 +178,7 @@ export default function ProjectsPage() {
           >
             {formOpen ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
             {formOpen ? "Close form" : "Add a project"}
-          </button>
+          </button>}
         </div>
 
         {justPublished && (
@@ -176,7 +188,7 @@ export default function ProjectsPage() {
           </p>
         )}
 
-        {formOpen && (
+        {formOpen && isSignedIn && user && (
           <form
             ref={formRef}
             id="project-submission-form"
@@ -186,6 +198,10 @@ export default function ProjectsPage() {
             className="mt-6 grid grid-cols-1 gap-4 border-t pt-5 sm:grid-cols-2"
             style={{ borderColor: "var(--le-hairline)" }}
           >
+            <div className="sm:col-span-2 rounded-xl border p-3" style={{ borderColor: "var(--le-hairline)", background: "var(--le-paper)" }}>
+              <ProjectContributor name={user.fullName || user.username || "Community member"} imageUrl={user.hasImage ? user.imageUrl : null} label="Submitting as" />
+              <p className="mt-2 text-xs" style={{ color: "var(--grey)" }}>Your name and profile picture will appear with this project.</p>
+            </div>
             <label className="flex flex-col gap-1.5 text-sm font-bold sm:col-span-2" htmlFor="project-title">
               Project name <span className="sr-only">(required)</span>
               <input
@@ -219,6 +235,7 @@ export default function ProjectsPage() {
               <input
                 id="project-lead"
                 name="lead"
+                defaultValue={user.fullName || user.username || ""}
                 className="pb-input pb-form-control"
                 placeholder="e.g. Madrid Hub"
                 maxLength={120}
@@ -268,7 +285,7 @@ export default function ProjectsPage() {
               <button
                 type="submit"
                 className="pb-btn pb-btn-primary flex items-center justify-center gap-2 px-5 disabled:cursor-wait disabled:opacity-60"
-                disabled={publishProject.isPending || !isLoaded}
+                disabled={publishProject.isPending || !isLoaded || !isSignedIn}
                 data-testid="button-submit-project"
               >
                 {publishProject.isPending ? "Publishing…" : "Publish project"}

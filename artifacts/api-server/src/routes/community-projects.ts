@@ -1,5 +1,5 @@
 import { and, count, desc, eq, gte, sql } from "drizzle-orm";
-import { getAuth } from "@clerk/express";
+import { clerkClient, getAuth } from "@clerk/express";
 import { Router, type IRouter } from "express";
 import { db, communityProjectsTable } from "@workspace/db";
 import {
@@ -123,6 +123,11 @@ router.delete("/projects/community/:id", async (req, res): Promise<void> => {
 });
 
 router.post("/projects/community", async (req, res): Promise<void> => {
+  const ownerClerkUserId = getAuth(req).userId;
+  if (!ownerClerkUserId) {
+    res.status(401).json({ error: "Sign up or sign in to add a project." });
+    return;
+  }
   const parsed = CreateCommunityProjectBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "Check the project details and try again." });
@@ -135,7 +140,17 @@ router.post("/projects/community", async (req, res): Promise<void> => {
     res.status(400).json({ error: (error as Error).message });
     return;
   }
-  const ownerClerkUserId = getAuth(req).userId ?? null;
+  let authorName: string;
+  let authorImageUrl: string | null;
+  try {
+    const account = await clerkClient.users.getUser(ownerClerkUserId);
+    authorName = [account.firstName, account.lastName].filter(Boolean).join(" ").trim() || account.username || "Community member";
+    authorImageUrl = account.hasImage ? account.imageUrl : null;
+  } catch {
+    req.log.warn("Project publication stopped because the account profile could not be verified");
+    res.status(503).json({ error: "We couldn't load your account name and photo. Please try again." });
+    return;
+  }
 
   // A shared burst limit protects this public publishing endpoint without
   // collecting visitors' IP addresses or depending on proxy headers.
@@ -149,7 +164,7 @@ router.post("/projects/community", async (req, res): Promise<void> => {
 
     const [project] = await tx
       .insert(communityProjectsTable)
-      .values({ ...values, ownerClerkUserId })
+      .values({ ...values, ownerClerkUserId, authorName, authorImageUrl })
       .returning();
     return { limited: false as const, project };
   });

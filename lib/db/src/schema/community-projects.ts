@@ -9,7 +9,11 @@ export const communityProjectsTable = pgTable("community_projects", {
   lead: text("lead").notNull(),
   category: text("category").notNull().default(""),
   link: text("link"),
+  imageUrl: text("image_url"),
+  imagePath: text("image_path"),
   ownerClerkUserId: text("owner_clerk_user_id"),
+  authorName: text("author_name"),
+  authorImageUrl: text("author_image_url"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [
   index("community_projects_created_at_idx").on(table.createdAt),
@@ -17,6 +21,6 @@ export const communityProjectsTable = pgTable("community_projects", {
 ]);
 
 export const insertCommunityProjectSchema = createInsertSchema(communityProjectsTable)
-  .omit({ id: true, createdAt: true, ownerClerkUserId: true });
+  .omit({ id: true, createdAt: true, ownerClerkUserId: true, authorName: true, authorImageUrl: true, imagePath: true });
 export type InsertCommunityProject = z.infer<typeof insertCommunityProjectSchema>;
 export type CommunityProjectRecord = typeof communityProjectsTable.$inferSelect;

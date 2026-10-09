@@ -246,15 +246,21 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           <p className="text-base max-w-md mb-8 leading-relaxed" style={{ color: "var(--home-muted)" }}>
             Explore our global community of shapers and projects driving meaningful change in the longevity economy.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
             <button onClick={() => onNavigate("people")} data-testid="button-cta-people" className="pb-btn pb-btn-green">
               <Users className="w-4 h-4" />
               Connect with the Taskforce
             </button>
-            <button onClick={() => onNavigate("projects")} data-testid="button-cta-projects" className="pb-btn pb-btn-ghost-light">
-              <FolderOpen className="w-4 h-4" />
-              View Projects
-            </button>
+            <div className="flex flex-col gap-3">
+              <button onClick={() => onNavigate("projects")} data-testid="button-cta-projects" className="pb-btn pb-btn-ghost-light">
+                <FolderOpen className="w-4 h-4" />
+                View Projects
+              </button>
+              <button onClick={() => onNavigate("about")} data-testid="button-cta-playbook" className="pb-btn pb-btn-ghost-light">
+                <BookOpen className="w-4 h-4" />
+                Explore the Playbook
+              </button>
+            </div>
           </div>
         </div>
       </section>

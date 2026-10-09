@@ -1,6 +1,6 @@
 import { SignIn, SignUp, useClerk, useUser, UserButton } from "@clerk/react";
 import { useState, type ReactNode } from "react";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { ArrowRight, LogOut, ShieldCheck } from "lucide-react";
 import LoadingState from "@/components/LoadingState";
 import PosterStudio from "@/components/poster/PosterStudio";
@@ -12,6 +12,8 @@ const isEmbedded = window.self !== window.top;
 
 function AuthScreen({ children, mode }: { children: ReactNode; mode: "sign-in" | "sign-up" }) {
   const [location] = useLocation();
+  const search = useSearch();
+  const projectIntent = new URLSearchParams(search).get("intent") === "project";
   const isCallback = location.includes("/sso-callback");
   if (isEmbedded && !isCallback) {
     return (
@@ -19,9 +21,9 @@ function AuthScreen({ children, mode }: { children: ReactNode; mode: "sign-in" |
         <ShieldCheck className="w-10 h-10 mx-auto mb-4" style={{ color: "var(--content-accent)" }} />
         <h3 className="pb-display text-3xl">Continue securely in your browser</h3>
         <p className="text-sm leading-relaxed mt-4" style={{ color: "var(--grey)" }}>
-          Open this page outside the embedded preview to complete sign-in. You’ll return to My Space once you’re signed in.
+          Open this page outside the embedded preview to complete sign-in. You’ll return to {projectIntent ? "Projects to add your project" : "My Space"} once you’re signed in.
         </p>
-        <a href={`${window.location.origin}${basePath}/${mode}`} target="_blank" rel="noopener noreferrer" className="pb-btn pb-btn-primary justify-center mx-auto mt-6" data-testid="button-open-auth-browser">
+        <a href={`${window.location.origin}${basePath}/${mode}${projectIntent ? "?intent=project" : ""}`} target="_blank" rel="noopener noreferrer" className="pb-btn pb-btn-primary justify-center mx-auto mt-6" data-testid="button-open-auth-browser">
           Continue in browser <ArrowRight className="w-4 h-4" />
         </a>
       </section>
@@ -36,17 +38,21 @@ function AuthScreen({ children, mode }: { children: ReactNode; mode: "sign-in" |
 }
 
 export function SignInPage() {
+  const search = useSearch();
+  const projectIntent = new URLSearchParams(search).get("intent") === "project";
   return (
     <AuthScreen mode="sign-in">
-      <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} forceRedirectUrl={`${basePath}/my-space`} oauthFlow="redirect" />
+      <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up${projectIntent ? "?intent=project" : ""}`} fallbackRedirectUrl={`${basePath}/my-space`} forceRedirectUrl={projectIntent ? `${basePath}/projects?add=1` : undefined} oauthFlow="redirect" />
     </AuthScreen>
   );
 }
 
 export function SignUpPage() {
+  const search = useSearch();
+  const projectIntent = new URLSearchParams(search).get("intent") === "project";
   return (
     <AuthScreen mode="sign-up">
-      <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} forceRedirectUrl={`${basePath}/my-space`} oauthFlow="redirect" />
+      <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in${projectIntent ? "?intent=project" : ""}`} fallbackRedirectUrl={`${basePath}/my-space`} forceRedirectUrl={projectIntent ? `${basePath}/projects?add=1` : undefined} oauthFlow="redirect" />
     </AuthScreen>
   );
 }

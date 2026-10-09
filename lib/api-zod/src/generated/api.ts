@@ -28,13 +28,25 @@ export const ListCommunityProjectsResponseItem = zod.object({
   category: zod.string(),
   link: zod.string().nullable(),
   createdAt: zod.coerce.date(),
+  authorName: zod
+    .string()
+    .nullish()
+    .describe(
+      "Contributor name captured from the verified account. Null for older submissions.",
+    ),
+  authorImageUrl: zod
+    .string()
+    .nullish()
+    .describe(
+      "Contributor profile picture captured from the verified account, when available.",
+    ),
 });
 export const ListCommunityProjectsResponse = zod.array(
   ListCommunityProjectsResponseItem,
 );
 
 /**
- * Publishes immediately. Ownership is derived from the verified Clerk session when signed in; anonymous submissions remain unowned.
+ * Requires sign-in and publishes immediately. Ownership and the contributor's name and profile picture are captured from the verified account, never supplied by the client.
  * @summary Publish a community project
  */
 export const createCommunityProjectBodyTitleMax = 140;
@@ -72,6 +84,18 @@ export const ListMyCommunityProjectsResponseItem = zod.object({
   category: zod.string(),
   link: zod.string().nullable(),
   createdAt: zod.coerce.date(),
+  authorName: zod
+    .string()
+    .nullish()
+    .describe(
+      "Contributor name captured from the verified account. Null for older submissions.",
+    ),
+  authorImageUrl: zod
+    .string()
+    .nullish()
+    .describe(
+      "Contributor profile picture captured from the verified account, when available.",
+    ),
 });
 export const ListMyCommunityProjectsResponse = zod.array(
   ListMyCommunityProjectsResponseItem,
@@ -119,6 +143,18 @@ export const UpdateCommunityProjectResponse = zod.object({
   category: zod.string(),
   link: zod.string().nullable(),
   createdAt: zod.coerce.date(),
+  authorName: zod
+    .string()
+    .nullish()
+    .describe(
+      "Contributor name captured from the verified account. Null for older submissions.",
+    ),
+  authorImageUrl: zod
+    .string()
+    .nullish()
+    .describe(
+      "Contributor profile picture captured from the verified account, when available.",
+    ),
 });
 
 /**

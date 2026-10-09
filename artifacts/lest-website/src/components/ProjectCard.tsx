@@ -1,4 +1,5 @@
 import { FolderOpen, ExternalLink, MapPin, Tag } from "lucide-react";
+import ProjectContributor from "@/components/projects/ProjectContributor";
 
 interface ProjectCardProps {
   title: string;
@@ -8,6 +9,8 @@ interface ProjectCardProps {
   lead: string;
   category: string;
   link: string;
+  authorName?: string | null;
+  authorImageUrl?: string | null;
 }
 
 function StatusBadge({ status }: { status: string }) {
@@ -24,7 +27,7 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-export default function ProjectCard({ title, description, impact, status, lead, category, link }: ProjectCardProps) {
+export default function ProjectCard({ title, description, impact, status, lead, category, link, authorName, authorImageUrl }: ProjectCardProps) {
   return (
     <div
       className="pb-card pb-card-hover overflow-hidden flex flex-col"
@@ -66,6 +69,11 @@ export default function ProjectCard({ title, description, impact, status, lead, 
             </div>
           )}
         </div>
+        {authorName && (
+          <div className="border-t pt-3 mt-1" style={{ borderColor: "var(--le-hairline)" }}>
+            <ProjectContributor name={authorName} imageUrl={authorImageUrl} />
+          </div>
+        )}
         {link && (
           <a
             href={link.startsWith("http") ? link : `https://${link}`}

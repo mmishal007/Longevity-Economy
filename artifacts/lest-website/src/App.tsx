@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ArrowUpRight, Home, Users, FolderOpen, Info, CircleUserRound, Gamepad2 } from "lucide-react";
+import { ArrowUpRight, Home, Users, FolderOpen, CircleUserRound, Gamepad2 } from "lucide-react";
 import { Route, Switch, useLocation } from "wouter";
 import { useUser } from "@clerk/react";
 import { getListMyCommunityProjectsQueryKey } from "@workspace/api-client-react";
@@ -15,9 +15,9 @@ const TABS = [
   { id: "home", label: "Home", icon: Home },
   { id: "people", label: "People", icon: Users },
   { id: "projects", label: "Projects", icon: FolderOpen },
-  { id: "about", label: "About", icon: Info },
   { id: "my-space", label: "My Space", icon: CircleUserRound },
 ];
+const ROUTE_TABS = ["home", "people", "projects", "about", "my-space"] as const;
 const LONGEVITY_GAME_URL = "https://life-in-2050-longevity-economy-game.vercel.app/";
 
 function App() {
@@ -35,7 +35,7 @@ function App() {
   }, [isLoaded, user?.id]);
   const activeTab = location.startsWith("/sign-in") || location.startsWith("/sign-up")
     ? "my-space"
-    : TABS.find((tab) => location === `/${tab.id}`)?.id || "home";
+    : ROUTE_TABS.find((tab) => location === `/${tab}`)?.toString() || "home";
   const [peopleTab, setPeopleTab] = useState<"steering" | "shapers">("shapers");
   const isInnerPage = activeTab !== "home";
   const go = (t: string) => {

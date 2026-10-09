@@ -12,7 +12,34 @@ tags:
     description: Health operations
   - name: projects
     description: Community project submissions
+  - name: project-media
+    description: Upload and serve project images
 paths:
+  /storage/project-image-uploads:
+    post:
+      operationId: requestProjectImageUpload
+      tags: [project-media]
+      summary: Request an authenticated project image upload
+      security: [{ ClerkSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectImageUploadInput"
+      responses:
+        "200":
+          description: A short-lived upload URL and private object path
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectImageUploadUrl"
+        "400":
+          $ref: "#/components/responses/InvalidProject"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "500":
+          $ref: "#/components/responses/InvalidProject"
   /healthz:
     get:
       operationId: healthCheck
@@ -42,7 +69,7 @@ paths:
       operationId: createCommunityProject
       tags: [projects]
       summary: Publish a community project
-      description: Publishes immediately. Ownership is derived from the verified Clerk session when signed in; anonymous submissions remain unowned.
+      description: Requires sign-in and publishes immediately. Ownership and the contributor's name and profile picture are captured from the verified account, never supplied by the client.
       requestBody:
         required: true
         content:
@@ -56,6 +83,18 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/CommunityProject"
+        "401":
+          description: Sign in to submit a project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: The account profile could not be verified
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "400":
           description: The project details are invalid
           content:
@@ -187,9 +226,37 @@ components:
           type: ["string", "null"]
           format: uri
           maxLength: 500
+        imagePath:
+          type: string
+          maxLength: 256
+          description: Private upload path returned for this account's project photo.
+    ProjectImageUploadInput:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        size:
+          type: integer
+          minimum: 1
+          maximum: 5242880
+        contentType:
+          type: string
+          enum: [image/jpeg, image/png, image/webp]
+    ProjectImageUploadUrl:
+      type: object
+      required: [uploadURL, imagePath]
+      properties:
+        uploadURL:
+          type: string
+          format: uri
+        imagePath:
+          type: string
     CommunityProject:
       type: object
-      required: [id, title, description, impact, status, lead, category, link, createdAt]
+      required: [id, title, description, impact, status, lead, category, link, createdAt, authorName, authorImageUrl, imageUrl]
       properties:
         id:
           type: integer
@@ -207,9 +274,18 @@ components:
           type: string
         link:
           type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+          description: Public project image, when available.
         createdAt:
           type: string
           format: date-time
+        authorName:
+          type: ["string", "null"]
+          description: Contributor name captured from the verified account. Null for older submissions.
+        authorImageUrl:
+          type: ["string", "null"]
+          description: Contributor profile picture captured from the verified account, when available.
     CommunityProjectList:
       type: array
       items:

@@ -17,4 +17,14 @@ export interface CommunityProject {
   /** @nullable */
   link: string | null;
   createdAt: Date;
+  /**
+   * Contributor name captured from the verified account. Null for older submissions.
+   * @nullable
+   */
+  authorName?: string | null;
+  /**
+   * Contributor profile picture captured from the verified account, when available.
+   * @nullable
+   */
+  authorImageUrl?: string | null;
 }

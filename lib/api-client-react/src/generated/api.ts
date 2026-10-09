@@ -188,7 +188,7 @@ export function useListCommunityProjects<
 }
 
 /**
- * Publishes immediately. Ownership is derived from the verified Clerk session when signed in; anonymous submissions remain unowned.
+ * Requires sign-in and publishes immediately. Ownership and the contributor's name and profile picture are captured from the verified account, never supplied by the client.
  * @summary Publish a community project
  */
 export const getCreateCommunityProjectUrl = () => {
