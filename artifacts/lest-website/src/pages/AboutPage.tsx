@@ -20,7 +20,7 @@ const RELATED_RESOURCES = [
   {
     title: "Life in 2050",
     description: "Step into an interactive experience about a future shaped by longer lives.",
-    href: "https://life-in-2050-longevity-economy-game.vercel.app/",
+    href: "https://longevity-futures-game.vercel.app/",
     testId: "link-about-life-2050-game",
   },
 ];

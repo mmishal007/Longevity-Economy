@@ -19,7 +19,7 @@ const TABS = [
   { id: "my-space", label: "My Space", icon: CircleUserRound },
 ];
 const ROUTE_TABS = ["home", "people", "projects", "about", "my-space"] as const;
-const LONGEVITY_GAME_URL = "https://life-in-2050-longevity-economy-game.vercel.app/";
+const LONGEVITY_GAME_URL = "https://longevity-futures-game.vercel.app/";
 
 function App() {
   const [location, setLocation] = useLocation();
